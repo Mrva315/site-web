@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Corolle, fleuriste</title>
+<meta name="claude:search" content="Site vitrine d'un fleuriste fictif. Au défilement, une fleur découpée dans la photo s'ouvre et tourne pour révéler chaque saison. On choisit un bouquet, sa taille et le jour de livraison, et un calendrier montre les fleurs du mois. Vert d'eau, framboise et blanc. Florist, flower shop, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--m:#a9d8c0;--k:#10362a;--f:#b81d56;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--k);font:18px/1.55 Karla,"Trebuchet MS",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.c{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400}
+h1,h2{font-size:clamp(38px,4.9vw,54px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;font-weight:700}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border:0;border-radius:28px;background:var(--f);color:#fff;font-weight:700;text-decoration:none;transition:background .3s,transform .5s var(--e)}
+.cta:hover{background:var(--k);transform:scale(1.04)}
+
+.hero{position:relative;height:100svh;min-height:600px;max-height:1050px;overflow:clip;background:var(--m)}
+/* La photo est décalée à droite, son fond uni prolongé par son reflet */
+.ph,.ph img{position:absolute;inset:0;width:100%;height:100%}
+.ph img{left:17%;object-fit:cover}.ph img+img{left:calc(-83% + 2px);transform:scaleX(-1)}
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:14px var(--g)}
+header b{font:400 32px Caprasimo,serif;margin-right:12px}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.hero .t{position:absolute;z-index:3;left:var(--g);bottom:clamp(36px,9vh,96px);width:min(470px,44vw)}
+.hero .t p{margin:18px 0 26px;max-width:36ch}
+
+/* Éclosion */
+#sais{height:560svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:clip;background:#fff}
+.stage figure{position:absolute;inset:0;margin:0;will-change:clip-path}
+.stage figure img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.stage figure::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#071a14c7);opacity:var(--o,0)}
+.stage .q{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 var(--g)}
+.stage .q h2{max-width:15em;margin-bottom:62svh}
+.cap{position:absolute;z-index:9;left:var(--g);right:var(--g);bottom:clamp(24px,6vh,60px);color:#fff;opacity:0}
+.cap .c{font-size:clamp(58px,12vw,178px);line-height:.86;letter-spacing:-.03em}
+.cap p{margin-top:16px;max-width:44ch;font-size:19px}
+.cap>*{transition:transform .6s var(--e),opacity .3s}.cap.sw>*{transform:translateY(30px);opacity:0}
+
+/* Composer */
+#bq{background:var(--m)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:40px}
+.cards button{border:0;background:none;padding:0;text-align:left}
+.cards span.i{display:block;height:clamp(250px,32vw,440px);border-radius:28px;overflow:hidden;transition:border-radius .8s var(--e)}
+.cards button:hover span.i{border-radius:28px 50% 28px 50%}
+.cards button[aria-pressed=true] span.i{border-radius:50% 50% 28px 28px;box-shadow:0 0 0 5px var(--f)}
+.cards img{width:100%;height:100%;object-fit:cover;object-position:50% var(--y,50%);transition:transform 1.2s var(--e)}
+.cards button:hover img,.cards button[aria-pressed=true] img{transform:scale(1.09)}
+.cards .c{display:block;font-size:26px;line-height:1.1;margin:18px 0 4px}
+.com{margin-top:44px;background:#fff;border-radius:34px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:1fr 1.3fr auto;gap:28px 4vw;align-items:end}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:10px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--k);background:none;font-weight:500;transition:background .3s,color .3s}
+.opt button:hover{background:#e2f3ea}.opt button[aria-pressed=true]{background:var(--k);color:#fff}
+#msg{grid-column:1/-1;min-height:1.6em}
+
+/* Calendrier */
+.cal{margin-top:38px}
+.mo,.ln{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr));align-items:center}
+.mo span{text-align:center;font-weight:700;padding:8px 0;border-radius:20px}.mo .now{background:var(--f);color:#fff}
+.ln{border-top:1px solid #cfe3d9;height:62px;position:relative}
+.ln b{grid-column:1;grid-row:1;font-size:18px}
+.ln i{grid-row:1;height:40px;border-radius:20px;background:var(--b)}
+#cm{margin-top:22px;font-size:20px}
+
+.shop{position:relative;background:var(--k);color:#fff}
+.shop .in{display:grid;grid-template-columns:1.35fr 1fr;gap:40px 6vw;align-items:center}
+.shop figure{margin:0;height:min(620px,76svh);border-radius:34px;overflow:clip}
+.shop figure img{width:100%;height:118%;object-fit:cover}
+.shop p{margin-top:18px}
+.shop small{display:block;font-size:15px;color:#b9d6c9;margin-top:36px;border-top:1px solid #3d6656;padding-top:18px}
+@media(max-width:860px){
+ header{gap:18px}header b{font-size:27px}header a.h{display:none}
+ .ph img{left:0;object-position:24% 50%}.ph img+img{display:none}
+ .hero .t{width:auto;right:var(--g);bottom:32px}.hero .t p{margin:12px 0 18px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.cards .c{font-size:21px}
+ .com,.shop .in{grid-template-columns:minmax(0,1fr)}
+ .mo,.ln{grid-template-columns:92px repeat(12,minmax(0,1fr))}.ln b{font-size:15px}.mo span{font-size:14px}.ln i{height:30px}.ln{height:50px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ph{animation:ou 3s var(--e) both}
+ .hero .t>*{animation:in 1.1s var(--e) both}.hero .t p{animation-delay:.08s}.hero .t a{animation-delay:.16s}
+ @supports(animation-timeline:view()){
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+ .ln i{animation:gr both var(--e);animation-timeline:view();animation-range:entry 0% cover 30%}
+ .shop figure img{animation:pa linear both;animation-timeline:view()}}
+}
+@keyframes ou{from{transform:scale(1.16) rotate(-2deg)}}
+@keyframes in{from{transform:translateY(46px)}}
+@keyframes up{from{transform:translateY(60px)}}
+@keyframes gr{from{clip-path:inset(0 80% 0 0 round 20px)}to{clip-path:inset(0 round 20px)}}
+@keyframes pa{to{transform:translateY(-15%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="ph"><img src="img/hero.jpg" alt="Gerberas roses et baies dans un vase, sur un fond vert d'eau" fetchpriority="high"><img src="img/hero.jpg" alt=""></div>
+ <header><b>Corolle</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a href="#cal">Calendrier</a></header>
+ <div class="t"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, livrés à vélo le jour même.</p><a class="cta" href="#bq">Choisir un bouquet</a></div>
+</section>
+<main>
+<section id="sais" aria-label="Les saisons"><div class="stage" id="stage"><div class="q"><h2>Quatre saisons, quatre boutiques différentes</h2></div><div class="cap" id="cap"><div class="c" id="c1"></div><p id="c2"></p></div></div></section>
+
+<section class="band" id="bq"><div class="in"><h2>Choisissez un bouquet</h2><div class="cards" id="cards" role="group" aria-label="Bouquets"></div>
+ <div class="com"><fieldset><legend>Taille</legend><div class="opt" id="o-t"></div></fieldset><fieldset><legend>Livraison</legend><div class="opt" id="o-j"></div></fieldset><div><button class="cta" id="ok">Commander</button></div><p id="msg" role="status"></p></div>
+</div></section>
+
+<section class="band" id="cal"><div class="in"><h2 class="up">Ce qui fleurit, et quand</h2><div class="cal" id="grid"></div><p id="cm"></p></div></section>
+</main>
+<footer class="band shop"><div class="in"><figure><img src="img/boutique.jpg" alt="Devanture d'une boutique de fleurs, seaux et pots posés sur les pavés" loading="lazy"></figure><div><h2>Passez nous voir</h2><p>7, rue du Lavoir-Neuf<br>35000 Rennes<br>02 61 91 00 53</p><p>Du mardi au samedi, de 9 h à 19 h 30<br>Le dimanche, de 9 h à 13 h</p><small>Site de démonstration : la boutique et les bouquets sont fictifs. Photographies : Unsplash.</small></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=t=>t*t*(3-2*t);
+// Éclosion : un masque en forme de fleur grandit et tourne sur la photo de la saison
+const S=[['tulipes','Printemps','Tulipes, renoncules et premières pivoines, encore fermées le matin.','Bouquet de tulipes roses dans un vase transparent','50% 42%'],['cosmos','Été','Cosmos, tournesols et herbes folles. Les bouquets débordent un peu.','Cosmos blancs devant un ciel bleu','50% 70%'],['dahlia','Automne','Les dahlias, énormes, jusqu\'aux premières gelées.','Gros plan d\'un dahlia blanc et mauve sur fond noir','50% 50%'],['nuit','Hiver','Roses de jardin, feuillages et fleurs séchées dans des tons profonds.','Bouquet sombre de roses crème, chardons et feuillages','50% 50%']];
+const F=S.map(s=>{const f=document.createElement('figure');f.innerHTML=`<img src="img/${s[0]}.jpg" alt="${s[3]}" style="object-position:${s[4]}">`;$('stage').insertBefore(f,$('cap'));return f});
+const flower=(cx,cy,R,rot,n,d)=>{let p='';for(let i=0;i<=n*14;i++){const a=i/(n*14)*Math.PI*2,r=R*(1-d+d*Math.pow(Math.abs(Math.cos(a*n/2)),.7));p+=(i?'L':'M')+(cx+Math.cos(a+rot)*r).toFixed(1)+' '+(cy+Math.sin(a+rot)*r).toFixed(1)}return p+'Z'};
+const seg=[[0,.2],[.28,.46],[.53,.71],[.78,.95]],N=[6,8,12,7];let cur=0,at=-1;
+const name=i=>{if(i==at)return;const first=at<0;at=i;const put=()=>{$('c1').textContent=S[at][1];$('c2').textContent=S[at][2];$('cap').classList.remove('sw')};if(first||calm)put();else{$('cap').classList.add('sw');setTimeout(put,280)}};
+const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,D=Math.hypot(W,H),m=Math.min(W,H);let r=0;
+ seg.forEach(([a,b],i)=>{const q=io(cl((p-a)/(b-a))),f=F[i],n=seg[i+1]?io(cl((p-seg[i+1][0])/(seg[i+1][1]-seg[i+1][0]))):0,base=i?0:m*.3,R=base+q*(D*1.25-base),d=.42*(1-q*.6);
+  f.style.visibility=R>1?'visible':'hidden';f.style.clipPath=q>=1?'none':`path("${flower(W/2,i?H/2:H*.62-(H*.12)*q,R,q*2.2+p*2+i,N[i],d)}")`;
+  f.firstChild.style.transform=`scale(${(1.35-.35*q+n*.25).toFixed(4)}) rotate(${((1-q)*-8).toFixed(2)}deg)`;f.style.setProperty('--o',i?1:cl(q*3-2).toFixed(2));if(q>.55)r=i});
+ $('cap').style.opacity=cl(io(cl(p/.2))*4-3).toFixed(2);name(r)};
+const goal=()=>{const t=$('sais');return cl((scrollY-t.offsetTop)/(t.offsetHeight-$('stage').offsetHeight))};
+cur=goal();paint(cur);addEventListener('resize',()=>paint(cur));
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)>.00005){cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+// Bouquets
+const B=[['pivoines','Le Champêtre','Tons crème et pêche, feuillage souple','42%'],['bouquet','Le Vif','Rouge et orange, tiges hautes','48%'],['renoncules','Le Gourmand','Fleurs rondes, rose et vanille','35%'],['roses','Le Classique','Roses de jardin, très parfumées','35%'],['tournesols','Le Plein soleil','Tournesols, rien d\'autre','50%'],['coeur','Le Déclaré','Roses, œillets et touches de jaune','35%']];
+$('cards').innerHTML=B.map((b,i)=>`<button id="b${i}"><span class="i"><img src="img/${b[0]}.jpg" alt="" style="--y:${b[3]}" loading="lazy"></span><span class="c">${b[1]}</span><span>${b[2]}</span></button>`).join('');
+const days=[];for(let i=0;days.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1&&!(d.getDate()==25&&d.getMonth()==11)&&!(d.getDate()==1&&d.getMonth()==0))days.push(d)}
+const cap=s=>s[0].toUpperCase()+s.slice(1),O={t:['Simple','Généreux','Immense'],j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})))},R={b:0,t:1,j:1};
+const upd=()=>{B.forEach((_,i)=>$('b'+i).setAttribute('aria-pressed',i==R.b));for(const k in O)[...$('o-'+k).children].forEach((x,i)=>x.setAttribute('aria-pressed',i==R[k]));$('msg').textContent=`${B[R.b][1]}, taille ${O.t[R.t].toLowerCase()}, livré ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}. Carte écrite à la main comprise.`};
+B.forEach((_,i)=>$('b'+i).onclick=()=>{R.b=i;upd()});
+for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((x,i)=>x.onclick=()=>{R[k]=i;upd()})}upd();
+$('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune commande n\'est envoyée. Par téléphone : 02 61 91 00 53.';
+
+// Calendrier : mois de début et de fin
+const C=[['Renoncule',2,5,'#f3a9b8'],['Tulipe',3,5,'#e2557f'],['Pivoine',5,6,'#f6c4c9'],['Rose',5,10,'#b81d56'],['Cosmos',6,10,'#c9b8ea'],['Tournesol',7,9,'#f4b41f'],['Dahlia',7,10,'#8d4fa3'],['Hellébore',12,3,'#7fb89d']],M=new Date().getMonth()+1;
+$('grid').innerHTML=`<div class="mo"><b></b>${[...'JFMAMJJASOND'].map((m,i)=>`<span class="${i+1==M?'now':''}">${m}</span>`).join('')}</div>`+C.map(([n,a,b,c])=>`<div class="ln" style="--b:${c}"><b>${n}</b>${(a>b?[[a,12],[1,b]]:[[a,b]]).map(([x,y])=>`<i style="grid-column:${x+1}/${y+2}"></i>`).join('')}</div>`).join('');
+const now=C.filter(([n,a,b])=>a<=b?M>=a&&M<=b:M>=a||M<=b).map(c=>c[0].toLowerCase());$('cm').textContent=`En ${new Date().toLocaleDateString('fr-FR',{month:'long'})}, au jardin : ${now.length?now.join(', '):'feuillages et fleurs séchées'}. Repères indicatifs, selon la région et la météo.`;
+}
+</script>
+</body>
+</html>

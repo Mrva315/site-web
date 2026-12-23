@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Restaurant Grenat</title>
+<meta name="claude:search" content="Site vitrine d'un restaurant fictif. De vraies assiettes photographiées de dessus roulent et tournent quand on change de plat ou qu'on les fait glisser. La carte montre la photo du plat au survol, les lieux s'ouvrent en panneaux, et l'on choisit jour, heure et couverts. Rouge vin, blanc et rose pâle. Menu, réservation, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--v:#691329;--d:#2e0913;--r:#ffc4b8;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--d);font:17px/1.6 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.f{font-family:Gloock,"Times New Roman",serif;font-weight:400}
+h1,h2{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:18px;font-weight:600}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g);position:relative}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--r);color:var(--d);font-weight:600;text-decoration:none;transition:background .3s,transform .4s var(--e)}
+.cta:hover{background:#fff;transform:translateY(-2px)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--g);color:#fff}
+header::before{content:"";position:absolute;inset:0;background:var(--d);opacity:0;transition:opacity .4s;z-index:-1}
+header.on::before{opacity:1}
+header b{font:400 26px Gloock,serif;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+header a:hover{color:var(--r)}
+
+.hero{height:100svh;min-height:600px;position:relative;overflow:clip;background:var(--d);color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#22060d99,transparent 24%,transparent 38%,#22060df2)}
+.hero .t{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(32px,7vh,76px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 60px}
+.hero h1{max-width:13em}
+.hero .t div{max-width:400px}.hero .t p{margin-bottom:20px}
+
+/* Les assiettes */
+#plats{background:var(--v);color:#fff;overflow:clip;min-height:calc(100svh - 64px);padding-block:clamp(44px,5vw,80px);display:grid;align-items:center}
+#plats .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 5vw;align-items:center;width:100%}
+#plats h3{font:400 clamp(28px,3vw,40px)/1.1 Gloock,serif;margin:36px 0 12px}
+#plats .tx{min-height:9.5em}
+.th{display:flex;gap:12px;margin-top:30px}
+.th button{width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none;overflow:hidden;opacity:.6;transition:opacity .3s,transform .5s var(--e),box-shadow .3s}
+.th button:hover{opacity:1;transform:rotate(40deg)}
+.th button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--v),0 0 0 6px var(--r)}
+.th img,.pl img{width:100%;height:100%;border-radius:50%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#roll{position:relative;width:min(100%,calc(100svh - 170px));aspect-ratio:1;justify-self:end;margin-right:-2vw;touch-action:pan-y;cursor:grab}
+#roll:active{cursor:grabbing}
+.pl{position:absolute;inset:0;border-radius:50%;box-shadow:0 34px 60px #16030999}
+.hint{font-size:15px;color:#e9c8c4;margin-top:18px}
+
+/* La carte */
+#carte .hd{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;align-items:end;margin-bottom:40px}
+#carte .hd p{max-width:42ch}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:center;padding:24px 0;border-top:1px solid #dcc9cb;position:relative;transition:padding .5s var(--e),color .3s}
+.dish:last-child{border-bottom:1px solid #dcc9cb}
+.dish .f{font-size:clamp(24px,2.7vw,36px);line-height:1.12}
+.dish>img{display:none}
+#peek{position:fixed;left:0;top:0;width:300px;height:380px;z-index:15;pointer-events:none;overflow:hidden;clip-path:inset(50% 0);transition:clip-path .5s var(--e)}
+#peek.on{clip-path:inset(0)}
+#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (min-width:861px){.dish:hover{padding-left:28px;color:#a3132f}}
+
+/* Cuisine */
+.cui{background:var(--d);color:#fff}
+.cui .in{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 7vw;align-items:end}
+.cui figure{margin:0;overflow:clip}.cui figure img{width:100%;height:100%;object-fit:cover}
+.cui .a{height:min(820px,96svh)}.cui .b{height:min(420px,52svh);margin-top:48px}.cui .b img{object-position:50% 62%}
+.cui p{margin-top:20px;max-width:48ch}
+
+/* Lieux */
+#lieu h2{margin-bottom:36px}
+.pan{display:flex;gap:10px;height:min(640px,76svh)}
+.pan button{flex:1;border:0;padding:0;position:relative;overflow:hidden;background:var(--d);color:#fff;text-align:left;transition:flex-grow .9s var(--e)}
+.pan button[aria-expanded=true]{flex-grow:5}
+.pan img{position:absolute;left:50%;top:0;height:100%;width:max(100%,860px);max-width:none;translate:-50% 0;object-fit:cover}
+.pan button::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#22060de6)}
+.pan span{position:absolute;z-index:1;left:22px;bottom:18px;width:min(430px,70vw)}
+.pan .f{display:block;font-size:28px;line-height:1.1}
+.pan em{font-style:normal;display:block;margin-top:6px;opacity:0;transition:opacity .4s}
+.pan [aria-expanded=true] em{opacity:1;transition-delay:.35s}
+.pan [aria-expanded=false] .f{opacity:0}
+.pan .f{transition:opacity .3s}
+
+/* Réserver */
+.res{background:var(--r)}
+.res .in{display:grid;grid-template-columns:1.3fr 1fr;gap:44px 7vw;align-items:center}
+fieldset{border:0;margin:28px 0 0;padding:0}legend{padding:0;margin-bottom:10px;font-weight:600}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:50px;min-width:50px;padding:0 17px;border:1.5px solid var(--v);background:transparent;transition:background .3s,color .3s}
+.opt button:hover{background:#fff}
+.opt button[aria-pressed=true]{background:var(--v);color:#fff}
+.bill{background:#fff;padding:44px 36px;transition:transform .6s var(--e)}
+.bill .f{font-size:clamp(34px,3.6vw,48px);line-height:1.1;margin-bottom:24px}
+.bill .cta{background:var(--v);color:#fff}.bill .cta:hover{background:#6d1530}
+#msg{margin-top:18px;min-height:4.8em}
+
+footer{background:var(--d);color:#fff}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer .n{font-size:clamp(64px,11vw,150px);line-height:.85}
+footer small{grid-column:1/-1;font-size:15px;color:#d9b9bb;border-top:1px solid #57303a;padding-top:20px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ #plats .in,.cui .in,.res .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ #roll{order:-1;justify-self:center;margin:-20px 0 0;width:min(112vw,60svh,620px);max-width:none}
+ #plats h3{margin-top:22px}
+ .dish{grid-template-columns:84px minmax(0,1fr);gap:2px 16px;padding:14px 0}
+ .dish>img{display:block;width:84px;height:84px;object-fit:cover;grid-row:span 2}.dish .de{grid-column:2/-1;font-size:16px;line-height:1.4}.dish .f{font-size:21px}
+ #peek{display:none}
+ .cui .a{height:72svh}
+ .pan{flex-direction:column;height:760px}.pan img{width:100%;left:0;translate:none}.pan [aria-expanded=false] .f{opacity:1}.pan .f{font-size:23px}.pan [aria-expanded=false] em{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero>img{animation:ken 9s var(--e) both}
+ @keyframes ken{from{scale:1.18}}
+ @supports(animation-timeline:view()){
+  .hero>img{animation:ken 9s var(--e) both,hp linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+  .cui .a img{animation:op both var(--e);animation-timeline:view();animation-range:entry 0% cover 45%}
+  .cui .b img{animation:op2 both var(--e);animation-timeline:view();animation-range:entry 0% cover 45%}
+  .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+ }}
+@keyframes hp{to{transform:translateY(22%)}}
+@keyframes op{from{clip-path:inset(30% 24% 0 0);transform:scale(1.3)}to{clip-path:inset(0);transform:none}}
+@keyframes op2{from{clip-path:inset(0 0 0 60%);transform:scale(1.25)}to{clip-path:inset(0);transform:none}}
+@keyframes up{from{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><b>Grenat</b><a href="#plats">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#reserver">Réserver</a></header>
+
+<main>
+<section class="hero"><img src="img/table.jpg" alt="Assiette dressée sur une table nappée de blanc, verres de vin et lumière tamisée" fetchpriority="high">
+ <div class="t"><h1>Une cuisine de marché, servie tard</h1><div><p>Restaurant à Bordeaux. Une carte courte qui suit les saisons, une cave de vignerons, une terrasse au bord de l'eau.</p><a class="cta" href="#reserver">Réserver une table</a></div></div>
+</section>
+
+<section class="band" id="plats"><div class="in">
+ <div><h2>Les assiettes du moment</h2><div class="tx" aria-live="polite"><h3 id="pn"></h3><p id="pd"></p></div><div class="th" id="th" role="group" aria-label="Choisir une assiette"></div><p class="hint">Faites tourner l'assiette avec le doigt ou la souris.</p></div>
+ <div id="roll"></div>
+</div></section>
+
+<section class="band" id="carte"><div class="in">
+ <div class="hd"><h2>La carte</h2><p>Elle change toutes les trois semaines. Dites-nous vos allergies à la réservation, nous adaptons les plats.</p></div>
+ <div id="list"></div>
+</div></section>
+
+<section class="band cui"><div class="in">
+ <figure class="a"><img src="img/chef.jpg" alt="En cuisine, une personne en tablier dresse une assiette sous des lampes de cuivre" loading="lazy"></figure>
+ <div><h2 class="up">Tout se termine sous les lampes</h2><p class="up">Le pain, les bouillons et les desserts sont faits ici le matin. Le soir, chaque assiette passe une dernière fois sous nos yeux avant de partir en salle.</p><figure class="b"><img src="img/mains.jpg" alt="Des mains hachent des herbes fraîches sur une planche" loading="lazy"></figure></div>
+</div></section>
+
+<section class="band" id="lieu"><div class="in"><h2>Où voulez-vous vous asseoir ?</h2><div class="pan" id="pan"></div></div></section>
+
+<section class="band res" id="reserver"><div class="in">
+ <div><h2>Réserver une table</h2>
+  <fieldset><legend>Jour</legend><div class="opt" id="o-j"></div></fieldset>
+  <fieldset><legend>Heure</legend><div class="opt" id="o-h"></div></fieldset>
+  <fieldset><legend>Couverts</legend><div class="opt" id="o-c"></div></fieldset></div>
+ <div class="bill"><div class="f" id="sum" aria-live="polite"></div><button class="cta" id="ok">Confirmer la table</button><p id="msg" role="status"></p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <div class="f n">Grenat</div>
+ <div><h3>Adresse</h3><p>5, quai des Tonneliers<br>33000 Bordeaux<br>05 36 49 00 27</p></div>
+ <div><h3>Service</h3><p>Du mardi au dimanche<br>de 19 h à 23 h<br>Fermé le lundi</p></div>
+ <small>Site de démonstration : le restaurant et la carte sont fictifs. Photographies : Unsplash.</small>
+</div></footer>
+<div id="peek" aria-hidden="true"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hd=()=>$('hd').classList.toggle('on',scrollY>innerHeight*.3);addEventListener('scroll',hd,{passive:true});hd();
+
+// Assiettes : elles roulent à l'arrivée, tournent au défilement et se lancent au doigt
+const P=[['p1','Saumon croustillant','Dés de saumon rôtis, œufs mollets, maïs doux, concombre et chou rouge.'],['p2','Jardin complet','Avocat, patate douce, pois chiches, radis pastèque et jeunes pousses.'],['p3','Saumon et haricots verts','Pavé de saumon, semoule de chou-fleur, tomates cerises et pignons.'],['p4','Salade de la nuit','Batavia, feta, noix, carottes et oignons rouges, servie très fraîche.']];
+let at=-1,el=null,rot=0,vel=0,drag=null,seen=false,last=scrollY;
+$('th').innerHTML=P.map((p,i)=>`<button id="p${i}" aria-label="${p[1]}"><img src="img/plat${p[0]}.jpg" alt=""></button>`).join('');
+const roll=i=>{if(i==at)return;const dir=i>at?1:-1,old=el,first=at<0;at=i;const p=P[i];
+ $('pn').textContent=p[1];$('pd').textContent=p[2];P.forEach((_,j)=>$('p'+j).setAttribute('aria-pressed',i==j));
+ el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="img/plat${p[0]}.jpg" alt="${p[1]}, vu de dessus" draggable="false">`;$('roll').append(el);rot=0;vel=0;
+ if(calm||first){old?.remove();return}
+ const o={duration:1150,easing:'cubic-bezier(.6,0,.15,1)',fill:'both'};
+ old.animate([{transform:'none'},{transform:`translateX(${dir*190}%)`}],o).finished.then(()=>old.remove()).catch(()=>{});old.firstChild.animate([{rotate:'0deg'},{rotate:dir*400+'deg'}],o);
+ el.animate([{transform:`translateX(${-dir*260}%)`},{transform:'none'}],{...o,fill:'backwards'});el.firstChild.animate([{rotate:-dir*560+'deg'},{rotate:'0deg'}],{...o,fill:'backwards'});
+ if(!calm)[$('pn'),$('pd')].forEach((e,j)=>e.animate([{transform:'translateY(26px)'},{transform:'none'}],{duration:700,delay:200+j*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
+P.forEach((_,i)=>$('p'+i).onclick=()=>roll(i));roll(0);
+const ang=e=>{const b=$('roll').getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*57.2958};
+const turn=()=>el.firstChild.style.transform=`rotate(${rot.toFixed(2)}deg)`;
+$('roll').addEventListener('pointerdown',e=>{drag=ang(e);vel=0;$('roll').setPointerCapture(e.pointerId)});
+$('roll').addEventListener('pointermove',e=>{if(drag==null)return;const a=ang(e);let d=a-drag;if(d>180)d-=360;if(d<-180)d+=360;drag=a;rot+=d;vel=vel*.5+d*.5;turn()});
+for(const n of['pointerup','pointercancel'])$('roll').addEventListener(n,()=>{drag=null;if(calm)vel=0});
+const see=new IntersectionObserver(l=>seen=l[0].isIntersecting);see.observe($('roll'));
+
+// Carte : la photo suit le pointeur
+const D=[['saumon','Saumon rôti, sauce blanche','Légumes croquants, salsa de tomates et avocat'],['ribs','Travers laqués au four','Tomates grillées, sauce maison, pommes de terre'],['panna','Panna cotta aux fraises','Vanille, fraises fraîches et leur jus'],['gateau','Gâteau pistache et framboises','Crème légère, biscuit moelleux']];
+$('list').innerHTML=D.map(d=>`<div class="dish"><img src="img/${d[0]}.jpg" alt="" loading="lazy"><div class="f">${d[1]}</div><div class="de">${d[2]}</div></div>`).join('');
+$('peek').innerHTML=D.map(d=>`<img src="img/${d[0]}.jpg" alt="" loading="lazy">`).join('');
+let mx=0,my=0,qx=0,qy=0,z=1;
+[...$('list').children].forEach((r,i)=>{r.addEventListener('pointerenter',e=>{if(e.pointerType!='mouse')return;const im=$('peek').children[i];im.style.zIndex=++z;if(!$('peek').classList.contains('on')){qx=mx=e.clientX;qy=my=e.clientY}else if(!calm)im.animate([{clipPath:'inset(100% 0 0 0)',transform:'scale(1.25)'},{clipPath:'inset(0)',transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});$('peek').classList.add('on')})});
+$('list').addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(calm){qx=mx;qy=my;put()}});$('list').addEventListener('pointerleave',()=>$('peek').classList.remove('on'));
+addEventListener('scroll',()=>$('peek').classList.contains('on')&&!$('list').matches(':hover')&&$('peek').classList.remove('on'),{passive:true});
+const put=()=>{const x=Math.min(innerWidth-320,Math.max(10,qx+40)),y=Math.min(innerHeight-390,Math.max(74,qy-190));$('peek').style.transform=`translate(${x}px,${y}px) rotate(${((mx-qx)*.05).toFixed(2)}deg)`};
+
+if(!calm){const tick=()=>{const dy=scrollY-last;last=scrollY;if(seen&&el){if(drag==null){vel*=.965;rot+=vel+dy*.14+.05}turn()}if($('peek').classList.contains('on')){qx+=(mx-qx)*.13;qy+=(my-qy)*.13;put()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+// Lieux
+const L=[['salle','La salle','Banquettes sombres et tables serrées, le cœur du restaurant.'],['verriere','La verrière','De la hauteur, du bois et la lumière du soir.'],['terrasse','La terrasse','Face à l\'eau, sous la pergola, dès les beaux jours.'],['vin','La grande table','Dix couverts pour trinquer ensemble.']];
+$('pan').innerHTML=L.map((l,i)=>`<button id="l${i}" aria-expanded="${!i}" aria-label="${l[1]}. ${l[2]}"><img src="img/${l[0]}.jpg" alt="" loading="lazy"><span><b class="f">${l[1]}</b><em>${l[2]}</em></span></button>`).join('');
+const expand=i=>L.forEach((_,j)=>$('l'+j).setAttribute('aria-expanded',i==j));
+L.forEach((_,i)=>{$('l'+i).onclick=()=>expand(i);$('l'+i).addEventListener('pointerenter',e=>e.pointerType=='mouse'&&expand(i))});
+
+// Réservation : les six prochains jours d'ouverture
+const days=[];for(let i=0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1)days.push(d)}
+const cap=s=>s[0].toUpperCase()+s.slice(1),O={j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))),h:['19 h','19 h 30','20 h','20 h 30','21 h','21 h 30'],c:['1','2','3','4','5','6']},S={j:1,h:2,c:1};
+const upd=()=>{for(const k in O)[...$('o-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S[k]));$('sum').textContent=`${cap(days[S.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))} à ${O.h[S.h]}, ${S.c?`pour ${S.c+1} personnes`:'pour une personne'}`;$('msg').textContent='La table est gardée quinze minutes. Au-delà de six couverts, appelez-nous.'};
+for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((b,i)=>b.onclick=()=>{S[k]=i;upd()})}upd();
+$('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune réservation n\'est envoyée. Par téléphone : 05 36 49 00 27.';
+}
+</script>
+</body>
+</html>

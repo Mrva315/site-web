@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Salon Frange</title>
+<meta name="claude:search" content="Site vitrine d'un salon de coiffure fictif. De grands portraits se coupent en deux d'un trait de ciseaux pour laisser place au style suivant. Prestations par type de coupe, déroulé du rendez-vous en cartes qui s'empilent, choix de la prestation, du jour et de l'heure. Rose franc, noir et rouge. Barbier, hair salon, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--p:#f2b3ba;--k:#1b1215;--r:#c8202f;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.f{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:400}
+h1,h2{font-size:clamp(38px,4.7vw,54px);line-height:1.03;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--k);color:#fff;font-weight:600;text-decoration:none;transition:background .3s,transform .4s var(--e)}
+.cta:hover{background:var(--r);transform:translateY(-2px)}
+
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--p);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
+header b{font:500 28px "Bodoni Moda",Didot,serif;letter-spacing:-.03em;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+.hero{background:var(--p);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);height:calc(100svh - var(--hd));min-height:560px;max-height:980px}
+.hero .t{padding:clamp(24px,4vw,56px) 4vw clamp(24px,4vw,56px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero p{margin:18px 0 26px;max-width:36ch}
+.sty{display:grid;border-top:1px solid #1b121555}
+.sty button{display:flex;justify-content:space-between;align-items:center;min-height:50px;border:0;border-bottom:1px solid #1b121555;background:linear-gradient(var(--k),var(--k)) 0 0/0 100% no-repeat;padding:0;text-align:left;font-weight:500;transition:background-size .5s var(--e),color .3s,padding .5s var(--e)}
+.sty button[aria-pressed=true]{background-size:100% 100%;color:#fff;padding:0 18px}
+.sty button:not([aria-pressed=true]):hover{padding-left:10px}
+/* La coupe : une photo tranchée en deux moitiés */
+.cut{position:relative;overflow:clip;background:var(--k)}
+.cut>*{position:absolute;inset:0}
+.cut img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 30%)}
+.cut .ln{z-index:5;inset:-12% auto -12% 50%;width:3px;background:#fff;rotate:var(--a,12deg);transform:scaleY(0);transform-origin:50% 0}
+
+.mot .in{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 8vw;align-items:start}
+
+/* Prestations */
+#prestations{background:var(--k);color:#fff}
+#prestations .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px 6vw}
+.tab{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 18px}
+.tab button{min-height:48px;padding:0 22px;border-radius:24px;border:1.5px solid #ffffff80;background:none;transition:background .3s,color .3s}
+.tab button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:var(--k);font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 20px;padding:22px 0;border-top:1px solid #58464b}
+.row .f{font-size:28px;line-height:1.1}.row small{font-size:16px;color:#d9c3c7}
+#tp{min-height:480px}
+
+/* Rendez-vous : cartes empilées */
+.st{max-width:1240px;margin:44px auto 0}
+.st article{position:sticky;top:calc(var(--hd) + 14px + var(--i)*16px);display:grid;grid-template-columns:1fr 1.25fr;height:min(560px,74svh);border-radius:30px;overflow:hidden;margin-bottom:26px;background:var(--c);transform-origin:50% 0}
+.st article>div{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.st .f{font-size:clamp(30px,3.6vw,46px);line-height:1.05}
+.st img{width:100%;height:100%;object-fit:cover}
+
+.lieu{position:relative;height:min(88svh,820px);overflow:clip}
+.lieu img{width:100%;height:118%;object-fit:cover}
+.lieu div{position:absolute;left:var(--g);bottom:0;background:#fff;padding:32px 36px 28px;width:min(460px,86vw);border-radius:26px 26px 0 0}
+.lieu p{margin-top:12px}
+
+.res{background:var(--p)}
+.res .in{display:grid;grid-template-columns:1.35fr 1fr;gap:44px 6vw;align-items:center}
+fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;font-weight:600}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid var(--k);background:none;transition:background .3s,color .3s}
+.opt button:hover{background:#fff}.opt button[aria-pressed=true]{background:var(--k);color:#fff}
+.tk{background:#fff;border-radius:30px;padding:40px 34px}
+.tk .f{font-size:clamp(32px,3.4vw,44px);line-height:1.08}
+.tk .pr{margin:18px 0 24px;font-weight:600;font-size:20px}
+#msg{margin-top:16px;min-height:4.8em}
+
+footer{background:var(--k);color:#fff}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer .f{font-size:clamp(76px,13vw,180px);line-height:.8;letter-spacing:-.05em;color:var(--p)}
+footer small{grid-column:1/-1;font-size:15px;color:#d9c3c7;border-top:1px solid #58464b;padding-top:20px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);height:auto;max-height:none}.hero .cut{order:-1;height:52svh}.hero .t{padding:26px var(--g) 34px}
+ .hero p{margin:12px 0 18px}
+ .mot .in,#prestations .in,.res .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ #tp{min-height:0;height:56svh;order:-1}
+ .st article{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:72svh}
+}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+ .st article{animation:pile linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+ .lieu img{animation:pa linear both;animation-timeline:view()}
+}}
+@keyframes up{from{transform:translateY(60px)}}
+@keyframes pile{to{transform:scale(.9)}}
+@keyframes pa{to{transform:translateY(-15%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Frange</b><a href="#prestations">Prestations</a><a class="h" href="#visite">Le rendez-vous</a><a class="h" href="#salon">Le salon</a><a href="#reserver">Réserver</a></header>
+<main>
+<section class="hero">
+ <div class="t"><div><h1>La coupe qui tient quand vous rentrez chez vous</h1><p>Salon de coiffure et barbier à Lille. Boucles, longueurs, couleur ou dégradé : on coupe pour vos cheveux, pas pour la photo.</p><a class="cta" href="#reserver">Prendre rendez-vous</a></div>
+ <div class="sty" id="sty" role="group" aria-label="Voir un style"></div></div>
+ <div class="cut" id="cut"></div>
+</section>
+
+<section class="band mot"><div class="in"><h2 class="up">Dix minutes de conversation avant le premier coup de ciseaux</h2><p class="up">Comment vous les séchez, combien de temps vous avez le matin, ce qui vous a déplu la dernière fois. On regarde la matière à sec, on propose, et on vous dit franchement ce qui ne marchera pas.</p></div></section>
+
+<section class="band" id="prestations"><div class="in"><div><h2>Nos prestations</h2><div class="tab" id="tab" role="group" aria-label="Type de prestation"></div><div id="rows" aria-live="polite"></div></div><div class="cut" id="tp" style="border-radius:30px"></div></div></section>
+
+<section class="band" id="visite"><div class="in"><h2>Comment se passe un rendez-vous</h2></div><div class="st" id="st"></div></section>
+
+<section class="lieu" id="salon"><img src="img/salon.jpg" alt="Salon clair, fauteuils prune alignés devant un grand miroir" loading="lazy"><div><h2>Trois fauteuils, pas plus</h2><p>14, rue des Écheveaux, 59000 Lille<br>Du mardi au samedi, de 9 h 30 à 19 h 30</p></div></section>
+
+<section class="band res" id="reserver"><div class="in">
+ <div><h2>Prendre rendez-vous</h2>
+ <fieldset><legend>Prestation</legend><div class="opt" id="o-p"></div></fieldset>
+ <fieldset><legend>Jour</legend><div class="opt" id="o-j"></div></fieldset>
+ <fieldset><legend>Heure</legend><div class="opt" id="o-h"></div></fieldset></div>
+ <div class="tk"><div class="f" id="sum" aria-live="polite"></div><div class="pr" id="pr"></div><button class="cta" id="ok">Confirmer</button><p id="msg" role="status"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><div class="f">Frange</div><div><h3>Nous joindre</h3><p>03 53 01 00 45<br>bonjour@frange.example</p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 9 h 30 à 19 h 30</p></div><small>Site de démonstration : le salon et l'adresse sont fictifs. Photographies : Unsplash.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Tranche la photo en place : un trait passe, puis les deux moitiés s'écartent
+const cut=(el,src,alt,pos)=>{const old=el.querySelector('.now'),im=document.createElement('img');im.className='now';im.src=`img/${src}.jpg`;im.alt=alt;im.style.setProperty('--o',pos);
+ el.querySelectorAll('.half,.ln').forEach(e=>e.remove());
+ if(!old||calm){old?.remove();el.prepend(im);return}
+ old.remove();el.prepend(im);
+ const W=el.clientWidth,H=el.clientHeight,d=H*.2125/W*50;// décalage du trait à 12°
+ const a=50+d,b=50-d,mk=(poly,x,r)=>{const h=document.createElement('div');h.className='half';h.style.clipPath=`polygon(${poly})`;const c=old.cloneNode();c.className='';c.alt='';h.append(c);el.append(h);
+  return h.animate([{transform:'none'},{transform:`translateX(${x}%) rotate(${r}deg)`}],{duration:1050,delay:330,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}).finished.then(()=>h.remove()).catch(()=>{})};
+ mk(`0 0,${a}% 0,${b}% 100%,0 100%`,-(a+12),-5);mk(`${a}% 0,100% 0,100% 100%,${b}% 100%`,100-b+12,5);
+ const l=document.createElement('div');l.className='ln';el.append(l);
+ l.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:330,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'}).finished.then(()=>l.remove()).catch(()=>{});
+ im.animate([{transform:'scale(1.22)'},{transform:'none'}],{duration:1700,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
+
+const S=[['boucles','Boucles','Portrait d\'une personne aux cheveux afro volumineux sur fond rose','50% 40%'],['couleur','Couleur','Longs cheveux ondulés teintés en violet','50% 22%'],['longueurs','Longueurs','Longs cheveux châtains vus de dos, mains dans les cheveux','50% 40%'],['degrade','Dégradé','Une tondeuse trace un dégradé court sur la tempe','50% 35%']];
+let at=-1,stop=calm,on=true,tm=0;S.forEach(s=>{new Image().src=`img/${s[0]}.jpg`});
+$('sty').innerHTML=S.map((s,i)=>`<button id="s${i}">${s[1]}</button>`).join('');
+const show=i=>{if(i==at)return;at=i;cut($('cut'),S[i][0],S[i][2],S[i][3]);S.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',i==j))};
+S.forEach((_,i)=>$('s'+i).onclick=()=>{stop=true;show(i)});show(0);
+const see=new IntersectionObserver(l=>on=l[0].isIntersecting);see.observe($('cut'));
+setInterval(()=>{if(!stop&&on&&!document.hidden)show((at+1)%S.length)},4600);
+
+const T=[['Cheveux longs','sechoir','Une personne sèche les cheveux d\'une cliente assise','60% 40%',[['Coupe et coiffage','1 h'],['Coupe sur boucles','1 h 15'],['Brushing','40 min']]],['Cheveux courts','barbier','Un client souriant pendant une coupe au fauteuil','50% 40%',[['Coupe aux ciseaux','40 min'],['Dégradé à la tondeuse','40 min'],['Coupe et barbe','1 h']]],['Couleur','lavage','Des cheveux rincés au bac','50% 50%',[['Racines','1 h 15'],['Couleur complète','1 h 45'],['Balayage','2 h 30']]]];
+const tab=i=>{T.forEach((_,j)=>$('t'+j).setAttribute('aria-pressed',i==j));$('rows').innerHTML=T[i][4].map(r=>`<div class="row"><span class="f">${r[0]}</span><small>${r[1]}</small></div>`).join('');if(!calm)[...$('rows').children].forEach((r,j)=>r.animate([{transform:'translateY(34px)'},{transform:'none'}],{duration:600,delay:j*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));cut($('tp'),T[i][1],T[i][2],T[i][3])};
+$('tab').innerHTML=T.map((t,i)=>`<button id="t${i}">${t[0]}</button>`).join('');T.forEach((_,i)=>$('t'+i).onclick=()=>tab(i));tab(0);
+
+$('st').innerHTML=[['On parle','Assis face au miroir, cheveux secs. On fixe la longueur avec vous avant de commencer.','outils','Ciseaux, peigne et rasoir posés sur un plan de travail sombre','#f2b3ba'],['On lave','Un vrai massage, une eau à la bonne température et un soin choisi pour votre matière.','lavage','Des mains lavent des cheveux dans un bac blanc','#e4e0e2'],['On coupe, puis on vous montre','Le séchage se fait lentement, pour que vous puissiez refaire le geste seul le lendemain.','brushing','Une coiffeuse sèche les cheveux d\'une personne près d\'une fenêtre','#f7d5d8']].map((s,i)=>`<article style="--i:${i};--c:${s[4]}"><div><h3 class="f">${s[0]}</h3><p>${s[1]}</p></div><img src="img/${s[2]}.jpg" alt="${s[3]}" loading="lazy"></article>`).join('');
+
+const P=T.flatMap(t=>t[4]),days=[];for(let i=1;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()>1&&!(d.getDate()==25&&d.getMonth()==11)&&!(d.getDate()==1&&d.getMonth()==0))days.push(d)}
+const cap=s=>s[0].toUpperCase()+s.slice(1),O={p:P.map(p=>p[0]),j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))),h:['9 h 30','11 h','13 h 30','15 h','16 h 30','18 h']},R={p:0,j:0,h:2};
+const upd=()=>{for(const k in O)[...$('o-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==R[k]));$('sum').textContent=`${O.p[R.p]}, ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${O.h[R.h]}`;$('pr').textContent=`Comptez ${P[R.p][1]}`;$('msg').textContent='Vous pouvez déplacer ou annuler jusqu\'à la veille.'};
+for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((b,i)=>b.onclick=()=>{R[k]=i;upd()})}upd();
+$('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucun rendez-vous n\'est envoyé. Par téléphone : 03 53 01 00 45.';
+}
+</script>
+</body>
+</html>

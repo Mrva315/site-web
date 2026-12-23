@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Socle, salle de sport</title>
+<meta name="claude:search" content="Site vitrine d'une salle de sport fictive. Une série de douze répétitions avance au défilement, chaque répétition change la photo, et de grands mots remplis de photos glissent en sens inverse. Planning par jour, trois formules, séance d'essai. Noir, blanc et rouge. Fitness, gym, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--k:#0c0c0d;--r:#e3261b;--m:#b8b8bd;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--k);color:#fff;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.x{font-stretch:120%;font-weight:800}
+h1,h2{font-size:clamp(34px,4.6vw,52px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,92px);line-height:.92}
+h3{font-size:21px;font-weight:700;line-height:1.25}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;background:var(--r);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .4s var(--e)}
+.cta:hover{background:#fff;color:var(--k);transform:translateY(-3px)}
+
+header{position:sticky;top:0;z-index:20;height:64px;background:var(--k);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
+header b{font-size:25px;font-stretch:125%;font-weight:900;letter-spacing:-.04em;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header a:hover{color:#ff6a5f}
+
+.hero{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:1000px;overflow:clip}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0dd9,#0c0c0d33 65%),linear-gradient(transparent 60%,var(--k))}
+.hero .t{position:absolute;z-index:2;inset:0 var(--g) clamp(28px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end;gap:26px}
+.hero h1{max-width:9.5em}
+.hero .t>div{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center}
+.hero p{max-width:44ch;font-size:18px}
+
+/* Mots remplis de photos */
+.mots{padding:clamp(40px,6vw,90px) 0;overflow:clip}
+.mots div{font-stretch:125%;font-weight:900;font-size:clamp(84px,18.5vw,300px);line-height:.88;letter-spacing:-.055em;white-space:nowrap;width:max-content;background:var(--i) 50% 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(var(--l,1.15));padding-right:.1em}
+
+/* La série : douze répétitions */
+#serie{height:640svh;position:relative}
+.stage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:clip;background:#000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.stage img.on{visibility:visible}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0c0c0de6)}
+.hud{position:absolute;z-index:3;inset:auto var(--g) clamp(24px,5vh,52px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,60px);align-items:end}
+#n{font-stretch:125%;font-weight:900;font-size:clamp(150px,30vw,440px);line-height:.72;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.hud h2{margin-bottom:10px}.hud p{max-width:40ch}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:22px}
+.bar i{height:8px;background:#ffffff4d;transition:background .2s}.bar i.on{background:var(--r)}
+
+/* Planning */
+.wh{background:#fff;color:var(--k)}.wh :focus-visible{outline-color:var(--r)}
+.day{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:34px 0 10px}
+.day button{min-height:58px;border:0;background:#ececee;font-weight:700;padding:0;transition:background .25s,color .25s}
+.day button:hover{background:#d9d9dd}
+.day button[aria-pressed=true]{background:var(--r);color:#fff}
+.ses{display:grid;grid-template-columns:7em minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--k);position:relative}
+.ses .x{white-space:nowrap;font-size:clamp(23px,2.6vw,34px);line-height:1;letter-spacing:-.03em}
+.ses button{min-height:46px;padding:0 20px;border:2px solid var(--k);background:none;font-weight:700;transition:background .25s,color .25s}
+.ses button:hover,.ses button[aria-pressed=true]{background:var(--k);color:#fff}
+#pmsg{margin-top:20px;min-height:1.6em;font-weight:600}
+
+/* Espaces */
+.esp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:40px}
+.esp figure{margin:0;overflow:clip;position:relative;height:clamp(260px,34vw,470px)}
+.esp figure:nth-child(1),.esp figure:nth-child(4){grid-column:span 7}.esp figure:nth-child(2),.esp figure:nth-child(3){grid-column:span 5}
+.esp img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--e)}
+.esp figure:hover img{scale:1.07}
+.esp figcaption{position:absolute;left:0;bottom:0;background:var(--k);padding:12px 20px 6px 0;font-weight:700;font-size:20px}
+
+/* Formules */
+.off{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.off button{border:0;background:#1d1d20;text-align:left;padding:30px 28px;display:flex;flex-direction:column;gap:16px;min-height:300px;transition:background .3s,transform .5s var(--e)}
+.off button:hover{transform:translateY(-8px)}
+.off button[aria-pressed=true]{background:var(--r)}
+.off .x{white-space:nowrap;font-size:clamp(44px,4.7vw,66px);line-height:.85;letter-spacing:-.06em}
+.go{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin-top:26px}.go p{flex:1 1 300px}
+
+footer{background:#fff;color:var(--k)}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer .x{font-weight:900;font-size:clamp(72px,12vw,170px);line-height:.75;letter-spacing:-.06em}
+footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);padding-top:18px}
+@media(max-width:760px){
+ header{gap:18px}header a.h{display:none}
+ .hud{grid-template-columns:minmax(0,1fr)}
+ .ses{grid-template-columns:4.6em minmax(0,1fr) auto}.ses>span:nth-child(3){grid-column:2;grid-row:2;font-size:15px}.ses button{grid-row:1/3;grid-column:3;padding:0 14px}
+ .esp figure:nth-child(n){grid-column:1/-1}
+ .off,footer .in{grid-template-columns:minmax(0,1fr)}.off button{min-height:190px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero img{animation:zo 2.4s var(--e) both}
+ .hero .t{animation:in 1s var(--e) both}
+ @supports(animation-timeline:view()){
+ .mots div{animation:sl linear both;animation-timeline:view()}.mots div:nth-child(even){animation-name:sr}
+ .esp img{animation:pa linear both;animation-timeline:view()}
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}}
+}
+@keyframes zo{from{transform:scale(1.25)}}
+@keyframes in{from{transform:translateY(60px)}}
+@keyframes sl{from{transform:translateX(12vw)}to{transform:translateX(-45vw)}}
+@keyframes sr{from{transform:translateX(-45vw)}to{transform:translateX(6vw)}}
+@keyframes pa{from{transform:scale(1.2) translateY(-7%)}to{transform:scale(1.2) translateY(7%)}}
+@keyframes up{from{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Socle</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a href="#formules">Formules</a></header>
+<main>
+<section class="hero"><img src="img/hero.jpg" alt="Une personne charge un disque sur une barre dans une salle de musculation" fetchpriority="high"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><a class="cta" href="#formules">Essayer une séance</a><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p></div></div></section>
+
+<section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.jpg)">Soulever, encore</div><div style="--i:url(img/cours.jpg)">Tirer, pousser</div><div style="--i:url(img/abdos.jpg)">Puis respirer</div></section>
+
+<section id="serie" aria-label="Une série de douze répétitions"><div class="stage" id="stage"><div class="hud"><div id="n" aria-hidden="true">1</div><div><h2 id="ph"></h2><p id="pt"></p></div><div class="bar" id="bar"></div></div></div></section>
+
+<section class="band wh" id="planning"><div class="in"><h2>Le planning de la semaine</h2><div class="day" id="day" role="group" aria-label="Jour"></div><div id="ses"></div><p id="pmsg" role="status"></p></div></section>
+
+<section class="band" id="espaces"><div class="in"><h2 class="up">1 200 m² pour ne jamais attendre son tour</h2><div class="esp" id="esp"></div></div></section>
+
+<section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Trois formules, à vous de choisir</h2><div class="off" id="off"></div><div class="go"><button class="cta" id="ok">Demander ma séance d'essai</button><p id="msg" role="status"></p></div></div></section>
+</main>
+<footer class="band"><div class="in"><div class="x">Socle</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br>05 36 49 00 71</p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs. Photographies : Unsplash.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// La série : le défilement compte les répétitions, chacune change la photo
+const im=['barre','haltere','tirage','dos','banc','cardio'];
+im.forEach(n=>{const e=new Image();e.src=`img/${n}.jpg`;e.alt='';$('stage').prepend(e)});
+const pics=[...$('stage').querySelectorAll('img')].reverse();
+$('bar').innerHTML='<i></i>'.repeat(12);
+const PH=[[1,'Échauffement','On apprend le geste à vide. Un coach corrige l\'angle avant d\'ajouter le moindre disque.'],[5,'La charge monte','Vos poids sont notés à chaque séance. Vous savez toujours quoi mettre sur la barre.'],[9,'Les dernières comptent','Celles qui font progresser. Il y a quelqu\'un à côté de vous pour les finir proprement.']];
+let rep=0,ph=null;
+const set=n=>{if(n==rep)return;rep=n;$('n').textContent=n;pics.forEach((p,i)=>p.classList.toggle('on',i==(n-1)%6));[...$('bar').children].forEach((b,i)=>b.classList.toggle('on',i<n));
+ const p=PH.findLast(x=>n>=x[0]);if(p!=ph){ph=p;$('ph').textContent=p[1];$('pt').textContent=p[2]}
+ if(!calm){pics[(n-1)%6].animate([{transform:'scale(1.16)'},{transform:'scale(1.02)'}],{duration:700,easing:'cubic-bezier(.1,.9,.2,1)',fill:'both'});$('n').animate([{transform:'translateY(16%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.1,.9,.2,1)'})}};
+const sc=()=>{const s=$('serie').getBoundingClientRect(),q=Math.min(.999,Math.max(0,(64-s.top)/(s.height-$('stage').offsetHeight)));set(1+Math.floor(q*12))};
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+
+// Planning
+const D=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],C={f:['Force','Barre et charges lourdes'],h:['Circuit','Cardio et poids, 45 minutes'],m:['Mobilité','Souplesse et dos'],p:['Pilates','Gainage au sol'],b:['Bases','Pour bien débuter']};
+const W=[[['7 h','f'],['12 h 30','h'],['18 h 30','b'],['19 h 45','p']],[['7 h','h'],['12 h 30','m'],['18 h 30','f']],[['10 h','b'],['12 h 30','p'],['18 h 30','h'],['19 h 45','m']],[['7 h','f'],['12 h 30','h'],['18 h 30','p']],[['7 h','m'],['12 h 30','f'],['18 h','h']],[['9 h 30','b'],['10 h 45','h'],['14 h','m']],[['10 h','p'],['11 h 15','m']]];
+let d=(new Date().getDay()+6)%7;const got=new Set();
+$('day').innerHTML=D.map((x,i)=>`<button id="d${i}" aria-label="${x}">${x.slice(0,3)}</button>`).join('');
+const day=i=>{d=i;D.forEach((_,j)=>$('d'+j).setAttribute('aria-pressed',i==j));$('ses').innerHTML=W[i].map(([h,c],j)=>`<div class="ses"><span class="x">${h}</span><span class="x">${C[c][0]}</span><span>${C[c][1]}</span><button data-k="${i}-${j}" aria-label="Choisir ${C[c][0]} à ${h}"></button></div>`).join('');lab();
+ if(!calm)[...$('ses').children].forEach((r,j)=>r.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:520,delay:j*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
+const lab=()=>{$('ses').querySelectorAll('button').forEach(b=>{const o=got.has(b.dataset.k);b.textContent=o?'Choisi':'Choisir';b.setAttribute('aria-pressed',o)});const n=got.size;$('pmsg').textContent=n?`${n} cours choisi${n>1?'s':''} dans votre semaine.`:'Choisissez vos cours pour composer votre semaine.'};
+$('ses').onclick=e=>{const k=e.target.dataset.k;if(!k)return;got.has(k)?got.delete(k):got.add(k);lab()};D.forEach((_,i)=>$('d'+i).onclick=()=>day(i));day(d);
+
+$('esp').innerHTML=[['rack','Poids libres','Rangée d\'haltères le long des baies vitrées'],['groupe','Studio des cours','Un groupe s\'échauffe bras levés dans un studio en brique'],['cardio','Plateau cardio','Tapis de course et machines devant de grandes fenêtres'],['salle','Machines guidées','Grande salle blanche remplie de machines']].map(x=>`<figure><img src="img/${x[0]}.jpg" alt="${x[2]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
+
+// Formules
+const A=[['Libre','Accès à la salle, tous les jours.'],['Cours','La salle et tous les cours en groupe.'],['Suivi','Tout, plus une séance avec un coach chaque semaine.']];let of=1;
+$('off').innerHTML=A.map((a,i)=>`<button id="a${i}"><span class="x">${a[0]}</span><span style="margin-top:auto;font-size:19px">${a[1]}</span></button>`).join('');
+const up=()=>{A.forEach((_,i)=>$('a'+i).setAttribute('aria-pressed',i==of));$('msg').textContent=`Formule ${A[of][0]}. On commence toujours par une séance d'essai.`};
+A.forEach((_,i)=>$('a'+i).onclick=()=>{of=i;up()});up();
+$('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune demande n\'est envoyée. Par téléphone : 05 36 49 00 71.';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vauclair immobilier</title>
+<meta name="claude:search" content="Site vitrine d'une agence immobilière fictive. En défilant, on entre dans une villa : la photo s'agrandit puis chaque pièce s'ouvre comme une porte. On filtre les biens par type et on ouvre une fiche. Blanc, encre et bleu cobalt, grandes photographies. Annonces, real estate, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0f1b2d;--blue:#1f4bff;--soft:#eef1f4;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Outfit,"Avenir Next",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;font-size:clamp(34px,4.3vw,52px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h3{font-weight:500;font-size:21px;line-height:1.25}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(72px,9vw,136px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:500;text-decoration:none;transition:background .3s,transform .4s var(--e)}
+.cta:hover{background:#0d34d6;transform:translateY(-2px)}
+
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--g)}
+header b{font-weight:600;font-size:22px;letter-spacing:-.03em;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header a:hover{color:var(--blue)}
+
+/* La visite */
+#tour{height:560svh;position:relative}
+.stage{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:clip;background:#fff}
+.stage .ttl{position:absolute;left:var(--g);top:50%;translate:0 -50%;width:min(420px,33vw);z-index:1}
+.ttl p{margin:20px 0 28px;max-width:36ch}
+.shot{position:absolute;inset:0;will-change:clip-path;z-index:2}
+.shot img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0b1420c9);opacity:var(--o,0)}
+.cap{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:clamp(24px,5vh,56px);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
+.cap strong{display:block;font-weight:300;font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.045em}
+.cap span{font-size:18px;max-width:32ch;display:block;margin-top:14px}
+.cap>div:first-child>*{transition:opacity .35s,transform .6s var(--e)}
+.cap.sw>div:first-child>*{opacity:0;transform:translateY(24px)}
+#dots{display:flex;gap:4px;pointer-events:auto}
+#dots button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+#dots i{width:12px;height:12px;border-radius:6px;background:#fff;opacity:.55;transition:width .4s var(--e),opacity .4s}
+#dots [aria-current=true] i{width:34px;opacity:1}
+#dots button:focus-visible{outline-color:#fff}
+
+/* Les biens */
+.fil{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin:32px 0 28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--soft);transition:background .3s,color .3s}
+.seg button:hover{background:#dde3ea}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.card{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.card:first-child:nth-last-child(n+4){grid-column:span 2}
+.card .im{display:block;height:320px;border-radius:20px;overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.card:hover img,.card:focus-visible img{transform:scale(1.08)}
+.card .go{position:absolute;right:14px;bottom:14px;background:#fff;border-radius:12px;padding:9px 16px;font-weight:500;transform:translateY(64px);transition:transform .5s var(--e)}
+.card:hover .go,.card:focus-visible .go{transform:none}
+.card .tx{display:grid;grid-template-columns:1fr auto;gap:0 14px;margin-top:16px}
+.card b{font-weight:500;font-size:20px}
+.card small{font-size:16px;color:#4d5a6b;grid-column:1/-1}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+dialog{border:0;padding:0;margin:auto;width:min(1080px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:24px;overflow:auto;color:inherit}
+dialog::backdrop{background:#0b1420b8}
+dialog[open]{animation:pop .6s var(--e)}
+@keyframes pop{from{transform:translateY(60px) scale(.96)}}
+.sheet{display:grid;grid-template-columns:1.35fr 1fr}
+.sheet>img{width:100%;height:100%;min-height:460px;object-fit:cover}
+.sheet>div{padding:36px 32px;display:flex;flex-direction:column;gap:16px}
+.sheet dl{display:grid;grid-template-columns:1fr auto;margin:0;gap:0}.sheet dt,.sheet dd{margin:0;padding:11px 0;border-top:1px solid #d5dbe2}.sheet dd{font-weight:500}
+#x{position:sticky;float:right;top:12px;margin:12px 12px -60px;z-index:2;width:48px;height:48px;border-radius:14px;border:0;background:#fff;font-size:26px;line-height:1}
+
+.sell .in{display:grid;grid-template-columns:1fr 1fr;gap:40px 7vw;align-items:center}
+.sell figure{margin:0;height:min(720px,84svh);border-radius:24px;overflow:clip}
+.sell figure img{width:100%;height:116%;object-fit:cover}
+.sell ol{list-style:none;margin:32px 0 0;padding:0}.sell li{padding:22px 0;border-top:1px solid #cfd6de}
+.sell li p{color:#3d4a5c}
+
+footer{background:var(--blue);color:#fff}
+footer .in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+footer a{color:#fff}
+footer small{grid-column:1/-1;border-top:1px solid #ffffff66;padding-top:20px;font-size:15px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ .stage .ttl{top:24px;translate:none;width:auto;right:var(--g)}.ttl p{margin:12px 0 18px}
+ .cap{flex-direction:column;align-items:start;gap:8px}#dots{margin-left:-14px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .im{height:260px}
+ .sell .in,.sheet,footer .in{grid-template-columns:minmax(0,1fr)}
+ .sheet>img{min-height:0;height:300px}.sheet>div{padding:24px 20px}
+ .sell figure{height:60svh}
+}
+@media(max-width:560px){#grid{grid-template-columns:minmax(0,1fr)}.card:first-child:nth-last-child(n+4){grid-column:auto}.seg button{padding:0 15px}.card .go{display:none}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .card .im{animation:ri both var(--e);animation-timeline:view();animation-range:entry 0% entry 90%}
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+ .sell figure img{animation:pa linear both;animation-timeline:view()}
+}}
+@keyframes ri{from{clip-path:inset(18% 6% 0 6% round 20px);transform:translateY(50px)}to{clip-path:inset(0 round 20px)}}
+@keyframes up{from{transform:translateY(60px)}}
+@keyframes pa{to{transform:translateY(-13.7%)}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Vauclair</b><a href="#biens">Biens</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a></header>
+
+<main>
+<section id="tour" aria-label="Visite d'une villa">
+ <div class="stage" id="stage">
+  <div class="ttl"><h1>Entrez, la visite commence ici</h1><p>Villas, maisons et appartements entre Marseille et Nice, choisis et visités par notre équipe. Faites défiler pour passer la porte.</p><a class="cta" href="#biens">Voir les biens</a></div>
+  <div class="cap" id="cap"><div><strong id="c1"></strong><span id="c2"></span></div><div id="dots"></div></div>
+ </div>
+</section>
+
+<section class="band" id="biens"><div class="in">
+ <h2>Nos biens en ce moment</h2>
+ <div class="fil"><div class="seg" id="seg" role="group" aria-label="Type de bien"></div></div>
+ <div id="grid"></div>
+</div></section>
+
+<section class="band sell" id="vendre"><div class="in">
+ <figure><img src="img/sejour.jpg" alt="Salon baigné de soleil, fauteuils en cuir et grandes plantes" loading="lazy"></figure>
+ <div><h2 class="up">Vendre sans y passer vos soirées</h2>
+ <ol><li class="up"><h3>Une estimation argumentée</h3><p>Nous visitons, comparons avec les ventes du quartier et vous remettons un avis écrit sous une semaine.</p></li>
+ <li class="up"><h3>De vraies photographies</h3><p>Un reportage à la bonne heure du jour, un plan coté et une visite filmée.</p></li>
+ <li class="up"><h3>Des visites triées</h3><p>Nous vérifions le projet et le financement avant d'ouvrir votre porte.</p></li></ol></div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+ <div><h2>Parlons de votre projet</h2></div>
+ <div><h3>Agence</h3><p>21, cours des Platanes<br>13100 Aix-en-Provence<br>04 65 71 00 18</p></div>
+ <div><h3>Horaires</h3><p>Du lundi au samedi<br>de 9 h 30 à 19 h<br>bonjour@vauclair.example</p></div>
+ <small>Site de démonstration : l'agence et les biens sont fictifs. Photographies : Unsplash.</small>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Fermer la fiche">×</button><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+// Visite : la villa s'agrandit, puis chaque pièce s'ouvre au centre comme une porte
+const rooms=[['villa','La villa','240 m² sur deux niveaux, une piscine au pied du séjour.','Villa blanche contemporaine à deux niveaux devant une longue piscine'],['salon','Le séjour','62 m² ouverts sur le jardin.','Grand séjour moderne, canapé clair et mur de bois'],['cuisine','La cuisine','Un îlot pour six, juste à côté du séjour.','Cuisine blanche et bois avec îlot et suspensions noires'],['chambre','La suite','28 m², de plain-pied avec le patio.','Chambre blanche ouverte sur l\'extérieur par de grandes portes vitrées']];
+const shots=rooms.map((r,i)=>{const d=document.createElement('div');d.className='shot';d.innerHTML=`<img src="img/${r[0]}.jpg" alt="${r[3]}">`;$('stage').insertBefore(d,$('cap'));return d});
+$('dots').innerHTML=rooms.map((r,i)=>`<button id="d${i}" aria-label="${r[1]}"><i></i></button>`).join('');
+// Étapes en fraction du défilement
+const seg=[[0,.17],[.27,.45],[.52,.70],[.77,.95]],stops=[.2,.48,.735,.98];let room=-1;
+rooms.forEach((_,i)=>$('d'+i).onclick=()=>{const t=$('tour');scrollTo({top:t.offsetTop-68+(t.offsetHeight-$('stage').offsetHeight)*stops[i],behavior:calm?'auto':'smooth'})});
+const name=i=>{if(i==room)return;const first=room<0;room=i;const put=()=>{$('c1').textContent=rooms[room][1];$('c2').textContent=rooms[room][2];$('cap').classList.remove('sw')};rooms.forEach((_,j)=>$('d'+j).setAttribute('aria-current',i==j));if(first||calm)put();else{$('cap').classList.add('sw');setTimeout(put,320)}};
+let cur=0;
+const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,small=W<861,k=seg.map(([a,b])=>io(cl((p-a)/(b-a))));
+ const e=k[0],i0=small?[H*.47,W*.04,H*.03,W*.04]:[H*.05,W*.05,H*.07,W*.42];
+ if(small){const b=document.querySelector('.ttl').getBoundingClientRect(),s=$('stage').getBoundingClientRect();i0[0]=Math.min(H*.7,b.bottom-s.top+24)}
+ const x=v=>(v*(1-e)).toFixed(1)+'px';
+ shots[0].style.clipPath=`inset(${x(i0[0])} ${x(i0[1])} ${x(i0[2])} ${x(i0[3])} round ${x(26)})`;
+ const cx=(i0[3]-i0[1])/2*(1-e),cy=(i0[0]-i0[2])/2*(1-e),fit=Math.max((W-i0[1]-i0[3])/W,(H-i0[0]-i0[2])/H),base=Math.min(1,fit*1.12);
+ shots.forEach((s,i)=>{const n=k[i+1]||0,im=s.firstChild;
+  if(i){const q=k[i];s.style.visibility=q>0?'visible':'hidden';s.style.clipPath=`inset(${((1-q)*(1-q)*34+(q<.02?4:0)).toFixed(2)}% ${((1-q)*50).toFixed(2)}% ${((1-q)*(1-q)*22).toFixed(2)}% ${((1-q)*50).toFixed(2)}%)`;im.style.transform=`scale(${(1.3-.3*q+n*.5).toFixed(4)})`}
+  else im.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${(base+(1-base)*e+n*.5).toFixed(4)})`;
+  s.style.setProperty('--o',i?1:e.toFixed(2))});
+ $('cap').style.opacity=cl(e*3-2).toFixed(2);$('dots').style.visibility=e>.7?'visible':'hidden';
+ let r=0;k.forEach((v,i)=>{if(v>.5)r=i});name(r)};
+const goal=()=>{const t=$('tour');return cl((scrollY-(t.offsetTop-68))/(t.offsetHeight-$('stage').offsetHeight))};
+cur=goal();paint(cur);
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)>.00005){cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+addEventListener('resize',()=>paint(cur));document.fonts?.ready.then(()=>paint(cur));
+
+// Biens
+const B=[
+ {i:'palmier',t:'Villa',n:'Villa des Palmes',v:'Antibes',s:240,c:7,d:'Deux étages de terrasses autour d\'une piscine, à l\'abri des regards derrière les palmiers.',x:'Piscine'},
+ {i:'blanche',t:'Villa',n:'Villa Calade',v:'Cassis',s:186,c:5,d:'Des volumes blancs posés en escalier, avec une terrasse à chaque niveau.',x:'Piscine et spa'},
+ {i:'patio',t:'Villa',n:'Villa Patio',v:'Hyères',s:165,c:5,d:'Un plain-pied dont toutes les pièces regardent le bassin.',x:'Plain-pied'},
+ {i:'moderne',t:'Maison',n:'Maison Cobalt',v:'Aix-en-Provence',s:172,c:6,d:'Une maison récente, sobre côté rue, avec un jardin déjà planté.',x:'Jardin'},
+ {i:'baie',t:'Appartement',n:'Appartement Horizon',v:'Nice',s:118,c:4,d:'Un angle entièrement vitré, du soleil du matin jusqu\'au soir.',x:'Vue dégagée'},
+ {i:'sejour',t:'Appartement',n:'Appartement Longchamp',v:'Marseille',s:104,c:4,d:'Un grand salon plein sud, et assez de murs pour accrocher ce que vous aimez.',x:'Plein sud'},
+ {i:'plantes',t:'Appartement',n:'Appartement du Cours',v:'Aix-en-Provence',s:71,c:3,d:'Une pièce claire et calme, avec de vraies étagères pour les livres.',x:'Au calme'},
+ {i:'parquet',t:'Appartement',n:'Appartement Préfecture',v:'Marseille',s:78,c:3,d:'Parquet en bon état, larges fenêtres et cuisine séparée.',x:'Parquet'},
+ {i:'studio',t:'Appartement',n:'Deux-pièces du Port',v:'Toulon',s:46,c:2,d:'Compact et bien pensé, une porte-fenêtre sur la rue colorée.',x:'Balcon'}];
+let type='Tous';const types=[['Tous','Tous'],['Villa','Villas'],['Maison','Maisons'],['Appartement','Appartements']];
+$('seg').innerHTML=types.map(([k,l])=>`<button id="t-${k}">${l}</button>`).join('');
+const els=new Map(B.map(b=>{const e=document.createElement('button');e.className='card';e.style.viewTransitionName='b-'+b.i;e.innerHTML=`<span class="im"><img src="img/${b.i}.jpg" alt="${b.n}" loading="lazy"><span class="go">Voir la fiche</span></span><span class="tx"><b>${b.n}</b><small>${b.v}, ${b.c} pièces, ${b.s} m²</small></span>`;e.onclick=()=>open(b);return[b,e]}));
+let sig='';const list=anim=>{const L=B.filter(b=>type=='Tous'||b.t==type),k=L.map(b=>b.i).join();types.forEach(([t])=>$('t-'+t).setAttribute('aria-pressed',t==type));if(k==sig)return;sig=k;const put=()=>{$('grid').replaceChildren(...L.map(b=>els.get(b)))};if(anim&&!calm&&document.startViewTransition)document.startViewTransition(put);else put()};
+types.forEach(([t])=>$('t-'+t).onclick=()=>{type=t;list(1)});list();
+const open=b=>{$('sheet').innerHTML=`<img src="img/${b.i}.jpg" alt="${b.n}"><div><h2 id="dt" style="font-size:32px">${b.n}</h2><p>${b.d}</p><dl><dt>Ville</dt><dd>${b.v}</dd><dt>Surface</dt><dd>${b.s} m²</dd><dt>Pièces</dt><dd>${b.c}</dd><dt>Atout</dt><dd>${b.x}</dd></dl><button class="cta" id="sim">Demander une visite</button></div>`;$('dlg').showModal();$('dlg').scrollTop=0;$('sim').onclick=()=>{$('dlg').close();$('contact').scrollIntoView({behavior:calm?'auto':'smooth'})}};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+
+// Garde le filtre si la page se met à jour pendant la visite
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({type}));hot?.ready?.(d=>{if(types.some(t=>t[0]==d?.type)){type=d.type;list()}});
+}
+</script>
+</body>
+</html>
