@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Corolle, fleuriste</title>
+<title>Les Fleurs de Margaux, fleuriste</title>
+<meta name="description" content="Les Fleurs de Margaux, fleuriste : bouquets de saison et livraison. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un fleuriste fictif. Au défilement, une fleur découpée dans la photo s'ouvre et tourne pour révéler chaque saison. On choisit un bouquet, sa taille et le jour de livraison, et un calendrier montre les fleurs du mois. Vert d'eau, framboise et blanc. Florist, flower shop, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--m:#a9d8c0;--k:#10362a;--f:#b81d56;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
@@ -102,11 +105,17 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 @keyframes pa{to{transform:translateY(-15%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 h1{max-width:8.2em}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:570px){header{gap:12px}header b{font-size:20px;margin-right:auto}header a{display:none}header a:last-of-type{display:inline-flex!important}}
+@media(max-width:359px){header b{font-size:17px}}
+/* Petits téléphones : la feuille sombre ne passe plus sous le lien */
+@media(max-width:480px) and (max-height:720px){.ph img{object-position:17% 50%}}
 </style>
 </head>
 <body>
 <section class="hero"><div class="ph"><img src="img/hero.jpg" alt="Gerberas roses et baies dans un vase, sur un fond vert d'eau" fetchpriority="high"><img src="img/hero.jpg" alt=""></div>
- <header><b>Corolle</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a href="#cal">Calendrier</a></header>
+ <header><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a href="#cal">Calendrier</a></header>
  <div class="t"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, livrés à vélo le jour même.</p><a class="cta" href="#bq">Choisir un bouquet</a></div>
 </section>
 <main>
@@ -125,7 +134,7 @@ h1{max-width:8.2em}
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=t=>t*t*(3-2*t);
 // Éclosion : un masque en forme de fleur grandit et tourne sur la photo de la saison
 const S=[['tulipes','Printemps','Tulipes, renoncules et premières pivoines, encore fermées le matin.','Bouquet de tulipes roses dans un vase transparent','50% 42%'],['cosmos','Été','Cosmos, tournesols et herbes folles. Les bouquets débordent un peu.','Cosmos blancs devant un ciel bleu','50% 70%'],['dahlia','Automne','Les dahlias, énormes, jusqu\'aux premières gelées.','Gros plan d\'un dahlia blanc et mauve sur fond noir','50% 50%'],['nuit','Hiver','Roses de jardin, feuillages et fleurs séchées dans des tons profonds.','Bouquet sombre de roses crème, chardons et feuillages','50% 50%']];
-const F=S.map(s=>{const f=document.createElement('figure');f.innerHTML=`<img src="img/${s[0]}.jpg" alt="${s[3]}" style="object-position:${s[4]}">`;$('stage').insertBefore(f,$('cap'));return f});
+const F=S.map(s=>{const f=document.createElement('figure');f.innerHTML=`<img src="img/${s[0]}.jpg" alt="${s[3]}" fetchpriority="low" style="object-position:${s[4]}">`;$('stage').insertBefore(f,$('cap'));return f});
 const flower=(cx,cy,R,rot,n,d)=>{let p='';for(let i=0;i<=n*14;i++){const a=i/(n*14)*Math.PI*2,r=R*(1-d+d*Math.pow(Math.abs(Math.cos(a*n/2)),.7));p+=(i?'L':'M')+(cx+Math.cos(a+rot)*r).toFixed(1)+' '+(cy+Math.sin(a+rot)*r).toFixed(1)}return p+'Z'};
 const seg=[[0,.2],[.28,.46],[.53,.71],[.78,.95]],N=[6,8,12,7];let cur=0,at=-1;
 const name=i=>{if(i==at)return;const first=at<0;at=i;const put=()=>{$('c1').textContent=S[at][1];$('c2').textContent=S[at][2];$('cap').classList.remove('sw')};if(first||calm)put();else{$('cap').classList.add('sw');setTimeout(put,280)}};
@@ -136,14 +145,15 @@ const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,D=Math.
  $('cap').style.opacity=cl(io(cl(p/.2))*4-3).toFixed(2);name(r)};
 const goal=()=>{const t=$('sais');return cl((scrollY-t.offsetTop)/(t.offsetHeight-$('stage').offsetHeight))};
 cur=goal();paint(cur);addEventListener('resize',()=>paint(cur));
-if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)>.00005){cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{let run=false;const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)<=.00005){run=false;return}cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur);requestAnimationFrame(tick)},go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
 
 // Bouquets
 const B=[['pivoines','Le Champêtre','Tons crème et pêche, feuillage souple','42%'],['bouquet','Le Vif','Rouge et orange, tiges hautes','48%'],['renoncules','Le Gourmand','Fleurs rondes, rose et vanille','35%'],['roses','Le Classique','Roses de jardin, très parfumées','35%'],['tournesols','Le Plein soleil','Tournesols, rien d\'autre','50%'],['coeur','Le Déclaré','Roses, œillets et touches de jaune','35%']];
 $('cards').innerHTML=B.map((b,i)=>`<button id="b${i}"><span class="i"><img src="img/${b[0]}.jpg" alt="" style="--y:${b[3]}" loading="lazy"></span><span class="c">${b[1]}</span><span>${b[2]}</span></button>`).join('');
-const days=[];for(let i=0;days.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1&&!(d.getDate()==25&&d.getMonth()==11)&&!(d.getDate()==1&&d.getMonth()==0))days.push(d)}
+// Après la fermeture, on ne propose plus de livraison le jour même
+const t0=new Date(),days=[];for(let i=t0.getHours()+t0.getMinutes()/60>=(t0.getDay()?19.5:13)?1:0;days.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1&&!(d.getDate()==25&&d.getMonth()==11)&&!(d.getDate()==1&&d.getMonth()==0))days.push(d)}
 const cap=s=>s[0].toUpperCase()+s.slice(1),O={t:['Simple','Généreux','Immense'],j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})))},R={b:0,t:1,j:1};
-const upd=()=>{B.forEach((_,i)=>$('b'+i).setAttribute('aria-pressed',i==R.b));for(const k in O)[...$('o-'+k).children].forEach((x,i)=>x.setAttribute('aria-pressed',i==R[k]));$('msg').textContent=`${B[R.b][1]}, taille ${O.t[R.t].toLowerCase()}, livré ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}. Carte écrite à la main comprise.`};
+const upd=()=>{B.forEach((_,i)=>$('b'+i).setAttribute('aria-pressed',i==R.b));for(const k in O)[...$('o-'+k).children].forEach((x,i)=>x.setAttribute('aria-pressed',i==R[k]));$('msg').textContent=`${B[R.b][1]}, format ${O.t[R.t].toLowerCase()}, livré ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}. Carte écrite à la main comprise.`};
 B.forEach((_,i)=>$('b'+i).onclick=()=>{R.b=i;upd()});
 for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((x,i)=>x.onclick=()=>{R[k]=i;upd()})}upd();
 $('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune commande n\'est envoyée. Par téléphone : 02 61 91 00 53.';

@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Atelier Mornay architectes</title>
+<title>Delorme &amp; Vasseur Architectes</title>
+<meta name="description" content="Delorme &amp; Vasseur, atelier d'architecture : maisons neuves, extensions et rénovations. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un atelier d'architecture fictif. Des photographies de maisons se composent par lames verticales sur le premier écran. Galerie de projets en photo, maquette dont on fait tourner le soleil, méthode étage par étage, contact. Style blanc, béton et noir, très épuré. Portfolio, landing page, showcase.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/soir.jpg" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--b:#d8d8d4;--k:#141413;--y:#ffe600;--g:max(5vw,16px)}
@@ -72,7 +75,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .meth{background:var(--b);padding-block:0}
 .meth .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4vw}
 .meth .fig{position:sticky;top:64px;height:calc(100svh - 64px);padding:24px 0}
-.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;opacity:.65;transition:opacity .5s}
 .step.on{opacity:1}
 .step h3{font-size:clamp(28px,3vw,40px);line-height:1.08;margin-bottom:14px}
 .step p{max-width:42ch}
@@ -119,10 +122,13 @@ footer small{grid-column:1/-1;font-size:14px;color:#b9b9b3;border-top:1px solid 
 @keyframes bar{to{transform:none}}
 @keyframes in{from{transform:translateY(40px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:480px){header b{font-size:18px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
 </style>
 </head>
 <body>
-<header><b>Atelier Mornay</b><a href="#proj">Projets</a><a href="#methode">Méthode</a><a class="h" href="#services">Missions</a><a href="#contact">Contact</a><i id="bar"></i></header>
+<header><b>Delorme &amp; Vasseur</b><a href="#proj">Projets</a><a href="#methode">Méthode</a><a class="h" href="#services">Missions</a><a href="#contact">Contact</a><i id="bar"></i></header>
 
 <main>
 <section class="open">
@@ -134,7 +140,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#b9b9b3;border-top:1px solid 
  <h2 class="up">Chaque projet commence par une course du soleil</h2>
  <div class="up"><p>Avant de tracer un mur, nous relevons où la lumière entre en décembre, où elle brûle en juillet, et ce que le voisin voit. Le plan vient ensuite, souvent plus simple que prévu.</p><p>L'atelier travaille en petite équipe. La personne qui dessine votre maison est aussi celle qui suit le chantier.</p></div>
 </div></section>
-<div class="grow"><img src="img/terrasse.jpg" alt="Escalier et terrasse derrière de grandes baies vitrées, vus depuis l'intérieur" loading="lazy"></div>
+<div class="grow"><img src="img/terrasse.jpg" alt="Escalier et terrasse derrière de grandes baies vitrées, vus depuis l'intérieur" loading="lazy" decoding="async"></div>
 <section class="band" id="proj" >
  <div class="ph"><h2>Projets choisis</h2><div class="nav"><button id="prev" aria-label="Projet précédent">←</button><button id="next" aria-label="Projet suivant">→</button></div></div>
  <div id="rail" tabindex="0" aria-label="Galerie de projets"></div>
@@ -163,7 +169,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#b9b9b3;border-top:1px solid 
 </div></section>
 
 <section class="band" id="services"><div class="in srv">
- <div><h2 class="up">Ce que nous prenons en charge</h2><figure><img src="img/plan.jpg" alt="Deux mains tracent un plan au crayon sur une table" loading="lazy"></figure></div>
+ <div><h2 class="up">Ce que nous prenons en charge</h2><figure><img src="img/plan.jpg" alt="Deux mains tracent un plan au crayon sur une table" loading="lazy" decoding="async"></figure></div>
  <ul>
   <li><h3>Maison neuve</h3><p>Mission complète, du terrain à la réception des travaux.</p></li>
   <li><h3>Extension et surélévation</h3><p>Gagner une pièce ou un étage sans perdre le jardin.</p></li>
@@ -174,7 +180,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#b9b9b3;border-top:1px solid 
 </main>
 
 <footer class="band" id="contact"><div class="in">
- <div><h2>Vous avez un terrain, ou une maison à transformer ?</h2><a class="big" href="mailto:bonjour@mornay.example">bonjour@mornay.example</a></div>
+ <div><h2>Vous avez un terrain, ou une maison à transformer ?</h2><a class="big" href="mailto:bonjour@delorme-vasseur.example">bonjour@delorme-vasseur.example</a></div>
  <div><h3>Atelier</h3><p>8, quai des Tanneurs<br>44000 Nantes<br>02 61 91 00 08</p></div>
  <div><h3>Rendez-vous</h3><p>Du lundi au vendredi<br>de 9 h à 18 h</p></div>
  <small>Site de démonstration : l'atelier, l'adresse et les projets sont fictifs. Photographies : Unsplash.</small>
@@ -233,7 +239,7 @@ const projs=[
  ['facade','420px','Façade plissée','Surélévation, 64 m²','Un étage de métal sombre au-dessus d\'un rez-de-chaussée tout en bois.','Façade de métal sombre éclairée de l\'intérieur, la nuit'],
  ['soir','820px','Maison du Grand Chêne','Maison neuve, 168 m²','Une longue pièce vitrée posée sous un arbre que personne n\'a voulu couper.','Maison basse vitrée, allumée à la tombée du jour sous un grand arbre'],
  ['sejour','820px','Séjour traversant','Rénovation, 96 m²','L\'escalier ajouré laisse passer la lumière d\'une façade à l\'autre.','Grand séjour clair avec un escalier en bois ajouré']];
-$('rail').innerHTML=projs.map(p=>`<article style="--w:${p[1]}"><figure><img src="img/${p[0]}.jpg" alt="${p[5]}" loading="lazy"></figure><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></article>`).join('');
+$('rail').innerHTML=projs.map(p=>`<article style="--w:${p[1]}"><figure><img src="img/${p[0]}.jpg" alt="${p[5]}" loading="lazy" decoding="async"></figure><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></article>`).join('');
 const cards=[...$('rail').children],par=()=>cards.forEach(c=>{const r=c.getBoundingClientRect(),k=cl((r.left+r.width/2)/innerWidth-.5,-1,1);c.querySelector('img').style.transform=calm?'':`translateX(${(-k*9).toFixed(2)}%)`});
 $('rail').addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
 // Ouverture : la photo suivante se compose par lames verticales
@@ -248,6 +254,8 @@ const show=i=>{if(i==at)return;const first=at<0;at=i;const l=lay(shots[i][0]);$(
  if(stop)bar.style.transform='none';else{anim=bar.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:6500,fill:'forwards'});anim.onfinish=()=>{if(!stop)show((at+1)%shots.length)}}};
 shots.forEach((_,i)=>$('k'+i).onclick=()=>{stop=true;if(i==at){anim?.cancel();$('k'+i).querySelector('i').style.transform='none'}else show(i)});
 show(0);
+// Hors écran, le diaporama attend
+new IntersectionObserver(l=>{if(anim&&!stop)l[l.length-1].isIntersecting?anim.play():anim.pause()}).observe($('frame'));
 const go=d=>{const L=$('rail').scrollLeft,o=cards.map(c=>c.offsetLeft-cards[0].offsetLeft),t=d>0?o.find(x=>x>L+8):o.findLast(x=>x<L-8);if(t!=null)$('rail').scrollTo({left:t,behavior:calm?'auto':'smooth'})};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('rail').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}});
@@ -258,7 +266,8 @@ const setOut=h=>$('out').textContent=Math.floor(h)+' h '+String(Math.floor(h%1*6
 const drawHero=()=>{hero(+$('hour').value,open);setOut(+$('hour').value)};
 $('hour').addEventListener('input',()=>{auto=false;drawHero()});
 $('hour').addEventListener('pointerdown',()=>auto=false);
-const see=new IntersectionObserver(l=>l.forEach(e=>seen[e.target.id]=e.isIntersecting));see.observe($('house'));see.observe($('ex'));
+let run=false;const wake=()=>{if(!run&&!calm&&(seen.house||seen.ex)){run=true;requestAnimationFrame(tick)}};
+const see=new IntersectionObserver(l=>{l.forEach(e=>seen[e.target.id]=e.isIntersecting);wake()});see.observe($('house'));see.observe($('ex'));
 const goal=[{e:0,s:0,h:9},{e:0,s:3,h:12},{e:1,s:3,h:15.5},{e:0,s:3,h:20.8}],cur={...goal[0]};let g=goal[0];
 const steps=[...document.querySelectorAll('.step')];
 const pick=()=>{const mid=innerHeight*(innerWidth<761?.7:.5);let b=0,bd=1e9;steps.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;b=i}});steps.forEach((s,i)=>s.classList.toggle('on',i==b));g=goal[b];if(calm)ex(g.h,g.e,g.s)};
@@ -266,8 +275,8 @@ addEventListener('scroll',pick,{passive:true});pick();
 const tick=t=>{if(seen.house)t0??=t;const s=(t-(t0??t))/1000;
  if(seen.house&&(auto||open>0)){open=s>2.2?0:.55*(1-s/2.2)**3;if(auto)$('hour').value=14+6.6*Math.sin(s*.3-.86);drawHero()}
  if(seen.ex){let m=0;for(const k in cur){const d=g[k]-cur[k];m+=Math.abs(d);cur[k]+=d*.075}if(m>.002||!tick.d){ex(cur.h,cur.e,cur.s);tick.d=1}}
- requestAnimationFrame(tick)};
-ex(9,0,0);drawHero();if(!calm)requestAnimationFrame(tick);
+ if(seen.house||seen.ex)requestAnimationFrame(tick);else run=false};
+ex(9,0,0);drawHero();
 }
 </script>
 <script id="toucher">

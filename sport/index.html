@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Socle, salle de sport</title>
+<title>Garonne Fitness, salle de sport</title>
+<meta name="description" content="Garonne Fitness, salle de sport à Toulouse : planning, formules et espaces. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'une salle de sport fictive. Une série de douze répétitions avance au défilement, chaque répétition change la photo, et de grands mots remplis de photos glissent en sens inverse. Planning par jour, trois formules, séance d'essai. Noir, blanc et rouge. Fitness, gym, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--k:#0c0c0d;--r:#e3261b;--m:#b8b8bd;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
@@ -15,7 +18,7 @@ h1,h2,h3,p{margin:0}
 h1,h2,.x,header b,.mots div,#n{font-family:Anton,Impact,"Arial Narrow",sans-serif}
 h1,h2,.x{font-weight:400}
 h1,h2{font-size:clamp(42px,5.4vw,68px);line-height:1.14;letter-spacing:0;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,92px);line-height:.92}
+h1{font-size:clamp(40px,6.4vw,92px);line-height:1.12}
 h3{font-size:21px;font-weight:700;line-height:1.25}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -84,7 +87,7 @@ header a:hover{color:#ff6a5f}
 
 footer{background:#fff;color:var(--k)}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
-footer .x{font-size:clamp(92px,14vw,200px);line-height:1;letter-spacing:0}
+footer .x{font-size:clamp(64px,7.4vw,108px);line-height:1;letter-spacing:0}
 footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);padding-top:18px}
 @media(max-width:760px){
  header{gap:18px}header a.h{display:none}
@@ -108,10 +111,14 @@ footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);paddi
 @keyframes pa{from{transform:scale(1.2) translateY(-7%)}to{transform:scale(1.2) translateY(7%)}}
 @keyframes up{from{transform:translateY(60px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:480px){header b{font-size:25px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
+@media(max-width:370px){.day{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><b>Socle</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a href="#formules">Formules</a></header>
+<header><b>Garonne Fitness</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a href="#formules">Formules</a></header>
 <main>
 <section class="hero"><img src="img/hero.jpg" alt="Une personne charge un disque sur une barre dans une salle de musculation" fetchpriority="high"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><a class="cta" href="#formules">Essayer une séance</a><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p></div></div></section>
 
@@ -125,14 +132,14 @@ footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);paddi
 
 <section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Trois formules, à vous de choisir</h2><div class="off" id="off"></div><div class="go"><button class="cta" id="ok">Demander ma séance d'essai</button><p id="msg" role="status"></p></div></div></section>
 </main>
-<footer class="band"><div class="in"><div class="x">Socle</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br>05 36 49 00 71</p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs. Photographies : Unsplash.</small></div></footer>
+<footer class="band"><div class="in"><div class="x">Garonne Fitness</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br>05 36 49 00 71</p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs. Photographies : Unsplash.</small></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // La série : le défilement compte les répétitions, chacune change la photo
 const im=['barre','haltere','tirage','dos','banc','cardio'];
-im.forEach(n=>{const e=new Image();e.src=`img/${n}.jpg`;e.alt='';$('stage').prepend(e)});
+im.forEach(n=>{const e=new Image();e.fetchPriority='low';e.src=`img/${n}.jpg`;e.alt='';$('stage').prepend(e)});
 const pics=[...$('stage').querySelectorAll('img')].reverse();
 $('bar').innerHTML='<i></i>'.repeat(12);
 const PH=[[1,'Échauffement','On apprend le geste à vide. Un coach corrige l\'angle avant d\'ajouter le moindre disque.'],[5,'La charge monte','Vos poids sont notés à chaque séance. Vous savez toujours quoi mettre sur la barre.'],[9,'Les dernières comptent','Celles qui font progresser. Il y a quelqu\'un à côté de vous pour les finir proprement.']];

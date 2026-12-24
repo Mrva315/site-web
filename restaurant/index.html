@@ -2,9 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Restaurant Grenat</title>
+<title>La Table de Marceau, restaurant</title>
+<meta name="description" content="La Table de Marceau, restaurant à Bordeaux : cuisine de marché, servie tard. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un restaurant fictif. De vraies assiettes photographiées de dessus roulent et tournent quand on change de plat ou qu'on les fait glisser. La carte montre la photo du plat au survol, les lieux s'ouvrent en panneaux, et l'on choisit jour, heure et couverts. Rouge vin, blanc et rose pâle. Menu, réservation, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--v:#691329;--d:#2e0913;--r:#ffc4b8;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
@@ -18,6 +20,7 @@ h3{font-size:18px;font-weight:600}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero .cta:focus-visible{outline-color:#fff}.bill .cta:focus-visible,.opt button:focus-visible{outline-color:var(--v)}.pan button:focus-visible{outline-color:var(--d)}
 .band{padding:clamp(76px,9vw,140px) var(--g);position:relative}
 .in{max-width:1240px;margin:auto}
 .cta{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--r);color:var(--d);font-weight:600;text-decoration:none;transition:background .3s,transform .4s var(--e)}
@@ -27,7 +30,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-i
 header::before{content:"";position:absolute;inset:0;background:var(--d);opacity:0;transition:opacity .4s;z-index:-1}
 header.on::before{opacity:1}
 header b{font:italic 600 28px "Playfair Display",Georgia,serif;margin-right:auto}
-header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-weight:500}
 header a:hover{color:var(--r)}
 
 .hero{height:100svh;min-height:600px;position:relative;overflow:clip;background:var(--d);color:#fff}
@@ -100,7 +103,7 @@ fieldset{border:0;margin:28px 0 0;padding:0}legend{padding:0;margin-bottom:10px;
 
 footer{background:var(--d);color:#fff}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
-footer .n{font-size:clamp(64px,11vw,150px);line-height:.85}
+footer .n{font-size:clamp(46px,5.4vw,80px);line-height:1}
 footer small{grid-column:1/-1;font-size:15px;color:#d9b9bb;border-top:1px solid #57303a;padding-top:20px}
 @media(max-width:860px){
  header{gap:18px}header a.h{display:none}
@@ -127,10 +130,13 @@ footer small{grid-column:1/-1;font-size:15px;color:#d9b9bb;border-top:1px solid 
 @keyframes op2{from{clip-path:inset(0 0 0 60%);transform:scale(1.25)}to{clip-path:inset(0);transform:none}}
 @keyframes up{from{transform:translateY(60px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:480px){header b{font-size:22px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
 </style>
 </head>
 <body>
-<header id="hd"><b>Grenat</b><a href="#plats">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#reserver">Réserver</a></header>
+<header id="hd"><b>La Table de Marceau</b><a href="#plats">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#reserver">Réserver</a></header>
 
 <main>
 <section class="hero"><img src="img/table.jpg" alt="Assiette dressée sur une table nappée de blanc, verres de vin et lumière tamisée" fetchpriority="high">
@@ -148,8 +154,8 @@ footer small{grid-column:1/-1;font-size:15px;color:#d9b9bb;border-top:1px solid 
 </div></section>
 
 <section class="band cui"><div class="in">
- <figure class="a"><img src="img/chef.jpg" alt="En cuisine, une personne en tablier dresse une assiette sous des lampes de cuivre" loading="lazy"></figure>
- <div><h2 class="up">Tout se termine sous les lampes</h2><p class="up">Le pain, les bouillons et les desserts sont faits ici le matin. Le soir, chaque assiette passe une dernière fois sous nos yeux avant de partir en salle.</p><figure class="b"><img src="img/mains.jpg" alt="Des mains hachent des herbes fraîches sur une planche" loading="lazy"></figure></div>
+ <figure class="a"><img src="img/chef.jpg" alt="En cuisine, une personne en tablier dresse une assiette sous des lampes de cuivre" loading="lazy" decoding="async"></figure>
+ <div><h2 class="up">Tout se termine sous les lampes</h2><p class="up">Le pain, les bouillons et les desserts sont faits ici le matin. Le soir, chaque assiette passe une dernière fois sous nos yeux avant de partir en salle.</p><figure class="b"><img src="img/mains.jpg" alt="Des mains hachent des herbes fraîches sur une planche" loading="lazy" decoding="async"></figure></div>
 </div></section>
 
 <section class="band" id="lieu"><div class="in"><h2>Où voulez-vous vous asseoir ?</h2><div class="pan" id="pan"></div></div></section>
@@ -164,7 +170,7 @@ footer small{grid-column:1/-1;font-size:15px;color:#d9b9bb;border-top:1px solid 
 </main>
 
 <footer class="band"><div class="in">
- <div class="f n">Grenat</div>
+ <div class="f n">La Table de Marceau</div>
  <div><h3>Adresse</h3><p>5, quai des Tonneliers<br>33000 Bordeaux<br>05 36 49 00 27</p></div>
  <div><h3>Service</h3><p>Du mardi au dimanche<br>de 19 h à 23 h<br>Fermé le lundi</p></div>
  <small>Site de démonstration : le restaurant et la carte sont fictifs. Photographies : Unsplash.</small>
@@ -194,29 +200,29 @@ const turn=()=>el.firstChild.style.transform=`rotate(${rot.toFixed(2)}deg)`;
 $('roll').addEventListener('pointerdown',e=>{drag=ang(e);vel=0;$('roll').setPointerCapture(e.pointerId)});
 $('roll').addEventListener('pointermove',e=>{if(drag==null)return;const a=ang(e);let d=a-drag;if(d>180)d-=360;if(d<-180)d+=360;drag=a;rot+=d;vel=vel*.5+d*.5;turn()});
 for(const n of['pointerup','pointercancel'])$('roll').addEventListener(n,()=>{drag=null;if(calm)vel=0});
-const see=new IntersectionObserver(l=>seen=l[0].isIntersecting);see.observe($('roll'));
+let wake=()=>{};const see=new IntersectionObserver(l=>{seen=l[l.length-1].isIntersecting;wake()});see.observe($('roll'));
 
 // Carte : la photo suit le pointeur
 const D=[['saumon','Saumon rôti, sauce blanche','Légumes croquants, salsa de tomates et avocat'],['ribs','Travers laqués au four','Tomates grillées, sauce maison, pommes de terre'],['panna','Panna cotta aux fraises','Vanille, fraises fraîches et leur jus'],['gateau','Gâteau pistache et framboises','Crème légère, biscuit moelleux']];
-$('list').innerHTML=D.map(d=>`<div class="dish"><img src="img/${d[0]}.jpg" alt="" loading="lazy"><div class="f">${d[1]}</div><div class="de">${d[2]}</div></div>`).join('');
+$('list').innerHTML=D.map(d=>`<div class="dish"><img src="img/${d[0]}.jpg" alt="" loading="lazy" decoding="async"><div class="f">${d[1]}</div><div class="de">${d[2]}</div></div>`).join('');
 $('peek').innerHTML=D.map(d=>`<img src="img/${d[0]}.jpg" alt="" loading="lazy">`).join('');
 let mx=0,my=0,qx=0,qy=0,z=1;
-[...$('list').children].forEach((r,i)=>{r.addEventListener('pointerenter',e=>{if(e.pointerType!='mouse')return;const im=$('peek').children[i];im.style.zIndex=++z;if(!$('peek').classList.contains('on')){qx=mx=e.clientX;qy=my=e.clientY}else if(!calm)im.animate([{clipPath:'inset(100% 0 0 0)',transform:'scale(1.25)'},{clipPath:'inset(0)',transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});$('peek').classList.add('on')})});
+[...$('list').children].forEach((r,i)=>{r.addEventListener('pointerenter',e=>{if(e.pointerType!='mouse')return;const im=$('peek').children[i];im.style.zIndex=++z;if(!$('peek').classList.contains('on')){qx=mx=e.clientX;qy=my=e.clientY}else if(!calm)im.animate([{clipPath:'inset(100% 0 0 0)',transform:'scale(1.25)'},{clipPath:'inset(0)',transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});$('peek').classList.add('on');wake()})});
 $('list').addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(calm){qx=mx;qy=my;put()}});$('list').addEventListener('pointerleave',()=>$('peek').classList.remove('on'));
 addEventListener('scroll',()=>$('peek').classList.contains('on')&&!$('list').matches(':hover')&&$('peek').classList.remove('on'),{passive:true});
 const put=()=>{const x=Math.min(innerWidth-320,Math.max(10,qx+40)),y=Math.min(innerHeight-390,Math.max(74,qy-190));$('peek').style.transform=`translate(${x}px,${y}px) rotate(${((mx-qx)*.05).toFixed(2)}deg)`};
 
-if(!calm){const tick=()=>{const dy=scrollY-last;last=scrollY;if(seen&&el){if(drag==null){vel*=.965;rot+=vel+dy*.14+.05}turn()}if($('peek').classList.contains('on')){qx+=(mx-qx)*.13;qy+=(my-qy)*.13;put()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+if(!calm){let run=false;const live=()=>seen||$('peek').classList.contains('on');const tick=()=>{const dy=scrollY-last;last=scrollY;if(seen&&el){if(drag==null){vel*=.965;rot+=vel+dy*.14+.05}turn()}if($('peek').classList.contains('on')){qx+=(mx-qx)*.13;qy+=(my-qy)*.13;put()}if(live())requestAnimationFrame(tick);else run=false};wake=()=>{if(!run&&live()){run=true;last=scrollY;requestAnimationFrame(tick)}}}
 
 // Lieux
 const L=[['salle','La salle','Banquettes sombres et tables serrées, le cœur du restaurant.'],['verriere','La verrière','De la hauteur, du bois et la lumière du soir.'],['terrasse','La terrasse','Face à l\'eau, sous la pergola, dès les beaux jours.'],['vin','La grande table','Dix couverts pour trinquer ensemble.']];
-$('pan').innerHTML=L.map((l,i)=>`<button id="l${i}" aria-expanded="${!i}" aria-label="${l[1]}. ${l[2]}"><img src="img/${l[0]}.jpg" alt="" loading="lazy"><span><b class="f">${l[1]}</b><em>${l[2]}</em></span></button>`).join('');
+$('pan').innerHTML=L.map((l,i)=>`<button id="l${i}" aria-expanded="${!i}" aria-label="${l[1]}. ${l[2]}"><img src="img/${l[0]}.jpg" alt="" loading="lazy" decoding="async"><span><b class="f">${l[1]}</b><em>${l[2]}</em></span></button>`).join('');
 const expand=i=>L.forEach((_,j)=>$('l'+j).setAttribute('aria-expanded',i==j));
 L.forEach((_,i)=>{$('l'+i).onclick=()=>expand(i);$('l'+i).addEventListener('pointerenter',e=>e.pointerType=='mouse'&&expand(i))});
 
-// Réservation : les six prochains jours d'ouverture
-const days=[];for(let i=0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1)days.push(d)}
-const cap=s=>s[0].toUpperCase()+s.slice(1),O={j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))),h:['19 h','19 h 30','20 h','20 h 30','21 h','21 h 30'],c:['1','2','3','4','5','6']},S={j:1,h:2,c:1};
+// Réservation : les six prochains jours d'ouverture (aujourd'hui seulement avant le service de 19 h)
+const days=[];for(let i=new Date().getHours()>=19?1:0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=1)days.push(d)}
+const cap=s=>s[0].toUpperCase()+s.slice(1),O={j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))),h:['19 h','19 h 30','20 h','20 h 30','21 h','21 h 30'].map(t=>t.replace(/ /g,'\u00a0')),c:['1','2','3','4','5','6']},S={j:1,h:2,c:1};
 const upd=()=>{for(const k in O)[...$('o-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S[k]));$('sum').textContent=`${cap(days[S.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))} à ${O.h[S.h]}, ${S.c?`pour ${S.c+1} personnes`:'pour une personne'}`;$('msg').textContent='La table est gardée quinze minutes. Au-delà de six couverts, appelez-nous.'};
 for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((b,i)=>b.onclick=()=>{S[k]=i;upd()})}upd();
 $('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune réservation n\'est envoyée. Par téléphone : 05 36 49 00 27.';

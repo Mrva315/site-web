@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Balthus barber shop</title>
+<title>Marlow Barber Shop</title>
+<meta name="description" content="Marlow Barber Shop, barbier à Marseille : coupe, barbe et rasage. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un barber shop fictif. Trois enseignes de barbier tournent avec de vraies photos dans leurs bandes et accélèrent au défilement. On rase la mousse sur une photo avec la souris ou le doigt. Prestations avec durées, fauteuils, horaires. Bleu profond, rouge et blanc. Barbier, barbershop, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
@@ -19,6 +20,7 @@ h3{font-size:30px;line-height:1}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--r);outline-offset:3px}
+header :focus-visible,.hero :focus-visible,.mou :focus-visible{outline-color:#fff}
 .band{padding:clamp(76px,9vw,140px) var(--g)}
 .in{max-width:1240px;margin:auto}
 .cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--r);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .4s var(--e)}
@@ -26,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--b);color:#fff;display:flex;align-items:center;gap:28px;padding:0 var(--g)}
 header b{font:700 34px "Oleo Script","Brush Script MT",cursive;margin-right:auto}
-header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:600}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 
 /* Les enseignes qui tournent */
@@ -85,18 +87,22 @@ footer h3{margin-bottom:8px}
 @keyframes pa{to{transform:translateY(-15%)}}
 @keyframes up{from{transform:translateY(60px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:560px){header b{font-size:27px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
+@media(max-width:340px){header b{font-size:25px}}
 </style>
 </head>
 <body>
-<header><b>Balthus</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#contact">Venir</a></header>
+<header><b>Marlow Barber Shop</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#contact">Venir</a></header>
 <main>
 <section class="hero"><div class="t"><h1>Coupe nette, barbe droite</h1><p>Barber shop à Marseille. Dégradés, ciseaux et rasage au coupe-chou, avec ou sans rendez-vous.</p><a class="cta" href="#contact">Passer au shop</a></div><div class="poles" id="poles" aria-hidden="true"></div></section>
 
 <section class="band" id="prestations"><div class="in srv"><div><h2>Ce qu'on fait au fauteuil</h2><div class="lst" id="lst"></div></div><div class="vis" id="vis"></div></div></section>
 
-<section class="mou" id="rasage"><img src="img/rasage.jpg" alt="Un barbier rase la joue d'un client barbu, en noir et blanc"><canvas id="cv" aria-hidden="true"></canvas><div class="t"><h2 style="font-size:52px">À vous de raser</h2><p>Passez la souris ou le doigt sur la mousse. Au shop, on s'occupe aussi de la serviette chaude.</p><button id="re">Remettre la mousse</button></div></section>
+<section class="mou" id="rasage"><img src="img/rasage.jpg" alt="Un barbier rase la joue d'un client barbu, en noir et blanc" loading="lazy" decoding="async"><canvas id="cv" aria-hidden="true"></canvas><div class="t"><h2 style="font-size:52px">À vous de raser</h2><p>Passez la souris ou le doigt sur la mousse. Au shop, on s'occupe aussi de la serviette chaude.</p><button id="re">Remettre la mousse</button></div></section>
 
-<section class="band" id="lieu"><div class="in"><div class="hd2"><h2 class="up">Le shop</h2><p>Des briques, de vieux fauteuils en cuir et de la musique. On vient pour une coupe, on reste pour discuter.</p></div><div class="lieu"><div><img src="img/salle.jpg" alt="Salle en brique avec fauteuils de barbier et lampes suspendues" loading="lazy"></div><div><img src="img/couloir.jpg" alt="Rangée de fauteuils sous des lampes industrielles" loading="lazy"></div></div></div></section>
+<section class="band" id="lieu"><div class="in"><div class="hd2"><h2 class="up">Le shop</h2><p>Des briques, de vieux fauteuils en cuir et de la musique. On vient pour une coupe, on reste pour discuter.</p></div><div class="lieu"><div><img src="img/salle.jpg" alt="Salle en brique avec fauteuils de barbier et lampes suspendues" loading="lazy" decoding="async"></div><div><img src="img/couloir.jpg" alt="Rangée de fauteuils sous des lampes industrielles" loading="lazy" decoding="async"></div></div></div></section>
 </main>
 <div class="str2" aria-hidden="true"></div>
 <footer class="band" id="contact"><div class="in"><h2>Poussez la porte</h2><div><h3>Adresse</h3><p>27, rue du Vieux-Blaireau<br>13006 Marseille<br>04 65 71 00 34</p></div><div><h3>Horaires</h3><p>Du mardi au vendredi, de 10 h à 20 h<br>Le samedi, de 9 h à 19 h</p></div><small>Site de démonstration : le shop, l'adresse et les prestations sont fictifs. Photographies : Unsplash.</small></div></footer>
@@ -107,7 +113,10 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 // Enseignes : des bandes obliques qui montent sans fin
 const R='var(--r)',W='#fff',B='#0e1f63',P=[['coupe','#','chapeau',R,'fauteuil',W],['salle',R,'noir',W,'degrade','#'],['chapeau',W,'tondeuse',R,'produits','#']],O={salle:'50% 60%',coupe:'50% 40%',chapeau:'60% 40%',noir:'60% 40%'};
 const an=P.map((p,i)=>{const d=document.createElement('div');d.className='pole';const set=p.map(t=>t=='#'||t==R||t==W?`<div style="--h:64px;--c:${t=='#'?B:t}"></div>`:`<div style="--h:${[300,270,285][i]}px;--c:#111"><img src="img/${t}.jpg" alt="" style="--o:${O[t]||'50% 50%'}"></div>`).join('');d.innerHTML=`<div class="str">${set.repeat(3)}</div>`;$('poles').append(d);const s=d.firstChild;return calm?null:s.animate([{transform:'none'},{transform:'translateY(-33.3333%)'}],{duration:[26000,19000,23000][i],iterations:Infinity,direction:i==1?'reverse':'normal'})});
-if(!calm){let l=scrollY,v=0;const tick=()=>{const d=Math.abs(scrollY-l);l=scrollY;v+=(Math.min(d*.14,9)-v)*.1;if(scrollY<innerHeight*1.2)an.forEach(a=>a.playbackRate=1+v);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+// Tout s'arrête quand les enseignes sortent de l'écran
+if(!calm){let l=scrollY,v=0,on=false,run=false;const tick=()=>{if(!on){run=false;return}const d=Math.abs(scrollY-l);l=scrollY;v+=(Math.min(d*.14,9)-v)*.1;an.forEach(a=>a.playbackRate=1+v);requestAnimationFrame(tick)};
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;an.forEach(a=>on?a.play():a.pause());if(on&&!run){run=true;l=scrollY;requestAnimationFrame(tick)}}).observe($('poles'));
+const b=document.querySelector('.str2');new IntersectionObserver(e=>b.style.animationPlayState=e.at(-1).isIntersecting?'':'paused').observe(b)}
 
 // Prestations : la photo tombe comme une serviette
 const L=[['Coupe aux ciseaux','40 min','Lavage, coupe, coiffage. On garde de la matière et du mouvement.','chapeau','Un barbier en chapeau coupe les cheveux d\'un client'],['Dégradé','45 min','Fondu à la tondeuse, contours nets, finition au rasoir.','degrade','Dégradé court à la tondeuse, vu de profil'],['Barbe','30 min','On dessine la ligne, on taille, on nourrit à l\'huile.','coupe','Un barbier travaille la coiffure d\'un client bouclé'],['Rasage au coupe-chou','35 min','Serviette chaude, mousse montée au blaireau, lame neuve.','noir','Client allongé pendant un rasage, en noir et blanc'],['La totale','1 h 15','Coupe, barbe et rasage. Fermez les yeux, on s\'occupe du reste.','produits','Pots de cire, brosse et ciseaux sur une table noire']];

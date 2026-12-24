@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Salon Frange</title>
+<title>Maison Aubry, salon de coiffure</title>
+<meta name="description" content="Maison Aubry, salon de coiffure : coupes, couleurs et rendez-vous. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un salon de coiffure fictif. De grands portraits se coupent en deux d'un trait de ciseaux pour laisser place au style suivant. Prestations par type de coupe, déroulé du rendez-vous en cartes qui s'empilent, choix de la prestation, du jour et de l'heure. Rose franc, noir et rouge. Barbier, hair salon, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--p:#f2b3ba;--k:#1b1215;--r:#c8202f;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
@@ -28,7 +31,7 @@ header b{font:500 28px Kalnia,Didot,serif;letter-spacing:-.03em;margin-right:aut
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
-.hero{background:var(--p);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);height:calc(100svh - var(--hd));min-height:560px;max-height:980px}
+.hero{background:var(--p);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);min-height:clamp(560px,calc(100svh - var(--hd)),980px)}
 .hero .t{padding:clamp(24px,4vw,56px) 4vw clamp(24px,4vw,56px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .hero p{margin:18px 0 26px;max-width:36ch}
 .sty{display:grid;border-top:1px solid #1b121555}
@@ -71,6 +74,7 @@ fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;
 .opt{display:flex;flex-wrap:wrap;gap:8px}
 .opt button{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid var(--k);background:none;transition:background .3s,color .3s}
 .opt button:hover{background:#fff}.opt button[aria-pressed=true]{background:var(--k);color:#fff}
+.opt button:disabled{opacity:.4;cursor:default;background:none}
 .tk{background:#fff;border-radius:30px;padding:40px 34px}
 .tk .f{font-size:clamp(32px,3.4vw,44px);line-height:1.08}
 .tk .pr{margin:18px 0 24px;font-weight:600;font-size:20px}
@@ -78,11 +82,11 @@ fieldset{border:0;margin:26px 0 0;padding:0}legend{padding:0;margin-bottom:10px;
 
 footer{background:var(--k);color:#fff}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
-footer .f{font-size:clamp(66px,9.6vw,136px);line-height:.8;letter-spacing:-.05em;color:var(--p)}
+footer .f{font-size:clamp(54px,6.6vw,94px);line-height:.95;letter-spacing:-.05em;color:var(--p)}
 footer small{grid-column:1/-1;font-size:15px;color:#d9c3c7;border-top:1px solid #58464b;padding-top:20px}
 @media(max-width:860px){
  header{gap:18px}header a.h{display:none}
- .hero{grid-template-columns:minmax(0,1fr);height:auto;max-height:none}.hero .cut{order:-1;height:52svh}.hero .t{padding:26px var(--g) 34px}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .cut{order:-1;height:52svh}.hero .t{padding:26px var(--g) 34px}
  .hero p{margin:12px 0 18px}
  .mot .in,#prestations .in,.res .in,footer .in{grid-template-columns:minmax(0,1fr)}
  #tp{min-height:0;height:56svh;order:-1}
@@ -97,10 +101,13 @@ footer small{grid-column:1/-1;font-size:15px;color:#d9c3c7;border-top:1px solid 
 @keyframes pile{to{transform:scale(.9)}}
 @keyframes pa{to{transform:translateY(-15%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:480px){header b{font-size:23px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
 </style>
 </head>
 <body>
-<header><b>Frange</b><a href="#prestations">Prestations</a><a class="h" href="#visite">Le rendez-vous</a><a class="h" href="#salon">Le salon</a><a href="#reserver">Réserver</a></header>
+<header><b>Maison Aubry</b><a href="#prestations">Prestations</a><a class="h" href="#visite">Le rendez-vous</a><a class="h" href="#salon">Le salon</a><a href="#reserver">Réserver</a></header>
 <main>
 <section class="hero">
  <div class="t"><div><h1>La coupe qui tient quand vous rentrez chez vous</h1><p>Salon de coiffure et barbier à Lille. Boucles, longueurs, couleur ou dégradé : on coupe pour vos cheveux, pas pour la photo.</p><a class="cta" href="#reserver">Prendre rendez-vous</a></div>
@@ -124,13 +131,13 @@ footer small{grid-column:1/-1;font-size:15px;color:#d9c3c7;border-top:1px solid 
  <div class="tk"><div class="f" id="sum" aria-live="polite"></div><div class="pr" id="pr"></div><button class="cta" id="ok">Confirmer</button><p id="msg" role="status"></p></div>
 </div></section>
 </main>
-<footer class="band"><div class="in"><div class="f">Frange</div><div><h3>Nous joindre</h3><p>03 53 01 00 45<br>bonjour@frange.example</p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 9 h 30 à 19 h 30</p></div><small>Site de démonstration : le salon et l'adresse sont fictifs. Photographies : Unsplash.</small></div></footer>
+<footer class="band"><div class="in"><div class="f">Maison Aubry</div><div><h3>Nous joindre</h3><p>03 53 01 00 45<br>bonjour@maison-aubry.example</p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 9 h 30 à 19 h 30</p></div><small>Site de démonstration : le salon et l'adresse sont fictifs. Photographies : Unsplash.</small></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Tranche la photo en place : un trait passe, puis les deux moitiés s'écartent
-const cut=(el,src,alt,pos)=>{const old=el.querySelector('.now'),im=document.createElement('img');im.className='now';im.src=`img/${src}.jpg`;im.alt=alt;im.style.setProperty('--o',pos);
+const cut=(el,src,alt,pos)=>{const old=el.querySelector('.now'),im=document.createElement('img');im.className='now';if(!old&&el.id=='cut')im.fetchPriority='high';im.src=`img/${src}.jpg`;im.alt=alt;im.style.setProperty('--o',pos);
  el.querySelectorAll('.half,.ln').forEach(e=>e.remove());
  if(!old||calm){old?.remove();el.prepend(im);return}
  old.remove();el.prepend(im);
@@ -143,7 +150,7 @@ const cut=(el,src,alt,pos)=>{const old=el.querySelector('.now'),im=document.crea
  im.animate([{transform:'scale(1.22)'},{transform:'none'}],{duration:1700,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
 
 const S=[['boucles','Boucles','Portrait d\'une personne aux cheveux afro volumineux sur fond rose','50% 40%'],['couleur','Couleur','Longs cheveux ondulés teintés en violet','50% 22%'],['longueurs','Longueurs','Longs cheveux châtains vus de dos, mains dans les cheveux','50% 40%'],['degrade','Dégradé','Une tondeuse trace un dégradé court sur la tempe','50% 35%']];
-let at=-1,stop=calm,on=true,tm=0;S.forEach(s=>{new Image().src=`img/${s[0]}.jpg`});
+let at=-1,stop=calm,on=true,tm=0;addEventListener('load',()=>[...S.map(s=>s[0]),...T.map(t=>t[1])].forEach(n=>{new Image().src=`img/${n}.jpg`}));// les autres photos après la première
 $('sty').innerHTML=S.map((s,i)=>`<button id="s${i}">${s[1]}</button>`).join('');
 const show=i=>{if(i==at)return;at=i;cut($('cut'),S[i][0],S[i][2],S[i][3]);S.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',i==j))};
 S.forEach((_,i)=>$('s'+i).onclick=()=>{stop=true;show(i)});show(0);
@@ -158,7 +165,9 @@ $('st').innerHTML=[['On parle','Assis face au miroir, cheveux secs. On fixe la l
 
 const P=T.flatMap(t=>t[4]),days=[];for(let i=1;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()>1&&!(d.getDate()==25&&d.getMonth()==11)&&!(d.getDate()==1&&d.getMonth()==0))days.push(d)}
 const cap=s=>s[0].toUpperCase()+s.slice(1),O={p:P.map(p=>p[0]),j:days.map(d=>cap(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))),h:['9 h 30','11 h','13 h 30','15 h','16 h 30','18 h']},R={p:0,j:0,h:2};
-const upd=()=>{for(const k in O)[...$('o-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==R[k]));$('sum').textContent=`${O.p[R.p]}, ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${O.h[R.h]}`;$('pr').textContent=`Comptez ${P[R.p][1]}`;$('msg').textContent='Vous pouvez déplacer ou annuler jusqu\'à la veille.'};
+// Une prestation doit finir avant la fermeture, 19 h 30
+const mn=s=>s.includes('h')?parseInt(s)*60+(+s.split('h')[1]||0):parseInt(s),fits=i=>mn(O.h[i])+mn(P[R.p][1])<=1170;
+const upd=()=>{while(!fits(R.h))R.h--;[...$('o-h').children].forEach((b,i)=>b.disabled=!fits(i));for(const k in O)[...$('o-'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==R[k]));$('sum').textContent=`${O.p[R.p]}, ${days[R.j].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${O.h[R.h]}`;$('pr').textContent=`Comptez ${P[R.p][1]}`;$('msg').textContent='Vous pouvez déplacer ou annuler jusqu\'à la veille.'};
 for(const k in O){$('o-'+k).innerHTML=O[k].map(t=>`<button>${t}</button>`).join('');[...$('o-'+k).children].forEach((b,i)=>b.onclick=()=>{R[k]=i;upd()})}upd();
 $('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucun rendez-vous n\'est envoyé. Par téléphone : 03 53 01 00 45.';
 }

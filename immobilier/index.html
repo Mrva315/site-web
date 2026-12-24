@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Vauclair immobilier</title>
+<title>Montrevel Immobilier</title>
+<meta name="description" content="Montrevel Immobilier : villas, maisons et appartements entre Marseille et Nice. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'une agence immobilière fictive. En défilant, on entre dans une villa : la photo s'agrandit puis chaque pièce s'ouvre comme une porte. On filtre les biens par type et on ouvre une fiche. Blanc, encre et bleu cobalt, grandes photographies. Annonces, real estate, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/villa.jpg" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#0f1b2d;--blue:#1f4bff;--soft:#eef1f4;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
@@ -25,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 header{position:sticky;top:0;z-index:20;height:var(--hd);background:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--g)}
 header b{font-weight:400;font-size:26px;letter-spacing:0;margin-right:auto}
-header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 header a:hover{color:var(--blue)}
 
 /* La visite */
@@ -105,10 +108,13 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff66;padding-top:20px;fo
 @keyframes up{from{transform:translateY(60px)}}
 @keyframes pa{to{transform:translateY(-13.7%)}}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Nom complet sur une ligne : au téléphone, un seul lien reste */
+header b{white-space:nowrap}
+@media(max-width:480px){header b{font-size:22px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
 </style>
 </head>
 <body>
-<header><b>Vauclair</b><a href="#biens">Biens</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a></header>
+<header><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a></header>
 
 <main>
 <section id="tour" aria-label="Visite d'une villa">
@@ -125,7 +131,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff66;padding-top:20px;fo
 </div></section>
 
 <section class="band sell" id="vendre"><div class="in">
- <figure><img src="img/sejour.jpg" alt="Salon baigné de soleil, fauteuils en cuir et grandes plantes" loading="lazy"></figure>
+ <figure><img src="img/sejour.jpg" alt="Salon baigné de soleil, fauteuils en cuir et grandes plantes" loading="lazy" decoding="async"></figure>
  <div><h2 class="up">Vendre sans y passer vos soirées</h2>
  <ol><li class="up"><h3>Une estimation argumentée</h3><p>Nous visitons, comparons avec les ventes du quartier et vous remettons un avis écrit sous une semaine.</p></li>
  <li class="up"><h3>De vraies photographies</h3><p>Un reportage à la bonne heure du jour, un plan coté et une visite filmée.</p></li>
@@ -136,7 +142,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff66;padding-top:20px;fo
 <footer class="band" id="contact"><div class="in">
  <div><h2>Parlons de votre projet</h2></div>
  <div><h3>Agence</h3><p>21, cours des Platanes<br>13100 Aix-en-Provence<br>04 65 71 00 18</p></div>
- <div><h3>Horaires</h3><p>Du lundi au samedi<br>de 9 h 30 à 19 h<br>bonjour@vauclair.example</p></div>
+ <div><h3>Horaires</h3><p>Du lundi au samedi<br>de 9 h 30 à 19 h<br>bonjour@montrevel.example</p></div>
  <small>Site de démonstration : l'agence et les biens sont fictifs. Photographies : Unsplash.</small>
 </div></footer>
 
@@ -148,7 +154,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 
 // Visite : la villa s'agrandit, puis chaque pièce s'ouvre au centre comme une porte
 const rooms=[['villa','La villa','240 m² sur deux niveaux, une piscine au pied du séjour.','Villa blanche contemporaine à deux niveaux devant une longue piscine'],['salon','Le séjour','62 m² ouverts sur le jardin.','Grand séjour moderne, canapé clair et mur de bois'],['cuisine','La cuisine','Un îlot pour six, juste à côté du séjour.','Cuisine blanche et bois avec îlot et suspensions noires'],['chambre','La suite','28 m², de plain-pied avec le patio.','Chambre blanche ouverte sur l\'extérieur par de grandes portes vitrées']];
-const shots=rooms.map((r,i)=>{const d=document.createElement('div');d.className='shot';d.innerHTML=`<img src="img/${r[0]}.jpg" alt="${r[3]}">`;$('stage').insertBefore(d,$('cap'));return d});
+const shots=rooms.map((r,i)=>{const d=document.createElement('div');d.className='shot';d.innerHTML=`<img src="img/${r[0]}.jpg" alt="${r[3]}"${i?' fetchpriority="low" decoding="async"':''}>`;$('stage').insertBefore(d,$('cap'));return d});
 $('dots').innerHTML=rooms.map((r,i)=>`<button id="d${i}" aria-label="${r[1]}"><i></i></button>`).join('');
 // Étapes en fraction du défilement
 const seg=[[0,.17],[.27,.45],[.52,.70],[.77,.95]],stops=[.2,.48,.735,.98];let room=-1;
@@ -157,7 +163,7 @@ const name=i=>{if(i==room)return;const first=room<0;room=i;const put=()=>{$('c1'
 let cur=0;
 const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,small=W<861,k=seg.map(([a,b])=>io(cl((p-a)/(b-a))));
  const e=k[0],i0=small?[H*.47,W*.04,H*.03,W*.04]:[H*.05,W*.05,H*.07,W*.42];
- if(small){const b=document.querySelector('.ttl').getBoundingClientRect(),s=$('stage').getBoundingClientRect();i0[0]=Math.min(H*.7,b.bottom-s.top+24)}
+ if(small){const b=document.querySelector('.ttl').getBoundingClientRect(),s=$('stage').getBoundingClientRect();i0[0]=Math.min(H*.86,b.bottom-s.top+24)}
  const x=v=>(v*(1-e)).toFixed(1)+'px';
  shots[0].style.clipPath=`inset(${x(i0[0])} ${x(i0[1])} ${x(i0[2])} ${x(i0[3])} round ${x(26)})`;
  const cx=(i0[3]-i0[1])/2*(1-e),cy=(i0[0]-i0[2])/2*(1-e),fit=Math.max((W-i0[1]-i0[3])/W,(H-i0[0]-i0[2])/H),base=Math.min(1,fit*1.12);
@@ -169,7 +175,7 @@ const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,small=W
  let r=0;k.forEach((v,i)=>{if(v>.5)r=i});name(r)};
 const goal=()=>{const t=$('tour');return cl((scrollY-(t.offsetTop-68))/(t.offsetHeight-$('stage').offsetHeight))};
 cur=goal();paint(cur);
-if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)>.00005){cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{let run=false;const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)>.00005){cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur);requestAnimationFrame(tick)}else run=false},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake)}
 addEventListener('resize',()=>paint(cur));document.fonts?.ready.then(()=>paint(cur));
 
 // Biens
@@ -185,8 +191,8 @@ const B=[
  {i:'studio',t:'Appartement',n:'Deux-pièces du Port',v:'Toulon',s:46,c:2,d:'Compact et bien pensé, une porte-fenêtre sur la rue colorée.',x:'Balcon'}];
 let type='Tous';const types=[['Tous','Tous'],['Villa','Villas'],['Maison','Maisons'],['Appartement','Appartements']];
 $('seg').innerHTML=types.map(([k,l])=>`<button id="t-${k}">${l}</button>`).join('');
-const els=new Map(B.map(b=>{const e=document.createElement('button');e.className='card';e.style.viewTransitionName='b-'+b.i;e.innerHTML=`<span class="im"><img src="img/${b.i}.jpg" alt="${b.n}" loading="lazy"><span class="go">Voir la fiche</span></span><span class="tx"><b>${b.n}</b><small>${b.v}, ${b.c} pièces, ${b.s} m²</small></span>`;e.onclick=()=>open(b);return[b,e]}));
-let sig='';const list=anim=>{const L=B.filter(b=>type=='Tous'||b.t==type),k=L.map(b=>b.i).join();types.forEach(([t])=>$('t-'+t).setAttribute('aria-pressed',t==type));if(k==sig)return;sig=k;const put=()=>{$('grid').replaceChildren(...L.map(b=>els.get(b)))};if(anim&&!calm&&document.startViewTransition)document.startViewTransition(put);else put()};
+const els=new Map(B.map(b=>{const e=document.createElement('button');e.className='card';e.style.viewTransitionName='b-'+b.i;e.innerHTML=`<span class="im"><img src="img/${b.i}.jpg" alt="${b.n}" loading="lazy" decoding="async"><span class="go">Voir la fiche</span></span><span class="tx"><b>${b.n}</b><small>${b.v}, ${b.c} pièces, ${b.s} m²</small></span>`;e.onclick=()=>open(b);return[b,e]}));
+let sig='';const list=anim=>{const L=B.filter(b=>type=='Tous'||b.t==type),k=L.map(b=>b.i).join();types.forEach(([t])=>$('t-'+t).setAttribute('aria-pressed',t==type));if(k==sig)return;sig=k;const put=()=>{$('grid').replaceChildren(...L.map(b=>els.get(b)))};if(anim&&!calm&&document.startViewTransition)document.startViewTransition(put).ready.catch(()=>{});else put()};
 types.forEach(([t])=>$('t-'+t).onclick=()=>{type=t;list(1)});list();
 const open=b=>{$('sheet').innerHTML=`<img src="img/${b.i}.jpg" alt="${b.n}"><div><h2 id="dt" style="font-size:32px">${b.n}</h2><p>${b.d}</p><dl><dt>Ville</dt><dd>${b.v}</dd><dt>Surface</dt><dd>${b.s} m²</dd><dt>Pièces</dt><dd>${b.c}</dd><dt>Atout</dt><dd>${b.x}</dd></dl><button class="cta" id="sim">Demander une visite</button></div>`;$('dlg').showModal();$('dlg').scrollTop=0;$('sim').onclick=()=>{$('dlg').close();$('contact').scrollIntoView({behavior:calm?'auto':'smooth'})}};
 $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
