@@ -9,7 +9,7 @@ La page d'accueil (`index.html`) présente les neuf sites, un dossier par site :
 - `sport` : Garonne Fitness
 - `fleuriste` : Les Fleurs de Margaux
 - `bijoux` : Maison Valcourt
-- `barber` : Marlow Barber Shop
+- `barber` : Massilia Barber
 - `concessionnaire` : Fontanel Automobiles
 
 Pages en HTML, CSS et JavaScript, sans installation : ouvrez le fichier `index.html` d'un dossier dans un navigateur.
