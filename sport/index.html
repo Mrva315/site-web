@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Garonne Fitness, salle de sport</title>
-<meta name="description" content="Garonne Fitness, salle de sport à Toulouse : planning, formules et espaces. Site de démonstration.">
-<meta name="claude:search" content="Site vitrine d'une salle de sport fictive. Une série de douze répétitions avance au défilement, chaque répétition change la photo, et de grands mots remplis de photos glissent en sens inverse. Planning par jour, trois formules, séance d'essai. Noir, blanc et rouge. Fitness, gym, landing page.">
+<title>O Fitness, salle de sport</title>
+<meta name="description" content="O Fitness, salle de sport à Toulouse : planning, formules et espaces. Site de démonstration.">
+<meta name="claude:search" content="Site vitrine d'une salle de sport fictive. Une série de trois temps avance au défilement, chaque temps change la photo, et de grands mots remplis de photos glissent en sens inverse. Planning par jour, trois formules, horaires en direct. Noir, blanc et rouge. Fitness, gym, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap"></noscript><script>var D,C,W,ongJ,jour,peintSem,SEM,SOIR=false;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
+<link rel="stylesheet" href="../commun/gestes.css">
 <style>
 :root{color-scheme:dark;--k:#0c0c0d;--r:#e3261b;--m:#b8b8bd;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -45,8 +46,8 @@ header a:hover{color:#ff6a5f}
 .mots{padding:clamp(40px,6vw,90px) 0;overflow:clip}
 .mots div{font-weight:400;font-size:clamp(112px,23vw,370px);line-height:1.14;letter-spacing:-.01em;white-space:nowrap;width:max-content;background:var(--i) 50% 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(var(--l,1.15));padding-right:.1em}
 
-/* La série : douze répétitions */
-#serie{height:640svh;position:relative}
+/* La série : trois temps */
+#serie{height:380svh;position:relative}
 .stage{position:sticky;top:64px;height:calc(100svh - 64px);overflow:clip;background:#000}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .stage img.on{visibility:visible}
@@ -54,7 +55,7 @@ header a:hover{color:#ff6a5f}
 .hud{position:absolute;z-index:3;inset:auto var(--g) clamp(24px,5vh,52px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,60px);align-items:end}
 #n{font-weight:400;font-size:clamp(170px,32vw,470px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .hud h2{margin-bottom:10px}.hud p{max-width:40ch}
-.bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:22px}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:22px}
 .bar i{height:8px;background:#ffffff4d;transition:background .2s}.bar i.on{background:var(--r)}
 
 /* Planning */
@@ -63,7 +64,7 @@ header a:hover{color:#ff6a5f}
 .day button{min-height:58px;border:0;background:#ececee;font-weight:700;padding:0;transition:background .25s,color .25s}
 .day button:hover{background:#d9d9dd}
 .day button[aria-pressed=true]{background:var(--r);color:#fff}
-.ses{display:grid;grid-template-columns:7em minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--k);position:relative}
+.ses{display:grid;grid-template-columns:7em minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--k);position:relative}
 .ses .x{white-space:nowrap;font-size:clamp(23px,2.6vw,34px);line-height:1.1;letter-spacing:0}
 .ses button{min-height:46px;padding:0 20px;border:2px solid var(--k);background:none;font-weight:700;transition:background .25s,color .25s}
 .ses button:hover,.ses button[aria-pressed=true]{background:var(--k);color:#fff}
@@ -92,7 +93,7 @@ footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);paddi
 @media(max-width:760px){
  header{gap:18px}header a.h{display:none}
  .hud{grid-template-columns:minmax(0,1fr)}
- .ses{grid-template-columns:4.6em minmax(0,1fr) auto}.ses>span:nth-child(3){grid-column:2;grid-row:2;font-size:15px}.ses button{grid-row:1/3;grid-column:3;padding:0 14px}
+ .ses{grid-template-columns:4.6em minmax(0,1fr)}.ses>span:nth-child(3){grid-column:2;grid-row:2;font-size:15px}.ses button{grid-row:1/3;grid-column:3;padding:0 14px}
  .esp figure:nth-child(n){grid-column:1/-1}
  .off,footer .in{grid-template-columns:minmax(0,1fr)}.off button{min-height:190px}
 }
@@ -115,73 +116,166 @@ footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);paddi
 header b{white-space:nowrap}
 @media(max-width:480px){header b{font-size:25px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
 @media(max-width:370px){.day{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Trois efforts, trois mots géants derrière l'athlète */
+#trio{height:360svh;position:relative}
+#stg{position:sticky;top:64px;height:calc(100svh - 64px);overflow:clip;background:#000}
+.sn{position:absolute;inset:0;overflow:hidden;will-change:transform}.sn .bx{position:absolute}.sn .bx img{width:100%;height:100%;max-width:none}
+.sn b{position:absolute;left:50%;top:0;font:400 100px/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--c);will-change:transform}
+#stg::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0c0c0df2 82%)}
+#stg .t{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:clamp(24px,5vh,52px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 48px}
+#stg h1{font-size:clamp(38px,5vw,72px);max-width:9.5em}#stg .t p{max-width:40ch;margin-bottom:16px}
+@media(prefers-reduced-motion:no-preference){#stg .t{animation:in 1s var(--e) both}}
+footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}footer a[href^=tel]:hover,footer a[href^=mailto]:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Horaires */
+.hor .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px 7vw;align-items:center}
+.hor .hx p{margin-top:14px;max-width:40ch}.hor .etat{display:flex;align-items:center;gap:12px;font-weight:700}.etat::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#c2452f}.etat.ouv::before{background:#1f9d55}
+.sem .j{transition:transform .8s var(--e,cubic-bezier(.2,.8,.2,1)) calc(var(--i)*70ms),opacity .5s calc(var(--i)*70ms)}.sem.att .j{opacity:0;transform:translateY(40px)}
+@media(max-width:860px){.hor .in{grid-template-columns:minmax(0,1fr)}}
+.hor{background:var(--r)}.hor .in{align-items:end}.sem .j{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:18px;align-items:center;padding:15px 0;padding:4px 0;border-bottom:2px solid #fff}.sem span{white-space:nowrap;font-variant-numeric:tabular-nums}.sem .j{grid-template-columns:minmax(0,1fr) auto}.sem i{display:none}.sem b,.sem span{font:400 clamp(26px,3.4vw,46px)/1.3 Anton,Impact,sans-serif}.sem .auj{background:#fff;color:var(--k);padding-inline:16px}.etat::before,.etat.ouv::before{background:#fff}
+/* Retour vers la présentation */
+header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
+header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
+.ret2{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
+#ent{position:fixed;inset:0;z-index:99;overflow:hidden;touch-action:none;contain:strict;cursor:pointer}#ent *{box-sizing:border-box}#ent img{max-width:none}#ent i{display:block}#ent .m{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}#ent .f{position:absolute;inset:0}
+#ent .f{background:radial-gradient(circle at 50% 55%,#26262a,#0c0c0d 62%)}#ent .mt{position:absolute;left:0;top:0;display:flex;white-space:nowrap}#ent .mt b{display:block;font:400 1em/1.2 Anton,Impact,sans-serif;color:#fff}#ent .p{position:absolute;left:-100px;top:-100px;width:200px;height:200px;will-change:transform}#ent svg{display:block;width:200px;height:200px;overflow:visible}
+/* Gestes : réglages du site */
+:root{--g-acc:#e3261b;--g-encre:#fff;--g-fond:#1d1d20;--g-ray:0px;--g-pan:0px;--g-doux:#ffffff24;--g-pol:Archivo,sans-serif}
+.col{position:absolute;z-index:3;right:var(--g);top:9vh;bottom:auto;width:12px;height:46svh;background:#ffffff33}.col i{position:absolute;inset:0;background:var(--r);transform:scaleY(0);transform-origin:50% 100%}.rg{position:absolute;inset:0;z-index:2;background:var(--r);opacity:0;pointer-events:none}
+.wh{--g-encre:#0c0c0d;--g-doux:#ececee;--g-fond:#fff}.wh .cta:hover{background:var(--k);color:#fff}#day{max-width:100%;margin:34px 0 18px}#soir{margin-bottom:12px}.rien{padding:26px 0;border-bottom:2px solid var(--k)}
+.ses{grid-template-columns:7em minmax(0,1.1fr) minmax(0,1fr) auto}.ms{margin-top:44px}.ms ul{list-style:none;margin:18px 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px}.ms li{background:var(--k);color:#fff;padding:14px 20px 12px;min-width:170px}.ms li small{display:block;font-size:15px;color:#d5d5da}.ms li b{font-size:28px;line-height:1.25}
+.kb{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.kb .g-msg{order:9;flex-basis:100%;margin:0}
+#stg .t{bottom:clamp(74px,9vh,96px)}.stage .hud{bottom:clamp(66px,8vh,84px)}
+@media(max-width:760px){.ses{grid-template-columns:4.6em minmax(0,1fr) auto}.ses button{padding:0 12px;font-size:15px}.ms li{min-width:calc(50% - 5px)}.col{height:34svh;width:10px}}
 </style>
 </head>
 <body>
-<header><b>Garonne Fitness</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a href="#formules">Formules</a></header>
+<script src="../commun/gestes.js"></script>
+<script id="entree">
+{
+// Entrée animée : jouée à l'ouverture, un toucher ou un défilement l'accélère
+const entrer=o=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(location.hash)return;const N=document.createElement('div');N.id='ent';N.setAttribute('aria-hidden','true');N.style.background=o.fond;document.body.prepend(N);
+if(calm){N.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).finished.then(()=>N.remove(),()=>N.remove());return}
+N.innerHTML=o.html;let np=0;const R=G.relais(N,{cle:'sport',couleur:'#e3261b',svg:'<circle class="tr" pathLength="1" cx="50" cy="50" r="45"/><circle class="tr" pathLength="1" cx="50" cy="50" r="31"/><circle class="tr" pathLength="1" cx="50" cy="50" r="9"/>',vers:(W,H,w)=>[0,0,Math.max(W,H)*.9/w,90]});window.pause=1/0;let vite=1,t=0,av=0,go=false;const fin=()=>{window.pause=Date.now()+3500;N.remove();o.fin?.()},$=s=>N.querySelector(s),$$=s=>[...N.querySelectorAll(s)];
+for(const e of['pointerdown','wheel','touchmove'])N.addEventListener(e,()=>{vite=5;part()},{passive:true});addEventListener('keydown',()=>vite=5,{once:true});
+const api={N,$,$$,W:0,H:0},taille=()=>{const n=innerWidth+'x'+innerHeight;if(n==api.tl)return;api.tl=n;api.W=N.clientWidth;api.H=N.clientHeight;o.taille?.(api)};
+const pas=()=>{const n=performance.now(),d=Math.min(50,n-av);av=n;taille();if(go)t+=d*vite;if(t>=o.ms)return fin();try{o.paint(t/1000,api)}catch(e){fin();throw e}requestAnimationFrame(pas)};
+const feuille=new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][onload]');if(!l||l.media=='all')return r();l.addEventListener('load',r);l.addEventListener('error',r)}).then(()=>document.fonts?.load(o.police,'Oeé'));
+const part=()=>{if(go)return;go=true;R.va();api.tl=0;av=performance.now()};
+Promise.all([feuille,...$$('img').map((i,j,l)=>i.decode().catch(()=>{}).then(()=>R.pr(++np/l.length)))]).then(part,part);setTimeout(part,2200);
+o.pret?.(api);taille();try{o.paint(0,api)}catch{}av=performance.now();requestAnimationFrame(pas)};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ln=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),iq=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ou=x=>1-(1-x)**4,en=x=>x*x*x,re=x=>1+2.5*(x-1)**3+1.5*(x-1)**2,me=(a,b,x)=>a+(b-a)*x,al=(i,k=0)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+const caler=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s+'px';return s};
+entrer({ms:4000,fond:'none',police:'400 90px Anton',html:'<i class="f"></i><div class="mt">'+[...'FITNESS'].map(c=>`<b>${c}</b>`).join('')+'</div><div class="p"><svg viewBox="-100 -100 200 200"><defs><radialGradient id="pg"><stop offset=".42" stop-color="#5a0d08"/><stop offset=".5" stop-color="#e3261b"/><stop offset=".78" stop-color="#c81d13"/><stop offset=".84" stop-color="#ff5a4c"/><stop offset=".9" stop-color="#a5140c"/><stop offset="1" stop-color="#6e0c07"/></radialGradient><path id="pc" d="M0-64.5A64.500 64.500 0 1 1-.01-64.500"/></defs><path fill="url(#pg)" fill-rule="evenodd" d="M0-98A98 98 0 1 1-.01-98ZM0-42A42 42 0 1 0 .01-42Z"/><circle r="45" fill="none" stroke="#e9e9ec" stroke-width="5"/><circle r="91" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><text fill="#fff" font-family="Anton,Impact,sans-serif" font-size="19" letter-spacing="3.1"><textPath href="#pc" textLength="398">O FITNESS • TOULOUSE • O FITNESS • 20 KG •</textPath></text></svg></div>',
+taille(a){const{W,H}=a,m=a.$('.mt'),g=.92;m.style.fontSize='100px';const w=m.offsetWidth;a.fs=Math.min(W*.92/(w+118)*100,H*.5);m.style.fontSize=a.fs+'px';a.w=m.offsetWidth;a.d=a.fs*1.02;a.L=a.w+a.fs*1.14;a.pt=W<H;if(a.pt){a.fs=W*.9/w*100;m.style.fontSize=a.fs+'px';a.w=m.offsetWidth;a.d=W*.5;a.L=a.w}a.l=[...m.children]},
+paint(t,a){const{W,H}=a,B=Math.min(W*.72,H*.62),r=ln(t,0,1.05),x1=me(-B*.7,W/2,1-(1-r)**2.2),q=iq(ln(t,1.2,1.75)),o0=a.pt?W/2:W/2-a.L/2+a.d/2,s=iq(ln(t,2.55,2.95)),z=en(ln(t,2.85,3.95)),cx=me(me(x1,o0,q),W/2,s),ro=(x1-W/2)/(B/2)*57.3,reb=Math.abs(Math.cos(r*3.14*2.5))*(1-r)*H*.22;let d=me(me(B,a.d,q),B,s);const F=Math.hypot(W,H)*2.6;d=me(d,F,z);const cy=H/2-reb-(a.pt?q*(1-s)*H*.09:0);
+a.$('.p').style.transform=`translate(${cx}px,${cy}px) scale(${d/200}) rotateY(${(q*360).toFixed(1)}deg) rotateZ(${(ro+t*14*(1-q)+s*-60).toFixed(1)}deg)`;const R=d*.205*(z>0?1:0),f=a.$('.f'),k=`radial-gradient(circle ${Math.max(R,.5)}px at ${cx}px ${cy}px,#0000 98%,#000)`;f.style.webkitMaskImage=f.style.maskImage=R?k:'none';
+const m=a.$('.mt');m.style.transform=`translate(${W/2+a.L/2-a.w}px,${H/2+(a.pt?a.d*.5+a.fs*.55-H*.09:0)}px) translateY(-50%)`;a.l.forEach((e,i)=>{const p=ln(t,1.55+i*.075,1.83+i*.075),u=en(ln(t,2.5+(6-i)*.04,2.85+(6-i)*.04));e.style.transform=`translateX(${(u*W).toFixed(1)}px) scale(${(3.4-2.4*ou(p)).toFixed(3)}) rotate(${u*40}deg)`;e.style.opacity=cl(p*3)*(1-ln(u,.7,1))});
+const c=t>1.55&&t<2.4?Math.sin(t*90)*5*(2.4-t):0;a.N.style.transform=c?`translateY(${c.toFixed(1)}px)`:''}});
+}
+</script>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>O Fitness</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a class="h" href="#formules">Formules</a><a href="#horaires">Horaires</a></header>
 <main>
-<section class="hero"><img src="img/hero.jpg" alt="Une personne charge un disque sur une barre dans une salle de musculation" fetchpriority="high"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><a class="cta" href="#formules">Essayer une séance</a><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p></div></div></section>
+<section id="trio" aria-label="Fort, haut, souple"><div id="stg"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p><a class="cta" href="#formules">Découvrir les formules</a></div></div></div></section>
 
-<section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.jpg)">Soulever, encore</div><div style="--i:url(img/cours.jpg)">Tirer, pousser</div><div style="--i:url(img/abdos.jpg)">Puis respirer</div></section>
+<section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.webp)">Soulever, encore</div><div style="--i:url(img/cours.webp)">Tirer, pousser</div><div style="--i:url(img/abdos.webp)">Puis respirer</div></section>
 
-<section id="serie" aria-label="Une série de douze répétitions"><div class="stage" id="stage"><div class="hud"><div id="n" aria-hidden="true">1</div><div><h2 id="ph"></h2><p id="pt"></p></div><div class="bar" id="bar"></div></div></div></section>
+<section id="serie" aria-label="Une série de trois temps"><div class="stage" id="stage"><div class="rg" id="rg" aria-hidden="true"></div><div class="col" id="col" aria-hidden="true"><i></i></div><div class="hud"><div id="n" aria-hidden="true">1</div><div><h2 id="ph"></h2><p id="pt"></p></div><div class="bar" id="bar"></div></div></div></section>
 
-<section class="band wh" id="planning"><div class="in"><h2>Le planning de la semaine</h2><div class="day" id="day" role="group" aria-label="Jour"></div><div id="ses"></div><p id="pmsg" role="status"></p></div></section>
+<section class="band wh" id="planning"><div class="in"><h2>Le planning de la semaine</h2><div id="day"></div><div id="soir"></div><div id="ses"></div><div class="ms" id="ms" hidden><h3>Ma semaine</h3><ul id="mk"></ul><div class="kb"><button class="cta" id="prog">Recevoir mon programme</button><div id="vs"></div></div></div></div></section>
 
 <section class="band" id="espaces"><div class="in"><h2 class="up">1 200 m² pour ne jamais attendre son tour</h2><div class="esp" id="esp"></div></div></section>
 
-<section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Trois formules, à vous de choisir</h2><div class="off" id="off"></div><div class="go"><button class="cta" id="ok">Demander ma séance d'essai</button><p id="msg" role="status"></p></div></div></section>
+<section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Trois formules, à vous de choisir</h2><div class="off" id="off"></div><p id="msg" role="status" style="margin-top:26px"></p></div></section>
+<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Ouvert de 6 h à 23 h, tous les jours</h2><p>L'accueil est présent de 9 h à 20 h.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
 </main>
-<footer class="band"><div class="in"><div class="x">Garonne Fitness</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br>05 36 49 00 71</p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs. Photographies : Unsplash.</small></div></footer>
+<footer class="band"><div class="in"><div class="x">O Fitness</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br><a href="tel:+33536490071">05 36 49 00 71</a></p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // La série : le défilement compte les répétitions, chacune change la photo
-const im=['barre','haltere','tirage','dos','banc','cardio'];
-im.forEach(n=>{const e=new Image();e.fetchPriority='low';e.src=`img/${n}.jpg`;e.alt='';$('stage').prepend(e)});
+const im=['haltere','barre','banc'];
+im.forEach(n=>{const e=new Image();e.fetchPriority='low';e.src=`img/${n}.webp`;e.alt='';$('stage').prepend(e)});
 const pics=[...$('stage').querySelectorAll('img')].reverse();
-$('bar').innerHTML='<i></i>'.repeat(12);
-const PH=[[1,'Échauffement','On apprend le geste à vide. Un coach corrige l\'angle avant d\'ajouter le moindre disque.'],[5,'La charge monte','Vos poids sont notés à chaque séance. Vous savez toujours quoi mettre sur la barre.'],[9,'Les dernières comptent','Celles qui font progresser. Il y a quelqu\'un à côté de vous pour les finir proprement.']];
+$('bar').innerHTML='<i></i>'.repeat(3);
+const PH=[[1,'Échauffement','On apprend le geste à vide. Un coach corrige l\'angle avant d\'ajouter le moindre disque.'],[2,'La charge monte','Vos poids sont notés à chaque séance. Vous savez toujours quoi mettre sur la barre.'],[3,'Les dernières comptent','Celles qui font progresser. Il y a quelqu\'un à côté de vous pour les finir proprement.']];
 let rep=0,ph=null;
-const set=n=>{if(n==rep)return;rep=n;$('n').textContent=n;pics.forEach((p,i)=>p.classList.toggle('on',i==(n-1)%6));[...$('bar').children].forEach((b,i)=>b.classList.toggle('on',i<n));
+const set=n=>{if(n==rep)return;rep=n;$('n').textContent=n;pics.forEach((p,i)=>p.classList.toggle('on',i==n-1));[...$('bar').children].forEach((b,i)=>b.classList.toggle('on',i<n));
  const p=PH.findLast(x=>n>=x[0]);if(p!=ph){ph=p;$('ph').textContent=p[1];$('pt').textContent=p[2]}
- if(!calm){pics[(n-1)%6].animate([{transform:'scale(1.16)'},{transform:'scale(1.02)'}],{duration:700,easing:'cubic-bezier(.1,.9,.2,1)',fill:'both'});$('n').animate([{transform:'translateY(16%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.1,.9,.2,1)'})}};
-const sc=()=>{const s=$('serie').getBoundingClientRect(),q=Math.min(.999,Math.max(0,(64-s.top)/(s.height-$('stage').offsetHeight)));set(1+Math.floor(q*12))};
+ if(!calm){pics[n-1].animate([{transform:'scale(1.16)'},{transform:'scale(1.02)'}],{duration:700,easing:'cubic-bezier(.1,.9,.2,1)',fill:'both'});const N=$('n');N.style.transformOrigin='50% 88%';N.animate([{transform:'translateY(-40px)',opacity:.4,easing:'cubic-bezier(.6,0,.9,.5)'},{transform:'none',opacity:1,offset:.45},{transform:'scale(1.05,.94)',offset:.66},{transform:'none'}],{duration:560});$('stage').animate([{translate:'0 0',offset:.44},{translate:'0 5px',offset:.52},{translate:'0 0'}],{duration:560});if(n==3&&avant==2)$('rg').animate([{opacity:0},{opacity:.72,offset:.35},{opacity:0}],{duration:900,easing:'ease-in-out'})}avant=n};let avant=0;
+const sc=()=>{const s=$('serie').getBoundingClientRect(),q=Math.min(.999,Math.max(0,(64-s.top)/(s.height-$('stage').offsetHeight)));set(1+Math.floor(q*3));$('col').firstChild.style.transform=`scaleY(${q.toFixed(3)})`;if(!calm)pics.forEach((e,i)=>e.style.scale=(1.03+.09*(q*3-i)).toFixed(3))};
 addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
 
 // Planning
-const D=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],C={f:['Force','Barre et charges lourdes'],h:['Circuit','Cardio et poids, 45 minutes'],m:['Mobilité','Souplesse et dos'],p:['Pilates','Gainage au sol'],b:['Bases','Pour bien débuter']};
-const W=[[['7 h','f'],['12 h 30','h'],['18 h 30','b'],['19 h 45','p']],[['7 h','h'],['12 h 30','m'],['18 h 30','f']],[['10 h','b'],['12 h 30','p'],['18 h 30','h'],['19 h 45','m']],[['7 h','f'],['12 h 30','h'],['18 h 30','p']],[['7 h','m'],['12 h 30','f'],['18 h','h']],[['9 h 30','b'],['10 h 45','h'],['14 h','m']],[['10 h','p'],['11 h 15','m']]];
-let d=(new Date().getDay()+6)%7;const got=new Set();
-$('day').innerHTML=D.map((x,i)=>`<button id="d${i}" aria-label="${x}">${x.slice(0,3)}</button>`).join('');
-const day=i=>{d=i;D.forEach((_,j)=>$('d'+j).setAttribute('aria-pressed',i==j));$('ses').innerHTML=W[i].map(([h,c],j)=>`<div class="ses"><span class="x">${h}</span><span class="x">${C[c][0]}</span><span>${C[c][1]}</span><button data-k="${i}-${j}" aria-label="Choisir ${C[c][0]} à ${h}"></button></div>`).join('');lab();
+SEM=G.garde('sport',[]);D=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];C={f:['Force','Barre et charges lourdes'],h:['Circuit','Cardio et poids, 45 minutes'],m:['Mobilité','Souplesse et dos'],p:['Pilates','Gainage au sol'],b:['Bases','Pour bien débuter']};
+W=[[['7 h','f'],['12 h 30','h'],['18 h 30','b'],['19 h 45','p']],[['7 h','h'],['12 h 30','m'],['18 h 30','f']],[['10 h','b'],['12 h 30','p'],['18 h 30','h'],['19 h 45','m']],[['7 h','f'],['12 h 30','h'],['18 h 30','p']],[['7 h','m'],['12 h 30','f'],['18 h','h']],[['9 h 30','b'],['10 h 45','h'],['14 h','m']],[['10 h','p'],['11 h 15','m']]];
+let d=(new Date().getDay()+6)%7;
+const day=i=>{d=i;const S0=W[i].filter(s=>!SOIR||parseInt(s[0])>=18);$('ses').innerHTML=!S0.length?`<p class="rien">Pas de cours du soir le ${D[i].toLowerCase()}.</p>`:S0.map(([h,c],j)=>`<div class="ses"><span class="x">${h}</span><span class="x">${C[c][0]}</span><span>${C[c][1]}</span><button type="button" data-k="${i}|${h}|${c}" aria-label="${C[c][0]}, ${D[i]} ${h}, ajouter à ma semaine" aria-pressed="${SEM.v.includes(`${i}|${h}|${c}`)}">${SEM.v.includes(`${i}|${h}|${c}`)?'Dans ma semaine':'Ajouter'}</button></div>`).join('');
  if(!calm)[...$('ses').children].forEach((r,j)=>r.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:520,delay:j*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
-const lab=()=>{$('ses').querySelectorAll('button').forEach(b=>{const o=got.has(b.dataset.k);b.textContent=o?'Choisi':'Choisir';b.setAttribute('aria-pressed',o)});const n=got.size;$('pmsg').textContent=n?`${n} cours choisi${n>1?'s':''} dans votre semaine.`:'Choisissez vos cours pour composer votre semaine.'};
-$('ses').onclick=e=>{const k=e.target.dataset.k;if(!k)return;got.has(k)?got.delete(k):got.add(k);lab()};D.forEach((_,i)=>$('d'+i).onclick=()=>day(i));day(d);
+jour=day;ongJ=G.onglets({cible:'#day',nom:'Jour',liste:D.map(t=>({t})),actif:d,panneau:'#ses',change:day});day(d);
 
-$('esp').innerHTML=[['rack','Poids libres','Rangée d\'haltères le long des baies vitrées'],['groupe','Studio des cours','Un groupe s\'échauffe bras levés dans un studio en brique'],['cardio','Plateau cardio','Tapis de course et machines devant de grandes fenêtres'],['salle','Machines guidées','Grande salle blanche remplie de machines']].map(x=>`<figure><img src="img/${x[0]}.jpg" alt="${x[2]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
+$('esp').innerHTML=[['rack','Poids libres','Rangée d\'haltères le long des baies vitrées'],['groupe','Studio des cours','Un groupe s\'échauffe bras levés dans un studio en brique'],['cardio','Plateau cardio','Tapis de course et machines devant de grandes fenêtres'],['salle','Machines guidées','Grande salle blanche remplie de machines']].map(x=>`<figure><img src="img/${x[0]}.webp" srcset="img/${x[0]}-800.webp 800w,img/${x[0]}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="${x[2]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
 
 // Formules
 const A=[['Libre','Accès à la salle, tous les jours.'],['Cours','La salle et tous les cours en groupe.'],['Suivi','Tout, plus une séance avec un coach chaque semaine.']];let of=1;
 $('off').innerHTML=A.map((a,i)=>`<button id="a${i}"><span class="x">${a[0]}</span><span style="margin-top:auto;font-size:19px">${a[1]}</span></button>`).join('');
-const up=()=>{A.forEach((_,i)=>$('a'+i).setAttribute('aria-pressed',i==of));$('msg').textContent=`Formule ${A[of][0]}. On commence toujours par une séance d'essai.`};
+const up=()=>{A.forEach((_,i)=>$('a'+i).setAttribute('aria-pressed',i==of));$('msg').textContent=`Formule ${A[of][0]}. Sans engagement, on change quand on veut.`};
 A.forEach((_,i)=>$('a'+i).onclick=()=>{of=i;up()});up();
-$('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune demande n\'est envoyée. Par téléphone : 05 36 49 00 71.';
 }
 </script>
-<script id="toucher">
-// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+<script>
 {
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-let M=[],cur=null,run=false;
-const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
-const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
-const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
-addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
-document.documentElement.addEventListener('pointerleave',free);
-addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
-}}
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
+// Section épinglée : fn reçoit l'avancée du défilement, de 0 à 1, adoucie. La boucle s'arrête hors écran.
+const pin=(sec,st,fn)=>{let c=0,vu=false,run=false;const g=()=>cl(((parseFloat(getComputedStyle(st).top)||0)-sec.getBoundingClientRect().top)/(sec.offsetHeight-st.offsetHeight));fn(c=g());let av=0;const tick=t=>{const f=1-Math.exp(-Math.min(60,t-av)/115);av=t;if(!vu){run=false;fn(c=g());return}const d=g()-c;if(Math.abs(d)>.0002){c+=d*f;fn(c)}requestAnimationFrame(tick)};if(calm)addEventListener('scroll',()=>fn(c=g()),{passive:true});else new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!run){run=true;requestAnimationFrame(tick)}}).observe(sec);addEventListener('resize',()=>fn(c));pol(()=>fn(c))};
+// Profondeur : elle vit seule sur tous les écrans, la souris prend la main quand elle bouge
+const par=el=>{if(calm)return;let x=0,y=0,X=0,Y=0,run=false,vu=false,m=-1e9;const t=n=>{if(!vu){run=false;return}if(n-m>2500){X=Math.sin(n/2300)*.85;Y=Math.cos(n/3100)*.8}x+=(X-x)*.05;y+=(Y-y)*.05;el.style.setProperty('--px',x.toFixed(3));el.style.setProperty('--py',y.toFixed(3));requestAnimationFrame(t)};new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!run){run=true;requestAnimationFrame(t)}}).observe(el);el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;m=performance.now();const b=el.getBoundingClientRect();X=(e.clientX-b.left)/b.width*2-1;Y=(e.clientY-b.top)/b.height*2-1},{passive:true})};
+// Taille d'un mot pour qu'il occupe une largeur donnée
+const fit=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s.toFixed(1)+'px';return s};
+// [photo, mot, couleur, format, centre visé au début puis à la fin]
+const A=[['hero','Fort','#e3261b',1.5,[.42,.34],[.42,.3],'Un homme torse nu soulève un haltère'],['tirage','Haut','#fff',.6667,[.5,.12],[.5,.17],'Un homme de dos fait une traction à la barre'],['abdos','Souple','#e3261b',1.5,[.6,.5],[.68,.5],'Une femme fait des abdominaux près d\'une fenêtre']];
+const N=A.map((a,i)=>{const d=document.createElement('div');d.className='sn';d.style.setProperty('--c',a[2]);d.innerHTML=`<div class="bx"><img src="img/${a[0]}.webp" alt="${a[6]}"${i?'':' fetchpriority="high"'}></div><b aria-hidden="true">${a[1]}</b><div class="bx"><img src="img/${a[0]}-d.webp" alt=""></div>`;$('stg').insertBefore(d,$('stg').lastElementChild);return d});
+let W=0,H=0,F=[];const size=()=>{W=$('stg').offsetWidth;H=$('stg').offsetHeight;F=N.map(n=>fit(n.children[1],W*.97,H*.78))};
+const IN=[[-1,0],[.3,.4],[.63,.73]];
+const paint=p=>{if(W!=$('stg').offsetWidth||H!=$('stg').offsetHeight)size();N.forEach((n,i)=>{const e=i?sm(p,...IN[i]):1,l=cl((p-(i?IN[i][0]:0))/.36),a=A[i],next=i<2?sm(p,...IN[i+1]):0;n.style.visibility=e>0&&next<1?'visible':'hidden';n.style.transform=`translateY(${(1-e)*100-next*24}%)`;
+ const z=1.02+l*.06,bw=Math.max(W,H*a[3])*z,bh=bw/a[3],k=l*l*(3-2*l),cx=a[4][0]+(a[5][0]-a[4][0])*k,cy=a[4][1]+(a[5][1]-a[4][1])*k,x=cl(W/2-cx*bw,W-bw,0),y=cl(H*.45-cy*bh,H-bh,0);for(const b of[n.children[0],n.children[2]]){const f=b==n.children[2],s=f?1+l*.045:1;b.style.cssText=`width:${bw}px;height:${bh}px;transform-origin:${cx*100}% ${Math.min(100,cy*100+25)}%;transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})${f?'':''}`}
+ n.children[1].style.transform=`translate(-50%,${(H*(i?(H<620&&W<861?.32:.42):.1)-F[i]*(i?.35:.12)-k*H*(i?(W>H?.1:.3):0)).toFixed(1)}px)`})};
+pol(()=>{W=0});pin($('trio'),$('stg'),paint);
+}
+</script>
+<script id="horaire">
+// Horaires de la semaine, jour en cours et ouverture en direct
+{
+const J=[[6, 23], [6, 23], [6, 23], [6, 23], [6, 23], [6, 23], [6, 23]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
+}
+</script>
+<script id="defile">
+// Effets au défilement : même rendu sur les navigateurs qui ne savent pas les faire seuls
+{
+const L=[[".mots div:nth-child(odd)", "sl", "linear", ["cover", 0], ["cover", 1]], [".mots div:nth-child(even)", "sr", "linear", ["cover", 0], ["cover", 1]], [".esp img", "pa", "linear", ["cover", 0], ["cover", 1]], [".up", "up", "cubic-bezier(.2,.8,.2,1)", ["entry", 0], ["entry", 1]]];if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!CSS.supports('animation-timeline:view()')){const A=[],V=()=>innerHeight;
+for(const[s,n,e,a,b,w]of L)document.querySelectorAll(s).forEach(x=>{x.style.animation=`${n} 1s ${e} both paused`;A.push({x,a,b,w:w?x.closest(w):x,p:-1})});
+const haut=e=>{let y=-scrollY;for(;e;e=e.offsetParent)y+=e.offsetTop;return y},P=(r,h)=>{const v=V(),[n,k]=r,[a,b]=n=='entry'?[v,v-Math.min(h,v)]:n=='contain'?[Math.max(0,v-h),Math.min(0,v-h)]:n=='exit'?[0,-h]:[v,-h];return a+(b-a)*k};
+let d=false;const f=()=>{d=false;for(const o of A){let p;if(o.a=='page')p=scrollY/Math.max(1,document.documentElement.scrollHeight-V());else{const h=o.w.offsetHeight,y=haut(o.w);if(o.p>=0&&(y>V()*2||y+h<-V()))continue;const a=P(o.a,h),b=P(o.b,h);p=(a-y)/(a-b)}p=Math.min(1,Math.max(0,p));if(Math.abs(p-o.p)>.0005){o.p=p;o.x.style.animationDelay=`-${p.toFixed(4)}s`}}},g=()=>{if(!d){d=true;requestAnimationFrame(f)}};
+addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);f()}
+}
+</script>
+<script id="gestes">
+{
+const $=i=>document.getElementById(i);
+const nom=k=>{const[i,h,c]=k.split('|');return[D[i],h,C[c][0]]};
+peintSem=()=>{const L=SEM.v.slice().sort((a,b)=>a[0]-b[0]||parseInt(a.split('|')[1])-parseInt(b.split('|')[1]));$('ms').hidden=!L.length;$('mk').innerHTML=L.map(k=>{const n=nom(k);return`<li><small>${n[0]}, ${n[1]}</small><b class="x">${n[2]}</b></li>`}).join('')};
+$('ses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;SEM.v=SEM.v.includes(k)?SEM.v.filter(x=>x!=k):[...SEM.v,k];const v=SEM.v.includes(k);b.setAttribute('aria-pressed',v);b.textContent=v?'Dans ma semaine':'Ajouter';peintSem()});peintSem();
+const iv=G.inter({cible:'#soir',texte:'Seulement les cours du soir',change:v=>{SOIR=v;jour(ongJ.k)}});
+G.barre('#prog',{travail:()=>`Démonstration : rien n'a été envoyé. À l'accueil, un coach préparerait votre programme sur ${SEM.v.length} séance${SEM.v.length>1?'s':''}.`});
+G.tenir({cible:'#vs',texte:'Vider ma semaine',fait:()=>{SEM.v=[];peintSem();jour(ongJ.k)}});
+G.incline('.esp figure',{force:.7});
+G.tete({texte:'Un cours ou un horaire',exemple:'pilates',chercher:()=>W.flatMap((l,i)=>l.map(([h,c],j)=>({t:C[c][0],s:`${D[i]}, ${h}`,m:C[c][1]+' '+h.replace(' h','h')+(parseInt(h)>=18?' soir':' '),fait:()=>{SOIR=false;iv.met(false);if(ongJ.k==i)jour(i);else ongJ.va(i,1)},el:()=>$('ses').children[j]})))});
+}
 </script>
 </body>
 </html>

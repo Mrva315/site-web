@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>MSK Website, création de sites vitrines</title>
-<meta name="description" content="Création de sites vitrines pour les professionnels et les particuliers. Découvrez neuf exemples et composez votre devis.">
-<meta name="claude:search" content="MSK Website, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner neuf sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Fond clair dont la teinte change avec chaque site. Portfolio, web design.">
+<meta name="description" content="Création de sites vitrines pour les professionnels et les particuliers. Découvrez dix exemples et composez votre devis.">
+<meta name="claude:search" content="MSK Website, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner dix sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile, boisson en 3D. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Fond clair dont la teinte change avec chaque site. Portfolio, web design.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap"></noscript>
+<link rel="stylesheet" href="commun/gestes.css">
 <style>
 @property --t{syntax:"<color>";inherits:true;initial-value:#e9e9e4}
 :root{transition:--t .9s ease;color-scheme:light;--t:#e9e9e4;--hb:var(--t);--hi:#111214;--k:#111214;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
@@ -27,28 +28,55 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{padding:0 42px;background:#fff;color:var(--k)}
 
 header{position:sticky;top:0;z-index:30;height:var(--hd);background:var(--hb);color:var(--hi);transition:background .5s,color .4s;display:flex;align-items:center;gap:26px;padding:0 var(--g)}
+header.hu{transition:color .4s}
 header .w{font-size:22px;font-stretch:125%;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 
-/* Couverture miniature de chaque site */
-.cov{position:relative;display:block;width:100%;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;background:var(--b);color:var(--i);text-align:left}
-.cov img{position:absolute;object-fit:cover}
-.cov .n{position:absolute;z-index:3;left:5cqw;top:3.2cqw;font:var(--f);font-stretch:var(--fs,100%);font-size:3.4cqw;line-height:1.2}
-.cov .h{position:absolute;z-index:3;left:5cqw;font:var(--f);font-stretch:var(--fs,100%);letter-spacing:var(--ls,-.01em);font-size:var(--z,6cqw);line-height:1.04;text-wrap:balance}
-.cov .b{position:absolute;z-index:3;left:5cqw;width:16cqw;height:4.6cqw;background:var(--a);border-radius:var(--br,0)}
-.full img{inset:0;width:100%;height:100%}
-.split .h{top:19cqw;width:43cqw}.split .b{top:47cqw}
-.split img{right:0;top:0;width:50%;height:100%}
-.architecte .n{left:0;right:0;top:0;padding:2cqw 5cqw;background:#fff}.architecte .h{left:0;bottom:0;width:50cqw;padding:5cqw 4cqw 5cqw 5cqw;background:#fff}.architecte .b{display:none}
-.immobilier img{right:5cqw;top:9cqw;width:46%;height:46cqw;border-radius:2.4cqw}
-.restaurant img{right:4cqw;top:7.5cqw;width:47cqw;height:47cqw;border-radius:50%}
-.sport .h{bottom:12cqw;width:72cqw}.sport .b{bottom:5cqw}
-.fleuriste .h{bottom:12cqw;width:42cqw}.fleuriste .b{bottom:5cqw}
-.bijoux img{right:3cqw;top:7cqw;width:50cqw;height:50cqw;clip-path:polygon(40% 0,60% 0,78% 8%,92% 22%,100% 40%,100% 60%,92% 78%,78% 92%,60% 100%,40% 100%,22% 92%,8% 78%,0 60%,0 40%,8% 22%,22% 8%)}
-.barbier .h{top:16cqw}.barbier .p{position:absolute;right:8cqw;top:7cqw;bottom:-2cqw;width:34cqw;overflow:hidden;border:.7cqw solid #fff;border-radius:17cqw 17cqw 0 0}
-.barbier img{inset:0;width:100%;height:100%}.barbier .p::after{content:"";position:absolute;inset:0;background:linear-gradient(156deg,transparent 64%,#d8232f 64% 73%,#fff 73% 80%,transparent 80%)}
-.automobile img{width:66%}.automobile::after{content:"";position:absolute;z-index:1;inset:0 44% 0 0;background:var(--b);clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}.automobile .h{width:36cqw}
+/* Aperçu vivant de chaque site : tout est en cqw, --p est l'avancée de l'animation (0 à 1) */
+.cov{position:relative;display:block;width:100%;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;background:var(--b);color:var(--i);text-align:left;--p:var(--q,var(--r0,0))}
+.cov img{position:absolute;max-width:none}.cov .all{inset:0;width:100%;height:100%;object-fit:cover}
+.cov .n{position:absolute;z-index:9;left:0;right:0;top:0;height:7cqw;padding:0 5cqw;display:flex;align-items:center;font:var(--f);font-stretch:var(--fs,100%);font-size:2.9cqw;line-height:1.2}
+.cov .h{position:absolute;z-index:8;left:5cqw;bottom:5cqw;font:var(--f);font-stretch:var(--fs,100%);letter-spacing:var(--ls,-.01em);font-size:var(--z,5cqw);line-height:1.04;text-wrap:balance;width:46cqw}
+.cov .m{position:absolute;left:50%;top:var(--mt,7cqw);translate:-50% 0;font:var(--f);font-stretch:var(--fs,100%);font-size:20cqw;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--mc,#fff)}
+.cov .sl{isolation:isolate;position:absolute;inset:0;overflow:hidden}.cov .om{position:absolute;inset:0;z-index:7;background:linear-gradient(transparent 45%,#0c0c0dd9)}
+.architecte .n,.immobilier .n,.automobile .n{background:#fff;color:#111}.sport .n{background:#0c0c0d}.barbier .n{background:var(--b)}
+/* Architecte : du plan à la maison, puis au séjour */
+.architecte{background:#111;--u:clamp(0,(var(--p) - .06)/.36,1);--v:clamp(0,(var(--p) - .54)/.38,1);color:#fff}
+.architecte .a1{transform-origin:44% 60%;transform:scale(calc(1 + var(--u)*1.5))}
+.architecte .a2{transform:translate(calc(-6cqw*(1 - var(--u)) - 35cqw*var(--v)),calc(6cqw*(1 - var(--u)) - 20cqw*var(--v))) scale(calc(.32 + .68*var(--u) + 2.2*var(--v)));opacity:calc(var(--u)*6)}
+.architecte .a3{transform:translate(calc(16cqw*(1 - var(--v))),calc(9cqw*(1 - var(--v)))) scale(calc(.2 + .8*var(--v)));opacity:calc(var(--v)*6)}
+/* Immobilier : le nom derrière le toit, puis le séjour s'ouvre */
+.immobilier{--u:clamp(0,var(--p)/.42,1);--v:clamp(0,(var(--p) - .52)/.4,1);--mt:8cqw;background:linear-gradient(#1e5fae,#3f88d8 45%,#6fabe6);color:#fff}
+.immobilier .m{opacity:calc(1 - (var(--u) - .6)*3.4);transform:translateY(calc(var(--u)*15cqw))}.immobilier .a2{transform:translateY(calc((1 - var(--u))*17cqw)) scale(calc(1 + var(--v)*.5))}
+.immobilier .a3{clip-path:inset(calc((1 - var(--v))*20%) calc((1 - var(--v))*36%));opacity:calc(var(--v)*9)}
+/* Restaurant : l'assiette se défait et se recompose */
+.restaurant{--u:calc(clamp(0,(var(--p) - .06)/.4,1) - clamp(0,(var(--p) - .68)/.26,1));--mt:6cqw;--mc:#ffc4b8}
+.restaurant .pl{position:absolute;width:41cqw;height:41cqw;right:12cqw;top:18cqw;transform:rotate(calc(-12deg + var(--p)*40deg)) scale(calc(1 - var(--u)*.26))}
+.restaurant .so{position:absolute;inset:0;border-radius:50%;background:radial-gradient(#fff8f2 40%,#eadbd0 64%,#b98d62 66%,#d9b48a 69%,#c79b6c);box-shadow:0 3cqw 5cqw #16030999}
+.restaurant .en{inset:0;width:100%;height:100%;border-radius:50%;opacity:calc(1 - var(--u)*14)}
+.restaurant .mo{transform:translate(calc(var(--x)*var(--u)*20cqw),calc(var(--y)*var(--u)*19cqw)) scale(calc(1 + var(--s)*var(--u))) rotate(calc(var(--o)*var(--u)*1deg))}
+/* Coiffure, bijoux, automobile : le mot derrière le sujet, tout change de couleur */
+.coiffure .sl{background:var(--c)}.coiffure .m{left:67cqw;--mt:8cqw;font-size:12cqw}.coiffure .a1{right:0;bottom:0;width:62cqw;height:47cqw;object-fit:contain;object-position:var(--k0,50%) 100%}.coiffure .h{width:33cqw}
+.bijoux .sl{background:var(--c)}.bijoux .m{--mt:7cqw}.bijoux .a1{right:4cqw;bottom:3cqw;width:50cqw;height:48cqw;object-fit:contain;filter:drop-shadow(0 2cqw 2cqw #2b123640);animation:fl 4s ease-in-out infinite alternate}.bijoux .pe .a1{height:72cqw;width:56cqw;right:3cqw;bottom:-1cqw}.bijoux .a1{animation-play-state:var(--fl,running)}
+.bijoux .h{width:38cqw}@keyframes fl{from{translate:0 -.6cqw;rotate:-1.5deg}to{translate:0 .8cqw;rotate:1.5deg}}
+.automobile .sl{background:var(--c)}.automobile .ph{position:absolute;inset:7cqw 0 0 34cqw;overflow:hidden;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}.automobile .ph .all{object-position:var(--op)}.automobile .m{left:61%}.automobile .h{width:36cqw;bottom:auto;top:17cqw}
+/* Sport : trois efforts, trois mots */
+.sport{color:#fff}.sport .m{--mt:9cqw}.sport .g2{transform:translateY(calc((1 - clamp(0,(var(--p) - .26)/.14,1))*100%))}.sport .g3{transform:translateY(calc((1 - clamp(0,(var(--p) - .62)/.14,1))*100%))}
+.sport .g2 .all{object-position:50% calc(clamp(0,(var(--p) - .3)/.3,1)*9%)}.sport .m,.automobile .m{text-transform:uppercase}.sport .h{width:60cqw}
+/* Fleuriste : les fleurs se rassemblent */
+.fleuriste{--mt:8cqw}.fleuriste .a1{--l:clamp(0,(var(--p) - .05)/.55,1);left:0;top:0;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);object-fit:contain;filter:drop-shadow(0 .8cqw .9cqw #10362a4d);transform:translate(calc(var(--x)*(1 - var(--l)) + var(--X)*var(--l)),calc(var(--y)*(1 - var(--l)) + var(--Y)*var(--l))) rotate(calc(var(--o)*(1 - var(--l))*1deg))}
+.fleuriste .pa{position:absolute;width:47cqw;height:47cqw;left:42.5cqw;top:11.5cqw;background:repeating-conic-gradient(#fff 0 3.75deg,#f3e6da 0 7.5deg);transform:scale(clamp(0,(var(--p) - .6)/.22,1)) rotate(calc(-60deg + var(--p)*60deg))}.fleuriste .h{width:36cqw}
+.boisson .sl{background:radial-gradient(60% 70% at 62% 50%,var(--h),var(--c) 78%)}.boisson .m{--mt:8cqw}.boisson .a1{left:47cqw;top:7.6cqw;height:53cqw;width:auto;rotate:7deg;filter:drop-shadow(0 2cqw 3cqw #0009);animation:cn 5s ease-in-out infinite alternate;animation-play-state:var(--fl,running)}@keyframes cn{from{translate:0 -.7cqw}to{translate:0 .9cqw}}.boisson .h{width:40cqw}
+/* Barbier : le couloir en perspective */
+.barbier{color:#fff}.barbier .co{position:absolute;inset:7cqw 0 0;perspective:62cqw;overflow:hidden;background:#0a1130}
+.barbier .mv{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translateZ(calc(var(--p)*178cqw))}
+.barbier .mv>i{position:absolute;left:50%;top:50%;overflow:hidden}
+.barbier .mu{width:52.5cqw;height:47cqw;margin:-23.5cqw 0 0 -26.25cqw;background:var(--b)}.barbier .mu::before{content:"";position:absolute;inset:auto 0 0;height:12%;border-top:.5cqw solid #fff;background:repeating-linear-gradient(90deg,#d8232f 0 2.5%,#fff 2.5% 5%,#0e1f63 5% 7.5%,#fff 7.5% 10%)}
+.barbier .mu img{left:12%;top:12%;width:76%;height:66%;object-fit:cover;border:.7cqw solid #fff}
+.barbier .fo,.barbier .pf{width:72cqw;height:208cqw;margin:-104cqw 0 0 -36cqw}.barbier .fo{background:repeating-conic-gradient(#f4f5f8 0 25%,#11183a 0 50%) 50% 0/18cqw 18cqw}.barbier .pf{background:#0b1338}
+.barbier .sa{width:72cqw;height:47cqw;margin:-23.5cqw 0 0 -36cqw}.barbier .om{opacity:calc(1.5 - var(--p)*2.6)}.barbier .h{opacity:calc(1 - (var(--p) - .1)*5)}
+.o:has(.sport),.o:has(.sport)+.tel,.o:has(.boisson),.o:has(.boisson)+.tel{border-color:#45484e}
 
 /* L'écran panoramique */
 .hero{--w:min(47vw,74svh);background:var(--t);height:calc(100svh - var(--hd));min-height:620px;max-height:1050px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:clip}
@@ -70,17 +98,19 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .fais li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 5vw;align-items:center;border-top:2px solid var(--k);padding:22px 0;min-height:122px}
 .fais .w{font-size:clamp(34px,5.6vw,80px);line-height:1;white-space:nowrap;font-stretch:100%}
 
-/* Les neuf scènes */
+/* Les dix scènes */
 .sce{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));min-height:560px;overflow:clip;background:var(--b);color:var(--i);display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(20px,4vh,44px) var(--g)}
+/* Chaque scène reste entière le temps que son aperçu joue */
+.sce:not(:last-child){margin-bottom:75svh}#sites{background:#ff6a24}#sites::after{content:"";display:block;height:60svh}
 .sce h3{font:var(--f);font-stretch:var(--fs,100%);font-size:calc(clamp(44px,9.6vw,148px)*var(--tz,1));line-height:1.12;letter-spacing:-.015em;white-space:nowrap}
 .sce .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:5vw;align-items:center}
 .sce .x p{margin:8px 0 24px;max-width:34ch}
 .sce .x b{font-size:22px}
 .sce .cta{background:var(--i);color:var(--b)}.sce .cta:hover{background:var(--a);color:var(--ai,#fff)}
 .dev{position:relative;justify-self:end;width:min(100%,92svh);perspective:1400px}
-.dev .o{border:clamp(6px,.8vw,11px) solid #0b0d10;border-radius:16px;overflow:hidden;width:94%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
-.tel{position:absolute;right:0;bottom:-5%;width:19%;aspect-ratio:9/18.5;border:clamp(4px,.55vw,7px) solid #0b0d10;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;background:var(--b);container-type:inline-size;transform:translate3d(calc(var(--ry,0deg)/1deg*-2.4px),calc(var(--rx,0deg)/1deg*2.4px),0)}
-.tel img{width:100%;height:58%;object-fit:cover}.tel span{display:block;padding:9cqw 8cqw;font:var(--f);font-stretch:var(--fs,100%);font-size:calc(var(--z,6cqw)*1.85);line-height:1.04}
+.dev .o{border:clamp(6px,.8vw,11px) solid #0b0d10;border-radius:16px;overflow:hidden;width:90%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.tel{position:absolute;right:0;bottom:-7%;width:16%;aspect-ratio:9/18.5;border:clamp(4px,.55vw,7px) solid #0b0d10;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;background:var(--b);container-type:inline-size;transform:translate3d(calc(var(--ry,0deg)/1deg*-2.4px),calc(var(--rx,0deg)/1deg*2.4px),0)}
+.tel img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
 .fin{position:relative;z-index:2;background:var(--t);padding:clamp(80px,10vw,150px) var(--g) 40px}
 .fin .in{max-width:1300px;margin:auto}
@@ -94,8 +124,15 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
  .hero{--w:min(86vw,60svh);height:auto;min-height:calc(100svh - var(--hd));max-height:none;grid-template-rows:auto minmax(300px,1fr) auto}
  .hero .t{flex-direction:column;align-items:start}.now{flex-direction:column}.now .w{text-align:center;min-width:0}
  .fais li{grid-template-columns:minmax(0,1fr);padding:20px 0}
- .sce{grid-template-rows:auto auto;align-content:space-evenly}.sce .r{grid-template-columns:minmax(0,1fr);gap:30px}.dev{order:-1;justify-self:start;width:min(100%,66svh)}.tel{width:22%}
+ .sce{grid-template-rows:auto auto;align-content:space-evenly}.sce .r{grid-template-columns:minmax(0,1fr);gap:30px}.dev{order:-1;justify-self:start;width:min(100%,66svh)}.tel{width:18%}
  .sce h3{font-size:calc(clamp(38px,12.4vw,96px)*var(--tz,1))}.sce .x p{margin:4px 0 18px}
+}
+/* Sur ordinateur : le titre, le texte et l'écran forment un seul bloc centré, et chaque scène reste un moment entière */
+@media(min-width:861px){
+ .hero{--w:min(38vw,51svh);min-height:520px}
+ .sce{grid-template:"h d" auto "x d" auto/minmax(0,1fr) minmax(0,1.45fr);column-gap:4vw;align-content:center;}
+ .sce .r{display:contents}.sce h3{grid-area:h;align-self:end;font-size:calc(clamp(40px,5.4vw,140px)*var(--tz,1))}.sce .x{grid-area:x;align-self:start;margin-top:18px}
+ .dev{grid-area:d;align-self:center;justify-self:center;width:min(100%,104svh)}
 }
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  .fais .w{animation:et linear both;animation-timeline:view();animation-range:entry 20% cover 48%}
@@ -105,9 +142,11 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 }}
 @keyframes et{from{font-stretch:75%}}
 @keyframes et2{from{letter-spacing:.09em}}
-@keyframes mo{from{transform:translateY(34%) rotate(7deg)}}
+@keyframes mo{from{transform:translateY(30%) rotateX(38deg) rotate(4deg)}}
 /* Écran trop bas pour une scène entière : les scènes défilent au lieu de se recouvrir */
-@media(max-height:570px),(max-height:625px) and (max-width:860px){.sce{position:relative;top:0}}
+@media(max-height:570px),(max-height:625px) and (max-width:860px){.sce,.sce:not(:last-child){position:relative;top:0;margin-bottom:0}#sites::after{content:none}}
+/* Téléphone couché : le texte à côté de l'écran */
+@media(max-width:860px) and (orientation:landscape){.sce{grid-template:"h d" auto "x d" auto/minmax(0,1fr) minmax(0,1.25fr);column-gap:28px;align-content:center;min-height:0;height:auto;padding:36px var(--g)}.sce .r{display:contents}.sce h3{grid-area:h;align-self:end;font-size:calc(38px*var(--tz,1))}.sce .x{grid-area:x;align-self:start}.dev{grid-area:d;align-self:center;order:0;width:100%}.hero{--w:min(44vw,62svh);grid-template-rows:auto minmax(230px,1fr) auto}.hero .t{flex-direction:row;align-items:end;gap:20px}}
 /* Petit téléphone : le bouton du mail tient dans l'écran */
 @media(max-width:389px){.ct .cta,.ct .cta:hover{padding:0 24px}}
 @media(max-width:350px){.ct .cta,.ct .cta:hover{padding:0 16px;font-size:16px}}
@@ -133,59 +172,125 @@ html:has(dialog[open]){overflow:hidden}
 .rc .cta{border:0;justify-content:center;width:100%;margin-top:10px}.rc .cta:hover{padding:0 28px}.rc .cta:disabled{opacity:.7;cursor:default}.rc .s{font-size:14px;line-height:1.45;margin-top:10px}.rc #re{font-size:16px;font-weight:700}#re:empty{display:none}#re a{color:inherit}#devis [hidden]{display:none}#devis .er{color:#b3200e;font-size:16px;font-weight:700;margin:6px 0 4px}#devis input[aria-invalid=true]{border-color:#b3200e}
 .rc .m{font-size:15px;line-height:1.45;margin-top:auto}
 #dx{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--k);color:#fff;font-size:24px;line-height:1}
-@media(max-width:860px){ #devis{width:100vw;height:100dvh;border-radius:0}#devis form{display:block;overflow-y:auto}#devis .q,.rc{overflow:visible}#devis .q{padding:26px 16px 30px}#devis h2{font-size:30px;margin-right:54px}.rc{padding:28px 16px 32px}.rc .n{margin-right:0}}
+@media(max-width:860px){#devis .q::before{content:"";position:sticky;top:0;z-index:1;display:block;height:68px;margin:-26px -16px -42px;background:linear-gradient(#fff 85%,#fff0)}#devis h2{position:relative;z-index:1}#devis{width:100vw;height:100dvh;border-radius:0}#devis form{display:block;overflow-y:auto}#devis .q,.rc{overflow:visible}#devis .q{padding:26px 16px 30px}#devis h2{font-size:30px;margin-right:54px}.rc{padding:28px 16px 32px}.rc .n{margin-right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Gestes : réglages du portfolio */
+:root{--g-acc:#111214;--g-encre:#111214;--g-doux:color-mix(in srgb,currentColor 10%,transparent)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px 26px;font-size:16px}.now .g-ong button{padding:0 15px}.now .ici{display:flex;align-items:center;gap:8px 26px}#aut{justify-self:end}
+.hero{overflow:hidden;overflow:clip}.ring a{transition:none}
+.halo{position:absolute;left:50%;top:calc(50% + var(--w)*.34);width:calc(var(--w)*1.5);height:calc(var(--w)*.2);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--ha,#111),transparent);opacity:.3;transition:--ha .9s;pointer-events:none}
+@property --ha{syntax:"<color>";inherits:true;initial-value:#d8d8d4}
+.cbar{position:absolute;left:50%;top:50%;width:calc(var(--w)*.5);height:6px;margin:-3px 0 0 calc(var(--w)*-.25);border-radius:3px;background:#11121426;overflow:hidden;opacity:0}.cbar::before{content:"";position:absolute;inset:0;background:#111214;transform:scaleX(var(--pr,0));transform-origin:0 50%;transition:transform .25s}
+#nw span{display:inline-block;white-space:pre}
+.zoom{position:fixed;inset:0;z-index:99;overflow:hidden}.zoom .cov{position:absolute;left:50%;top:50%}.zoom .cov>img.fi{left:50%;top:50%;width:100vw;height:100vh;translate:-50% -50%;z-index:20;object-fit:cover;object-position:50% 0;opacity:0}
+#pts{position:fixed;z-index:25;right:14px;top:50%;translate:0 -50%;display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;color:var(--hi)}#pts.vu{opacity:1;visibility:visible}
+#pts button{position:relative;width:34px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}#pts button::before{content:"";width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.5;transition:height .3s var(--e),opacity .3s}#pts [aria-current=true]::before{height:26px;opacity:1}
+#pts span{position:absolute;right:36px;top:50%;translate:6px -50%;padding:6px 12px;border-radius:99px;background:#fff;color:#111214;font-size:15px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}#pts button:hover span,#pts button:focus-visible span{opacity:1;translate:0 -50%}
+@media(max-width:860px){#pts{display:none}}
+.fais li:focus-visible{outline-offset:6px}.fais .w>span{display:inline-block;white-space:pre}
+.fais .w.ph{background:url(img/v/i-salon.webp) 50% 42%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fais .w.te{display:grid;place-items:center;text-align:center;white-space:normal;border:4px solid var(--k);overflow:hidden;line-height:1.05;letter-spacing:0}
+#vid{margin-top:14px}#vid .g-ten{font-size:15px}.rc .cta{--g-barre:#fff}
+@media(min-width:861px){.ring a{-webkit-box-reflect:below 10px linear-gradient(transparent 62%,#0000001f)}}
+@media(max-width:1180px) and (min-width:861px){.now{grid-template-columns:auto auto}.now .ici{grid-column:1/-1;grid-row:1;justify-self:center}.hero{min-height:600px}}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr);justify-items:center}.now .ici{grid-row:1;flex-direction:column}#cat{max-width:100%}#aut{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.halo{transition:none}}
 </style>
 </head>
 <body>
-<header><span class="w">MSK Website</span><a href="#contact">Contact</a></header>
+<script src="commun/gestes.js"></script>
+<header><span class="w">MSK Website</span><a href="#haut">Les sites</a><a href="#fais">Ce que je fais</a><a href="#sites">Dix exemples</a><a href="#contact">Contact et devis</a></header>
 <main>
-<section class="hero"><div class="t"><div><h1>Le site qui vous ressemble</h1><p class="qs">Création de sites vitrines pour les professionnels et les particuliers.</p></div><p>Neuf domaines. Faites tourner, puis entrez dans celui qui vous plaît.</p></div><div class="sc" id="sc" aria-hidden="true"><div class="ring" id="ring"></div></div><div class="now"><span class="w" id="nw"></span><a class="cta" id="na" href="#sites">Ouvrir le site</a></div></section>
+<section class="hero" id="haut"><div class="t"><div><h1>Le site qui vous ressemble</h1><p class="qs">Création de sites vitrines pour les professionnels et les particuliers.</p></div><p>Dix domaines. Faites tourner, puis entrez dans celui qui vous plaît.</p></div><div class="sc" id="sc" aria-hidden="true"><i class="halo"></i><div class="ring" id="ring"></div><i class="cbar" id="cbar"></i></div><div class="now"><div id="cat"></div><div class="ici"><span class="w" id="nw" aria-hidden="true"></span><a class="cta" id="na" href="#sites">Ouvrir le site</a></div><div id="aut"></div></div></section>
 
 <section class="fais" id="fais"><div class="in"><h2>Ce que je fais</h2><p>Je dessine, j'anime et je mets en ligne des sites qui montrent votre métier sous son meilleur jour.</p><ul>
-<li><span class="w">Un style à vous</span><p>Couleurs, lettres et mise en page partent du métier. Aucun des neuf sites ne ressemble à un autre.</p></li>
-<li><span class="w">Du mouvement</span><p>Une porte s'ouvre, une assiette tourne, une route défile. L'animation montre ce que vous faites.</p></li>
-<li><span class="w">De vraies photos</span><p>Des images réelles, en grand, au cœur de chaque animation.</p></li>
-<li><span class="w">Sur téléphone</span><p>Chaque page est pensée pour le pouce autant que pour la souris.</p></li></ul></div></section>
+<li tabindex="0" data-d="style"><span class="w">Un style à vous</span><p>Couleurs, lettres et mise en page partent du métier. Aucun des dix sites ne ressemble à un autre.</p></li>
+<li tabindex="0" data-d="mouv"><span class="w">Du mouvement</span><p>Une assiette s'envole, un bouquet se compose, une porte s'ouvre. L'animation montre ce que vous faites.</p></li>
+<li tabindex="0" data-d="photo"><span class="w">De vraies photos</span><p>Des images réelles, en grand, au cœur de chaque animation.</p></li>
+<li tabindex="0" data-d="tele"><span class="w">Sur téléphone</span><p>Chaque page est pensée pour le pouce autant que pour la souris.</p></li></ul></div></section>
 
 <div id="sites"></div>
+<nav id="pts" aria-label="Aller à un site"></nav>
 </main>
-<section class="fin" id="contact"><div class="in"><h2>À qui le tour ?</h2><p>Commerce, entreprise ou projet personnel : composez votre devis, ou écrivez-moi par mail ou sur Snapchat.</p><div class="ct"><button type="button" class="cta dv" data-devis><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 12h6M9.5 16h6"/></svg>Faire mon devis</button><a class="cta" href="mailto:contactmskwebsite@gmail.com">contactmskwebsite@gmail.com</a><a class="cta" target="_blank" rel="noopener" href="https://www.snapchat.com/add/mskwebsite">Snapchat : mskwebsite</a></div><ul id="li"></ul><small>Les neuf entreprises présentées sont fictives, ce sont des démonstrations.</small></div></section>
+<section class="fin" id="contact"><div class="in"><h2>À qui le tour&nbsp;?</h2><p>Commerce, entreprise ou projet personnel&nbsp;: composez votre devis, ou écrivez-moi par mail ou sur Snapchat.</p><div class="ct"><button type="button" class="cta dv" data-devis><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 12h6M9.5 16h6"/></svg>Faire mon devis</button><a class="cta" href="mailto:contactmskwebsite@gmail.com">contactmskwebsite@gmail.com</a><a class="cta" target="_blank" rel="noopener" href="https://www.snapchat.com/add/mskwebsite">Snapchat&nbsp;: mskwebsite</a></div><ul id="li"></ul><small>Les dix entreprises présentées sont fictives, ce sont des démonstrations.</small></div></section>
 
 <dialog id="devis" aria-labelledby="dh"><button type="button" id="dx" aria-label="Fermer le devis">×</button><form id="df" novalidate><div class="q"><h2 id="dh">Votre devis</h2><p>Racontez votre idée et cochez ce qui vous plaît. Le devis se remplit tout seul.</p><div id="dq"></div><fieldset><legend>Vous</legend><input type="text" id="dn" name="nom" required autocomplete="name" aria-label="Votre nom ou votre entreprise" placeholder="Votre nom ou votre entreprise" aria-describedby="dne"><p class="er" id="dne" hidden>Écrivez votre nom ou celui de votre entreprise.</p><input type="email" id="de" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" autocomplete="email" aria-label="Votre adresse mail" placeholder="Votre adresse mail, pour la réponse" aria-describedby="dee"><p class="er" id="dee" hidden>Écrivez une adresse mail complète, pour recevoir la réponse.</p><input type="tel" id="dt" name="tel" autocomplete="tel" aria-label="Votre téléphone (facultatif)" placeholder="Votre téléphone (facultatif)"><input type="text" id="dz" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden></fieldset></div>
-<div class="rc" id="rc"><div class="n" id="rn"></div><dl id="rl"></dl><p class="m" id="rm"></p><button class="cta" id="rs">Envoyer ma demande</button><p class="s" id="re" role="status"></p><p class="s">Vos coordonnées servent seulement à vous répondre.</p></div></form></dialog>
+<div class="rc" id="rc"><div class="n" id="rn"></div><dl id="rl"></dl><p class="m" id="rm"></p><button class="cta" id="rs">Envoyer ma demande</button><p class="s" id="re" role="status"></p><p class="s">Vos coordonnées servent seulement à vous répondre.</p><div id="vid"></div></div></form></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const U={architecte:'architecte/',immobilier:'immobilier/',restaurant:'restaurant/',coiffure:'coiffure/',sport:'sport/',fleuriste:'fleuriste/',bijoux:'bijoux/',barbier:'barber/',automobile:'concessionnaire/'};
+const U={architecte:'architecte/',immobilier:'immobilier/',restaurant:'restaurant/',coiffure:'coiffure/',sport:'sport/',fleuriste:'fleuriste/',bijoux:'bijoux/',barbier:'barber/',automobile:'concessionnaire/',boisson:'boisson/'};
 // clé, métier, enseigne, titre, forme, fond, encre, accent, encre sur accent, police, réglages, texte
 const S=[
-['architecte','Architecte','Delorme &amp; Vasseur','Des maisons dessinées avec la lumière','full','#d8d8d4','#111111','#ffe600','#111','500 1em Jost','--z:5.2cqw','Des lamelles verticales changent la photo, et une maquette se monte étage par étage.'],
-['immobilier','Immobilier','Montrevel Immobilier','Entrez, la visite commence ici','split','#ffffff','#0f1b2d','#1f4bff','#fff','400 1em Marcellus','--tz:1.06;--z:5.8cqw;--br:1cqw','La porte s\'ouvre pendant le défilement et l\'on traverse la villa, pièce après pièce.'],
-['restaurant','Restaurant','La Table de Marceau','Une cuisine de marché, servie tard','split','#691329','#ffffff','#ffc4b8','#2e0913','italic 500 1em "Playfair Display"','--z:5.6cqw','Les assiettes roulent d\'un plat à l\'autre, on les fait tourner du bout du doigt.'],
-['coiffure','Coiffure','Maison Aubry','La coupe qui tient quand vous rentrez chez vous','split','#f2b3ba','#1b1215','#c8202f','#fff','400 1em Kalnia','--z:4.6cqw;--br:3cqw','Une paire de ciseaux traverse l\'écran et coupe la photo en deux.'],
-['sport','Sport','Garonne Fitness','Devenez fort, à votre rythme','full','#0c0c0d','#ffffff','#e3261b','#fff','400 1em Anton','--tz:1.12;--z:8cqw;--ls:0','Le défilement compte les répétitions, et les mots se remplissent de photos.'],
-['fleuriste','Fleuriste','Les Fleurs de Margaux','Des fleurs qui ont poussé dehors','full','#a9d8c0','#10362a','#b81d56','#fff','400 1em Gabriela','--z:5.8cqw;--br:3cqw','Une fleur éclot en plein écran et laisse passer les bouquets.'],
-['bijoux','Bijouterie','Maison Valcourt','Des bijoux taillés pour attraper la lumière','split','#ece4f4','#2b1236','#8b2f83','#fff','500 1em "Cormorant Upright"','--tz:1.22;--z:6.4cqw','Une pierre à seize facettes tourne et renvoie des éclats de vrais bijoux.'],
-['barbier','Barber shop','Massilia Barber','Coupe nette, barbe droite','split','#16308a','#ffffff','#d8232f','#fff','700 1em "Oleo Script"','--tz:1.06;--z:6.8cqw;--br:.8cqw','Les enseignes tournent sans fin, et c\'est vous qui rasez la mousse.'],
-['automobile','Automobile','Fontanel Automobiles','Choisissez d\'abord la couleur','split','#ff6a24','#17181b','#17181b','#fff','italic 700 1em Saira','--tz:.92;--z:5cqw;--fs:125%;--ls:-.025em','La page prend la teinte de la voiture, puis le compteur grimpe sur la route.']];
+['architecte','Architecte','Delorme &amp; Vasseur','Des maisons dessinées avec la lumière','full','#d8d8d4','#111111','#ffe600','#111','500 1em Jost','--z:5.2cqw','On entre dans le plan, puis dans la maison, puis dans le séjour.'],
+['immobilier','Immobilier','Montrevel Immobilier','Entrez, la visite commence ici','split','#ffffff','#0f1b2d','#1f4bff','#fff','400 1em Marcellus','--tz:1.06;--z:5.8cqw;--br:1cqw','Le nom passe derrière le toit, puis on entre dans le séjour.'],
+['restaurant','Restaurant','La Table de Marceau','Une cuisine de marché, servie tard','split','#2e0a10','#ffffff','#ffc4b8','#2e0913','italic 500 1em "Playfair Display"','--z:5.6cqw','L\'assiette se défait dans les airs, puis chacun compose la sienne.'],
+['coiffure','Coiffure','Maison Aubry','La coupe qui tient quand vous rentrez chez vous','split','#f2b3ba','#1b1215','#c8202f','#fff','400 1em Kalnia','--z:4.6cqw;--br:3cqw','L\'image se coupe en biais, et la page change de couleur.'],
+['sport','Sport','O Fitness','Devenez fort, à votre rythme','full','#0c0c0d','#ffffff','#e3261b','#fff','400 1em Anton','--tz:1.12;--z:6.4cqw;--ls:0','Trois efforts, trois mots géants qui passent derrière l\'athlète.'],
+['fleuriste','Fleuriste','Les Fleurs de Margaux','Des fleurs qui ont poussé dehors','full','#a9d8c0','#10362a','#b81d56','#fff','400 1em Gabriela','--z:5.8cqw;--br:3cqw','Les fleurs flottent, puis se rassemblent en bouquet.'],
+['bijoux','Bijouterie','Maison Valcourt','Des bijoux taillés pour attraper la lumière','split','#ece4f4','#2b1236','#8b2f83','#fff','500 1em "Cormorant Upright"','--tz:1.22;--z:4.6cqw','Le bijou flotte devant son nom, et la page prend sa couleur.'],
+['barbier','Barber shop','Massilia Barber','Coupe nette, barbe droite','split','#16308a','#ffffff','#d8232f','#fff','700 1em "Oleo Script"','--tz:1.06;--z:6.8cqw;--br:.8cqw','On pousse la porte et on marche jusqu\'au fauteuil.'],
+['automobile','Automobile','Fontanel Automobiles','Choisissez d\'abord la couleur','split','#ff6a24','#17181b','#17181b','#fff','italic 700 1em Saira','--tz:.92;--z:5cqw;--fs:125%;--ls:-.025em','Le nom de la couleur passe derrière la voiture.'],
+['boisson','Boisson','ORVANE','Le soir a un goût','split','#1a0a05','#fff1e6','#ffb347','#1a0a05','900 1em "Big Shoulders Display"','--tz:1.18;--z:5.6cqw;--ls:0','La canette tombe devant son nom, puis on plonge dedans.']];
 const vars=s=>`--b:${s[5]};--i:${s[6]};--a:${s[7]};--ai:${s[8]};--f:${s[9].replace(/"/g,"'")};${s[10]}`;
-const cov=(s,lz,lo)=>{const im=`<img src="img/${s[0]}.jpg" alt=""${lz?' loading="lazy"':''}${lo?' fetchpriority="low"':''} decoding="async">`;return`<span class="cov ${s[4]} ${s[0]}" style="${vars(s)}">${s[0]=='barbier'?`<span class="p">${im}</span>`:im}<span class="n">${s[2]}</span><span class="h">${s[3]}</span><span class="b"></span></span>`};
-$('sites').innerHTML=S.map(s=>`<section class="sce" style="${vars(s)}"><h3>${s[1]}</h3><div class="r"><div class="x"><b>${s[2]}</b><p>${s[11]}</p><a class="cta" href="${U[s[0]]}">Ouvrir le site</a></div><div class="dev" aria-hidden="true"><div class="o">${cov(s,1)}</div><div class="tel"><img src="img/${s[0]}.jpg" alt="" loading="lazy" decoding="async"><span>${s[3]}</span></div></div></div></section>`).join('');
+// Aperçus animés. seul = première image uniquement (carrousel)
+const V=n=>`img/v/${n}.webp`,im=(n,c,st='')=>`<img class="${c}" src="${V(n)}" alt="" decoding="async"${st?` style="${st}"`:''}>`,mot=(t,w,st='')=>`<b class="m" data-w="${w}" style="${st}">${t}</b>`;
+const PL=[['tomate2',1.4,60.2,15.8,20.7,''],['salade1',57.4,0.8,21.5,23.3,''],['oeuf2',6.3,22.2,19.4,21.6,''],['oeuf1',19.2,11.2,21.6,21.6,'Œuf mollet'],['tomate1',8.0,39.4,13.6,18.5,'Tomate'],['feves',31.8,3.4,29.2,16.2,''],['saumon4',25.3,47,19.5,23.8,''],['concombre',70.1,60.2,24.8,21.6,'Concombre'],['saumon2',25,25,23.8,26,''],['saumon3',52.1,52.1,26,27,''],['salade2',57.8,76.2,34.7,22.7,''],['saumon1',38.7,15,30.4,28.2,'Saumon rôti'],['mais',65,27.6,28.1,34.7,'Maïs doux'],['chou',13.8,69.2,45.9,26.6,'Chou rouge']];
+const FL=['dahlia','peche','rose','rosevif','gerbera','rose2','tournesol'];
+const CO=[['boucles','Boucles','#f2b3ba','#c8202f'],['couleur','Couleur','#cdbfe8','#4a2c8c','70%'],['longueurs','Longueurs','#f3cd8c','#8a3f12']],BI=[['amethyste','Améthyste','#e6d6f1','#8b2f83'],['bracelet','Or rose','#f7d3bf','#b9562b'],['pendentif','Diamant','#cbd9e6','#2f5478']],AU=[['orange','Orange','#ff6a24','50% 62%',.6667,.47],['bleu','Bleu','#1c3fd0','55% 60%',1.5,.44],['vert','Vert','#2fae3c','50% 45%',.6667,.345],['jaune','Jaune','#ffc61a','50% 60%',.8,.43]];
+// ORVANE : trois photos de la canette, jamais la vraie 3D ici
+const BO=[['Orange','#1a0a05','#c2410c','#ffb347'],['Framboise','#16060d','#b3123f','#ff6b8f'],['Poire','#0b1206','#4a6614','#c6e64b']];
+const D={
+architecte:o=>(o?'':im('a-plan','all a1'))+im('a-soir','all a2')+(o?'':im('a-sejour','all a3'))+'<i class="om"></i>',
+immobilier:o=>mot('Montrevel',94)+im('i-villa-d','all a2')+(o?'':im('i-salon','all a3'))+'<i class="om"></i>',
+restaurant:o=>mot('Marceau',94)+`<div class="pl"><div class="so"></div>${o?'':PL.map((i,n)=>{const x=(i[1]+i[3]/2-50)/50,y=(i[2]+i[4]/2-50)/50,h=(n*7%5)/4;return im('r-'+i[0]+'-d','mo',`left:${i[1]}%;top:${i[2]}%;width:${i[3]}%;height:${i[4]}%;--x:${(x*(.75+h*.35)).toFixed(2)};--y:${(y*(.6+h*.3)-.1).toFixed(2)};--s:${(.25+h*.5).toFixed(2)};--o:${(n%2?1:-1)*Math.round(14+h*38)}`)}).join('')}${im('r-platp1','en')}</div>`,
+coiffure:o=>(o?CO.slice(0,1):CO).map(c=>`<div class="sl" style="--c:${c[2]};--k0:${c[4]||'50%'}">${mot(c[1],58,'color:'+c[3])}${im('c-'+c[0]+'-d','a1')}</div>`).reverse().join(''),
+sport:o=>[['hero','Fort',78,'#e3261b','42% 30%'],['tirage','Haut',80,'#fff',''],['abdos','Souple',94,'#e3261b','50% 50%']].slice(0,o?1:3).map((g,i)=>`<div class="sl g${i+1}">${im('s-'+g[0],'all','object-position:'+g[4])}${mot(g[1],g[2],'color:'+g[3])}${im('s-'+g[0]+'-d','all','object-position:'+g[4])}</div>`).join('')+'<i class="om"></i>',
+fleuriste:()=>{const pa=Array.from({length:96},(_,i)=>{const a=i/96*6.283,q=47+3*Math.cos(a*16);return(50+Math.cos(a)*q).toFixed(1)+'% '+(50+Math.sin(a)*q).toFixed(1)+'%'}).join(),sc=[[7,24],[37,17],[60,11],[80,11],[94,17],[92,34],[97,50],[78,56],[56,55],[46,30],[67,29],[60,43],[82,25]];let k=0;return mot('Margaux',94)+`<div class="pa" style="clip-path:polygon(${pa})"></div>`+[[8,14,14.5],[4,7,15.5],[1,0,17]].map(([n,R,w],z)=>{const an=c=>Math.atan2(c[1]-35,c[0]-66),A=Array.from({length:n},(_,i)=>i/n*6.283+z*.4-.5),G=sc.slice(k,k+n).sort((a,b)=>an(a)-an(b)),co=d=>A.reduce((t,a,i)=>{const c=G[(i+d)%n];return t+(c[0]-66-Math.cos(a)*R)**2+(c[1]-35-Math.sin(a)*R)**2},0),d=A.map((_,i)=>i).sort((x,y)=>co(x)-co(y))[0];return A.map((a,i)=>{const c=G[(i+d)%n],f=FL[k++%7];return im('f-'+f+'-d','a1',`--w:${w}cqw;--x:${c[0]}cqw;--y:${c[1]}cqw;--X:${(66+Math.cos(a)*R).toFixed(1)}cqw;--Y:${(35+Math.sin(a)*R).toFixed(1)}cqw;--o:${k%2?80:-80}`)}).join('')}).join('')},
+bijoux:o=>(o?BI.slice(0,1):BI).map(c=>`<div class="sl${c[0][0]=='p'?' pe':''}" style="--c:${c[2]}">${mot(c[1],c[0][0]=='b'?86:94,'color:'+c[3])}${im('b-'+c[0]+'-d','a1')}</div>`).reverse().join(''),
+barbier:()=>`<div class="co"><div class="mv"><i class="fo" style="transform:translate3d(0,23.5cqw,-52cqw) rotateX(90deg)"></i><i class="pf" style="transform:translate3d(0,-23.5cqw,-52cqw) rotateX(-90deg)"></i>${[['',''],['chapeau','coupe'],['tondeuse','noir'],['degrade','produits']].map((g,i)=>[-1,1].map((d,k)=>`<i class="mu" style="transform:translate3d(${d*36}cqw,0,${26-i*52}cqw) rotateY(${-d*90}deg)">${g[k]?im('m-'+g[k],''):''}</i>`).join('')).join('')}<i class="sa" style="transform:translate3d(0,0,-156cqw)">${im('m-salle','all')}</i></div></div><i class="om"></i>`,
+automobile:o=>(o?AU.slice(0,1):AU).map((c,i)=>{const W=66,H=55.5,q=c[4],bw=Math.max(W,H*q),bh=bw/q,y=(H-bh)*parseFloat(c[3].split(' ')[1])/100+c[5]*bh;return`<div class="sl" style="--c:${c[2]};--op:${c[3]};--ic:${c[0]=='bleu'?'#fff':'#17181b'}"><div class="ph">${im('v-'+c[0],'all')}${mot(c[1],44,`color:${i?c[2]:'#f04400'};--rf:${y.toFixed(1)}`)}${im('v-'+c[0]+'-d','all')}</div><span class="h" style="color:var(--ic)">Choisissez d'abord la couleur</span></div>`}).reverse().join(''),
+boisson:o=>(o?BO.slice(0,1):BO).map((c,i)=>`<div class="sl" style="--c:${c[1]};--h:${c[2]}">${mot('ORVANE',92,'color:'+c[3])}${im('o-canette-'+i,'a1')}</div>`).reverse().join('')};
+const REPOS={architecte:.44,immobilier:0,restaurant:0,sport:0,fleuriste:0,barbier:0};
+const cov=(s,o)=>`<span class="cov ${s[0]}" style="${vars(s)};--r0:${REPOS[s[0]]||0}">${D[s[0]](o)}<span class="n">${s[2]}</span>${s[0]=='automobile'?'':`<span class="h">${s[3]}</span>`}</span>`;
+$('sites').innerHTML=S.map(s=>`<section class="sce" style="${vars(s)}"><h3>${s[1]}</h3><div class="r"><div class="x"><b>${s[2]}</b><p>${s[11]}</p><a class="cta" href="${U[s[0]]}">Ouvrir le site</a></div><div class="dev" aria-hidden="true"><div class="o">${cov(s)}</div><div class="tel"><img src="img/v/tel-${s[0]}.webp" alt="" loading="lazy"></div></div></div></section>`).join('');
 $('li').innerHTML=S.map(s=>`<li><a style="${vars(s)}" href="${U[s[0]]}">${s[1]}</a></li>`).join('');
 
-// Neuf écrans posés en cercle autour du visiteur
-const TEINTE=['#e9e9e4','#dbe5ff','#ffd9d0','#fbd3da','#ffd2cc','#c9eedb','#e6d8f8','#d3ddfb','#ffdcc2'],root=document.documentElement.style;
-const N=S.length,A=360/N,R=$('ring'),sc=$('sc');R.innerHTML=S.map((s,i)=>`<a href="${U[s[0]]}" tabindex="-1" draggable="false">${cov(s,0,i)}</a>`).join('');
-const P=[...R.children];let w=0,r=0,rot=0,vel=0,down=null,moved=0,cur=-1,on=true,hold=0;
-const size=()=>{w=P[0].offsetWidth;r=w/2/Math.tan(Math.PI/N)*1.05;P.forEach((p,i)=>p.style.transform=`rotateY(${i*A}deg) translateZ(${-r}px)`);paint()};
-const paint=()=>{R.style.transform=`translateZ(${r}px) rotateY(${rot}deg)`;P.forEach((p,i)=>{let d=((i*A+rot)%360+540)%360-180;p.style.visibility=Math.abs(d)>95?'hidden':'visible'});const k=((Math.round(-rot/A)%N)+N)%N;if(k!=cur){cur=k;root.setProperty('--t',TEINTE[k]);$('nw').textContent=S[k][1];$('nw').style.cssText=vars(S[k]);$('na').href=U[S[k][0]];$('na').setAttribute('aria-label',`Ouvrir le site ${S[k][1]}`)}};
-size();addEventListener('resize',size);
+// Les mots géants prennent la largeur voulue
+const caler=()=>document.querySelectorAll('.cov .m').forEach(m=>{if(m.closest('.zoom'))return;const W=m.closest('.cov').offsetWidth;m.style.fontSize='20cqw';const f=20*m.dataset.w/100*W/m.offsetWidth;m.style.fontSize=f.toFixed(2)+'cqw';const y=parseFloat(m.style.getPropertyValue('--rf'));if(y)m.style.top=(y-.66*f).toFixed(1)+'cqw'});
+
+// Dix écrans posés en cercle autour du visiteur
+const TEINTE=['#e9e9e4','#dbe5ff','#ffd9d0','#fbd3da','#ffd2cc','#c9eedb','#cdb4ec','#d3ddfb','#ffdcc2','#ffd9c2'],root=document.documentElement.style;
+const N=S.length,A=360/N,R=$('ring'),sc=$('sc');R.innerHTML=S.map((s,i)=>`<a href="${U[s[0]]}" tabindex="-1" draggable="false">${cov(s,1)}</a>`).join('');
+const CAT={architecte:1,immobilier:1,restaurant:0,coiffure:1,sport:1,fleuriste:0,bijoux:0,barbier:1,automobile:0,boisson:2},memo=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+const P=[...R.children];let F=P.map((_,i)=>i),w=0,r=0,rot=0,vel=0,down=null,moved=0,cur=-1,on=true,hold=0,sens=1,inc=0;const auto=G.garde('tourne',true),plein=()=>F.length==N;
+const base=(i,a=F.indexOf(i)*A)=>`rotateY(${a.toFixed(3)}deg) translateZ(${(-r).toFixed(1)}px) rotateZ(var(--inc,0deg))`;
+const size=()=>{w=P[0].offsetWidth;r=w/2/Math.tan(Math.PI/N)*1.05;P.forEach((p,i)=>p.style.transform=base(i,Math.max(0,F.indexOf(i))*A));paint()};
+const nomme=t=>{const e=$('nw');e.replaceChildren(...[...t].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(!calm)s.animate([{opacity:0,transform:'translateY(.45em)'},{opacity:1,transform:'none'}],{duration:260,delay:i*25,fill:'backwards',easing:'ease-out'});return s}))};
+let hk=-2;const paint=()=>{R.style.transform=`translateZ(${r}px) rotateY(${rot}deg)`;P.forEach((p,i)=>{const j=F.indexOf(i);let d=((j*A+rot)%360+540)%360-180;p.style.visibility=j<0||Math.abs(d)>95?'hidden':'visible'});const n=Math.round(-rot/A),k=plein()?((n%N)+N)%N:F[Math.min(F.length-1,Math.max(0,n))];if(k!=cur){cur=k;if(hk==-1||hk==-2)root.setProperty('--t',TEINTE[k]);root.setProperty('--ha',S[k][5]=='#ffffff'?S[k][7]:S[k][5]);$('nw').style.cssText=vars(S[k]);nomme(S[k][1]);$('na').href=U[S[k][0]];$('na').setAttribute('aria-label',`Ouvrir le site ${S[k][1]}`)}};
+const place=k=>{const i=S.findIndex(s=>s[0]==k);if(i<0)return;if(!F.includes(i))ong.va(0,0),filtre(0);rot=-F.indexOf(i)*A;vel=0;hold=performance.now()+4000};
+const filtre=c=>{const av=P.map(p=>p.style.transform),vi=P.map(p=>p.style.visibility!='hidden');F=P.map((_,i)=>i).filter(i=>!c||CAT[S[i][0]]==c-1);rot=0;vel=0;sens=1;size();if(!calm)P.forEach((p,i)=>{if(F.includes(i))p.animate([{transform:av[i],opacity:vi[i]?1:0},{transform:p.style.transform,opacity:1}],{duration:600,easing:'cubic-bezier(.65,0,.35,1)'})});[...$('li').children].forEach((l,i)=>l.hidden=!F.includes(i));hold=performance.now()+1500};
+const LC=['Tous','Commerces','Services',...(S.some(s=>s[0]=='boisson')?['Produit']:[])],ong=G.onglets({cible:'#cat',nom:'Type de site',liste:LC.map(t=>({t})),change:filtre});
+G.inter({cible:'#aut',texte:'Rotation automatique',on:auto.v,change:v=>{auto.v=v;hold=v?0:performance.now()}});
+size();const retour=()=>{const k=memo('msk-site');if(k){place(k);memo('msk-site',null);paint();return true}};const revient=retour();
+// Arrivée : la barre de chargement devient l'écran central, puis l'anneau se déploie
+if(!calm&&!location.hash&&!revient&&!memo('msk-hero')){memo('msk-hero',1);const c=$('cbar'),im=[...P[0].querySelectorAll('img')],t0=performance.now();let n=0,fait=false;P.forEach(p=>p.style.opacity=0);hold=1/0;c.style.opacity=1;
+const depl=()=>{if(fait)return;fait=true;c.style.setProperty('--pr',1);const v=performance.now()-t0<300?0:180;setTimeout(()=>{c.style.opacity=0;P[0].style.opacity='';P[0].animate([{clipPath:'inset(calc(50% - 3px) 25% round 3px)'},{clipPath:'inset(0 0 round 10px)'}],{duration:700,easing:'cubic-bezier(.65,0,.35,1)'});
+P.forEach((p,i)=>{if(!i)return;const d=(i*A+180)%360-180;p.style.opacity='';p.animate([{transform:`rotateY(${d*.02}deg) translateZ(${-r}px) rotateZ(0deg)`,opacity:0},{opacity:1,offset:.15},{transform:`rotateY(${d}deg) translateZ(${-r}px) rotateZ(0deg)`,opacity:1}],{duration:1200,delay:560,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})});setTimeout(()=>{hold=0},1900)},v)};
+Promise.all(im.map(i=>i.decode().catch(()=>{}).then(()=>c.style.setProperty('--pr',++n/im.length)))).then(depl);setTimeout(depl,2500)}
+addEventListener('resize',size);caler();document.fonts?.ready.then(caler);document.fonts?.addEventListener?.('loadingdone',caler);
 // L'en-tête prend la couleur de la scène affichée
-const sc9=[...document.querySelectorAll('.sce')],fin=$('contact'),fa=$('fais');let hk=-2;const head=()=>{let k=-1;if(fin.getBoundingClientRect().top>40)sc9.forEach((s,i)=>{if(s.getBoundingClientRect().top<72)k=i});if(k<0){const f=fa.getBoundingClientRect();if(f.top<40&&f.bottom>40)k=-3}if(k==hk)return;hk=k;root.setProperty('--hb',k>=0?S[k][5]:k==-3?'#fff':'var(--t)');root.setProperty('--hi',k>=0?S[k][6]:'#111214');if(k>=0||scrollY<innerHeight)root.setProperty('--t',TEINTE[k>=0?k:cur])};head();addEventListener('scroll',head,{passive:true});
+const sc9=[...document.querySelectorAll('.sce')],fin=$('contact'),fa=$('fais');const head=()=>{let k=-1;if(fin.getBoundingClientRect().top>40)sc9.forEach((s,i)=>{if(s.getBoundingClientRect().top<72)k=i});if(k<0){const f=fa.getBoundingClientRect();if(f.top<72&&f.bottom>60)k=-3}if(k==hk)return;hk=k;$('pts').classList.toggle('vu',k>=0);[...$('pts').children].forEach((b,i)=>b.setAttribute('aria-current',i==k));document.querySelector('header').classList.toggle('hu',k==-1);root.setProperty('--hb',k>=0?S[k][5]:k==-3?'#fff':'var(--t)');root.setProperty('--hi',k>=0?S[k][6]:'#111214');root.setProperty('--t',TEINTE[k>=0?k:scrollY<innerHeight?cur:8])};head();addEventListener('scroll',head,{passive:true});
+// Chaque aperçu avance avec le défilement, ou change tout seul de couleur
+if(!calm){const L=sc9.map(e=>({e,c:e.querySelector('.cov'),p:0,q:0,y:0,t:0})),lire=()=>{let y=$('sites').getBoundingClientRect().top+scrollY;L.forEach((o,i)=>{o.y=y;y+=o.e.offsetHeight+(parseFloat(getComputedStyle(o.e).marginBottom)||0)});L.H=L[1].y-L[0].y;L.c=L.H>L[0].e.offsetHeight+9};lire();addEventListener('resize',lire);addEventListener('load',lire);
+let marche=false,vu=false;let av=0;const pas=t=>{const f=1-Math.exp(-Math.min(60,t-av||16)/110);av=t;if(!vu){marche=false;return}const h=innerHeight,hd=66;L.forEach(o=>{const a=o.y-(L.c?hd+h*.06:h*.5),b=L.c?o.y-hd+L.H-h*.92:o.y+h*.12;o.q=Math.min(1,Math.max(0,(scrollY-a)/(b-a)));if(Math.abs(o.q-o.p)>.0004){o.p+=(o.q-o.p)*f;o.c.style.setProperty('--q',o.p.toFixed(4))}
+if(scrollY>o.y-h*.6&&scrollY<o.y+L.H&&/coiffure|bijoux|automobile|boisson/.test(o.c.className)){if(!o.t)o.t=t+900;else if(t>o.t){o.t=t+2300;suivant(o.c)}}});requestAnimationFrame(pas)};
+L.forEach(o=>{if(!/bijoux/.test(o.c.className))return;new IntersectionObserver(l=>o.c.style.setProperty('--fl',l.at(-1).isIntersecting?'running':'paused')).observe(o.c)});
+const suivant=c=>{if(![...c.querySelectorAll('.sl:first-child img')].every(i=>i.complete&&i.naturalWidth))return;const l=[...c.querySelectorAll('.sl')],n=l[0],v=l.at(-1),k=c.classList;if(n==v)return;v.after(n);const e='cubic-bezier(.6,0,.15,1)';if(k.contains('bijoux')){n.animate([{clipPath:'circle(0% at 74% 55%)'},{clipPath:'circle(105% at 74% 55%)'}],{duration:900,easing:e});n.querySelector('.a1').animate([{transform:'scale(.7) rotate(-14deg)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.7,.1,1)'})}else n.animate(k.contains('coiffure')?[{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,125% 0,105% 100%,-20% 100%)'}]:[{clipPath:'polygon(130% 0,130% 0,100% 100%,100% 100%)'},{clipPath:'polygon(0 0,130% 0,100% 100%,-30% 100%)'}],{duration:900,easing:e})};
+new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!marche){marche=true;lire();requestAnimationFrame(pas)}}).observe($('sites'))}
 // Devis. Pour afficher un montant, remplir TARIFS avec le prix en euros de chaque choix, par exemple {'Une page':0}
 const TARIFS={};
-const Q=[['type','Taille du site',['Une page','2 à 5 pages','Plus de 5 pages'],0],['plus','À mettre dans le site',['Animations','Galerie de photos','Prise de rendez-vous','Formulaire de contact','Plan et itinéraire','Textes rédigés pour vous','Plusieurs langues'],1],['adresse','Adresse du site',['À votre nom','J\'en ai déjà une'],0],['quand','Pour quand',['Dès que possible','Dans le mois','Rien ne presse'],0]];
+const Q=[['type','Taille du site',['Une page','2 à 5 pages','Plus de 5 pages'],0],['plus','À mettre dans le site',['Animations','Galerie de photos','Horaires d\'ouverture','Formulaire de contact','Plan et itinéraire','Textes rédigés pour vous','Plusieurs langues'],1],['adresse','Adresse du site',['À votre nom','J\'en ai déjà une'],0],['quand','Pour quand',['Dès que possible','Dans le mois','Rien ne presse'],0]];
 const box=(n,l,m,on)=>`<label><input type="${m?'checkbox':'radio'}" name="${n}" value="${l}"${on?' checked':''}>${l}</label>`;
 const PROJETS=['Un commerce','Une entreprise','Un projet personnel','Une association','Un événement','Autre chose'];
 const zone=(id,t,h)=>`<fieldset><legend><label for="${id}">${t}</label></legend><textarea id="${id}" name="${id}" maxlength="1500" placeholder="${h}"></textarea></fieldset>`;
@@ -199,38 +304,47 @@ const ch=Q.flatMap(([n])=>v.getAll(n)).filter(x=>x!='Rien ne presse'),ok=ch.leng
 $('rm').textContent=ok?`Estimation : ${tot.toLocaleString('fr-FR')} €`:'Les détails vous seront envoyés par mail.';
 const c=x=>x=='À votre nom'?'Au nom du client':x=='J\'en ai déjà une'?'Le client en a déjà une':x;
 don={Nom:$('dn').value.trim(),email:$('de').value.trim(),'Téléphone':$('dt').value.trim()||'Non donné',Projet:k<0?'Non précisé':me,'Idée':id||'Non précisée',...Object.fromEntries(L.map(([t,x])=>[t,c(x)])),'Couleurs et préférences':co||'Non précisées',...(ok?{Estimation:tot+' €'}:{})}};
-const ouvrir=()=>{calc();if($('rs').disabled&&$('rs').textContent=='Envoyé'){$('rs').disabled=false;$('rs').textContent='Envoyer ma demande';$('re').textContent=''}dlg.showModal()};
+let envoye=false;const ouvrir=()=>{calc();if(envoye){envoye=false;$('rs').neuf()}dlg.showModal()};
 document.querySelectorAll('[data-devis]').forEach(b=>b.addEventListener('click',ouvrir));
-df.addEventListener('input',calc);for(const i of['dn','de'])$(i).addEventListener('input',()=>{if($(i).value.trim()&&$(i).checkValidity()){$(i).setAttribute('aria-invalid',false);$(i+'e').hidden=true;if($('dne').hidden&&$('dee').hidden&&!$('rs').disabled)$('re').textContent=''}});df.addEventListener('submit',async e=>{e.preventDefault();if($('dz').value)return;calc();const b=$('rs'),m=$('re');
+df.addEventListener('input',calc);for(const i of['dn','de'])$(i).addEventListener('input',()=>{if($(i).value.trim()&&$(i).checkValidity()){$(i).setAttribute('aria-invalid',false);$(i+'e').hidden=true;if($('dne').hidden&&$('dee').hidden&&!$('rs').classList.contains('oc'))$('re').textContent=''}});df.addEventListener('submit',e=>{e.preventDefault();$('rs').click()});
+G.barre('#rs',{demo:false,ok:'Envoyé',msg:'#re',avant(){if($('dz').value||envoye)return false;calc();const m=$('re');
 const ko=['dn','de'].filter(i=>{const x=!$(i).value.trim()||!$(i).checkValidity();$(i).setAttribute('aria-invalid',x);$(i+'e').hidden=!x;return x});
-if(ko.length){m.textContent=ko.length>1?'Il manque votre nom et votre adresse mail.':ko[0]=='dn'?'Il manque votre nom.':'Il manque une adresse mail complète.';$(ko[0]).focus({preventScroll:true});$(ko[0]).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return}
-b.disabled=true;b.textContent='Envoi en cours…';m.textContent='';
-try{const q=await fetch('https://formsubmit.co/ajax/contactmskwebsite@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...don,_subject:'Demande de devis, '+don.Nom,_template:'table',_captcha:'false'}),signal:AbortSignal.timeout(20000)}),j=await q.json();if(!q.ok||String(j.success)!='true')throw /activat/i.test(j.message)?1:0;b.textContent='Envoyé';m.textContent='Merci, votre demande est bien partie.'}
-catch(x){b.disabled=false;b.textContent='Réessayer';const a=document.createElement('a');a.href='mailto:contactmskwebsite@gmail.com';a.textContent='contactmskwebsite@gmail.com';m.replaceChildren(x===1?"La boîte de réception n'est pas encore confirmée. En attendant, écrivez à ":"L'envoi n'a pas marché. Réessayez, ou écrivez à ",a)}});
+if(ko.length){m.textContent=ko.length>1?'Il manque votre nom et votre adresse mail.':ko[0]=='dn'?'Il manque votre nom.':'Il manque une adresse mail complète.';$(ko[0]).focus({preventScroll:true});$(ko[0]).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return false}return true},
+async travail(){try{const q=await fetch('https://formsubmit.co/ajax/contactmskwebsite@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...don,_subject:'Demande de devis, '+don.Nom,_template:'table',_captcha:'false'}),signal:AbortSignal.timeout(20000)}),j=await q.json();if(!q.ok||String(j.success)!='true')throw /activat/i.test(j.message)?1:0;envoye=true;return'Merci, votre demande est bien partie.'}
+catch(x){const s=document.createElement('span'),a=document.createElement('a');a.href='mailto:contactmskwebsite@gmail.com';a.textContent='contactmskwebsite@gmail.com';s.append(x===1?"La boîte de réception n'est pas encore confirmée. En attendant, écrivez à ":"L'envoi n'a pas marché. Réessayez, ou écrivez à ",a);throw s}}});
 $('dx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 let wake=()=>{};new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;if(on)wake()}).observe(sc);
 sc.addEventListener('pointerdown',e=>{down=e.clientX;moved=0;vel=0});
 addEventListener('pointermove',e=>{if(down==null)return;const d=(e.clientX-down)/w*A*.9;down=e.clientX;moved+=Math.abs(d);rot+=d;vel=d;paint()});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(down!=null){down=null;hold=performance.now()+2600}});
 sc.addEventListener('click',e=>{if(moved>1.5)e.preventDefault()},true);sc.addEventListener('dragstart',e=>e.preventDefault());
-$('na').addEventListener('pointerenter',()=>hold=Infinity);$('na').addEventListener('pointerleave',()=>hold=0);
-let ls=scrollY;if(!calm){let run=false;const tick=t=>{const ds=scrollY-ls;ls=scrollY;if(on&&down==null){vel*=.94;rot+=vel-ds*.04;if(Math.abs(vel)<.05){if(t<hold){const g=Math.round(rot/A)*A;rot+=(g-rot)*.08}else rot-=.07}paint()}if(on)requestAnimationFrame(tick);else run=false};wake=()=>{if(!run){run=true;ls=scrollY;requestAnimationFrame(tick)}};wake();
+$('na').addEventListener('pointerenter',()=>{if(hold<1/0)hold=1/0});$('na').addEventListener('pointerleave',()=>hold=0);
+// Entrer dans un site : l'écran choisi avance et remplit la fenêtre
+let zo=null,ZA=[];const nettoie=()=>{zo?.remove();zo=null;ZA.forEach(a=>a.cancel());ZA=[]};
+const entre=(k,src,url)=>{if(zo)return;memo('msk-site',k);memo('msk-zoom',1);if(calm){location.href=url;return}const s=S.find(x=>x[0]==k),b=src.getBoundingClientRect(),X=innerWidth,Y=innerHeight,z=zo=document.createElement('div'),o=src.querySelector('.cov')||P[S.indexOf(s)].querySelector('.cov');z.className='zoom';z.style.cssText=vars(s);z.setAttribute('aria-hidden',true);z.append(o.cloneNode(true));if(Y>X)z.firstChild.insertAdjacentHTML('beforeend',`<img class="fi" src="img/v/tel-${k}.webp" alt="">`);document.body.append(z);
+const c=z.firstChild,L=Math.max(X,Y*1.6),H=L/1.6,e={duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'};c.style.cssText+=`;width:${L}px;margin:${-H/2}px 0 0 ${-L/2}px`;c.animate([{transform:`translate(${b.left+b.width/2-X/2}px,${b.top+b.height/2-Y/2}px) scale(${b.width/L})`,borderRadius:12*L/b.width+'px'},{transform:'none',borderRadius:'0px'}],e);c.querySelector('.fi')?.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],e);
+const ec=(l,f)=>l.forEach((x,i)=>ZA.push(x.animate(f(x,i),{duration:300,easing:'ease-out',fill:'forwards'})));if(R.contains(src))ec(P.filter(p=>p!=src),p=>[{opacity:1},{opacity:0,translate:`${p.getBoundingClientRect().left<b.left?-14:14}% 0`}]);else{const q=src.closest('.sce');if(q)ec([...q.querySelectorAll('.tel,h3,.x')],()=>[{opacity:1},{opacity:0}])}
+setTimeout(()=>location.href=url,690)};
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a');if(!a||a.target)return;const h=a.getAttribute('href'),k=Object.keys(U).find(x=>U[x]==h);if(!k)return;const i=S.findIndex(s=>s[0]==k);if(e.detail==0&&!a.closest('.ring')){memo('msk-site',k);memo('msk-zoom',1);return}e.preventDefault();entre(k,R.contains(a)?a:a.id=='na'?P[i]:a.closest('.sce')?.querySelector('.o')||a,h)});
+addEventListener('pageshow',e=>{if(e.persisted){nettoie();retour();paint()}});
+// Repères à droite, recherche, menu et devis
+const vaScene=i=>{const h=$('sites').getBoundingClientRect().top+scrollY,q=sc9[0],m=parseFloat(getComputedStyle(q).marginBottom)||0;scrollTo({top:h+i*(q.offsetHeight+m)-60+(m?innerHeight*.12:0),behavior:calm?'auto':'smooth'})};
+$('pts').append(...S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${s[1]}</span>`;b.setAttribute('aria-label',s[1]);b.onclick=()=>vaScene(i);return b}));
+const MOTS={architecte:'maison plan moderne épuré gris jaune blanc',immobilier:'agence villa appartement visite bleu blanc élégant',restaurant:'cuisine table assiette rouge bordeaux chaleureux sombre',coiffure:'salon cheveux coupe rose doux violet orange',sport:'salle musculation fitness rouge noir énergique',fleuriste:'fleurs bouquet vert rose nature frais',bijoux:'bijouterie joaillerie pierre violet mauve or luxe élégant',barbier:'barber barbe rasage bleu rouge rétro',automobile:'voiture garage concessionnaire orange bleu vert jaune dynamique',boisson:'produit canette marque 3d orange framboise vert boutique'};
+G.tete({texte:'Métier, ambiance, couleur',exemple:'rose',chercher:()=>S.map((s,i)=>({t:s[1],s:s[2].replace('&amp;','&'),m:MOTS[s[0]],fait:()=>vaScene(i)}))});
+$('pts').classList.toggle('vu',hk>=0);
+G.tenir({cible:'#vid',texte:'Vider le devis',fait:()=>{df.reset();$('rs').neuf();calc()}});
+const parHash=()=>{if(location.hash=='#devis'&&!dlg.open)ouvrir()};parHash();addEventListener('hashchange',parHash);dlg.addEventListener('close',()=>{if(location.hash=='#devis')history.replaceState(null,'',location.pathname)});
+// « Ce que je fais » : chaque ligne montre ce qu'elle annonce
+if(!calm){const POL=[['"Playfair Display"','500','italic'],['Anton','400','normal'],['Kalnia','400','normal']];const DEMO={style:e=>{POL.forEach((f,i)=>setTimeout(()=>{e.style.fontFamily=f[0];e.style.fontWeight=f[1];e.style.fontStyle=f[2];e.style.letterSpacing='0'},i*480));setTimeout(()=>e.style.fontFamily=e.style.fontWeight=e.style.fontStyle=e.style.letterSpacing='',1480)},
+mouv:e=>{const t=e.textContent;e.replaceChildren(...[...t].map((c,i)=>{const s=document.createElement('span');s.textContent=c;s.animate([{transform:'none'},{transform:'translateY(-.42em)',easing:'cubic-bezier(.5,0,.9,.5)'},{transform:'none',offset:.62,easing:'ease-out'},{transform:'translateY(-.12em)',offset:.8,easing:'ease-in'},{transform:'none'}],{duration:640,delay:i*45,easing:'cubic-bezier(.1,.6,.4,1)'});return s}));setTimeout(()=>e.textContent=t,1500)},
+photo:e=>{e.classList.add('ph');e.animate([{backgroundPosition:'50% 20%'},{backgroundPosition:'50% 70%'}],{duration:1900});setTimeout(()=>e.classList.remove('ph'),1900)},
+tele:e=>{const W=e.offsetWidth,h=e.offsetHeight,f=parseFloat(getComputedStyle(e).fontSize),l=e.parentNode;l.style.height=l.offsetHeight+'px';e.classList.add('te');const g={width:W+'px',height:h+'px',fontSize:f+'px',borderRadius:'0px',borderColor:'transparent'},p={width:'92px',height:'112px',fontSize:'15px',borderRadius:'18px',borderColor:'#111214'};e.animate([g,{...p,offset:.3},{...p,offset:.7},g],{duration:2100,easing:'cubic-bezier(.65,0,.35,1)'}).onfinish=()=>{e.classList.remove('te');l.style.height=''}}};
+document.querySelectorAll('.fais li').forEach(l=>{let oc=false;const j=()=>{if(oc)return;oc=true;DEMO[l.dataset.d](l.querySelector('.w'));setTimeout(()=>oc=false,2300)};l.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&j());l.addEventListener('focus',()=>l.matches(':focus-visible')&&j());if(matchMedia('(hover:none)').matches)new IntersectionObserver(x=>x.at(-1).isIntersecting&&j(),{rootMargin:'-46% 0px -46% 0px'}).observe(l)})}
+let ls=scrollY;if(!calm){let run=false;const tick=t=>{const ds=Math.max(-60,Math.min(60,scrollY-ls));ls=scrollY;if(on&&down==null){vel*=.94;rot+=vel-ds*.04;const mi=-(F.length-1)*A;if(Math.abs(vel)<.05){if(t<hold||!auto.v||F.length<2){const g=Math.round(rot/A)*A;rot+=(g-rot)*.08}else{if(!plein())sens=rot<=mi?-1:rot>=0?1:sens;rot-=.07*sens}}if(!plein())rot+=(Math.min(0,Math.max(mi,rot))-rot)*.2;paint()}if(on){const c=Math.max(-6,Math.min(6,vel*2.4-ds*.12));inc+=(c-inc)*.14;R.style.setProperty('--inc',Math.abs(inc)<.02?'0deg':inc.toFixed(2)+'deg')}if(on)requestAnimationFrame(tick);else run=false};wake=()=>{if(!run){run=true;ls=scrollY;requestAnimationFrame(tick)}};wake();
 // Les écrans suivent le pointeur
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest?.('.sce');if(s){s.style.setProperty('--ry',((e.clientX/innerWidth-.5)*12).toFixed(2)+'deg');s.style.setProperty('--rx',((.5-e.clientY/innerHeight)*9).toFixed(2)+'deg')}},{passive:true})}
 }
-</script>
-<script id="toucher">
-// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
-{
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-let M=[],cur=null,run=false;
-const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
-const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
-const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
-addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
-document.documentElement.addEventListener('pointerleave',free);
-addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
-}}
 </script>
 </body>
 </html>

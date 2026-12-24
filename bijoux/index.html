@@ -6,9 +6,11 @@
 <meta name="description" content="Maison Valcourt, joaillerie à Paris : collection et pierres. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'une bijouterie fictive. Une grande pierre taillée tourne et recompose de vraies photos de bijoux en facettes, au choix améthyste, saphir, or ou cornaline. La collection glisse à l'horizontale pendant le défilement, une photo s'ouvre en forme de diamant. Lilas pâle et prune. Joaillerie, jewelry, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap"></noscript><script>var COL,versPierre,gemCache=0;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
+<link rel="stylesheet" href="../commun/gestes.css">
 <style>
-:root{color-scheme:light;--l:#ece4f4;--k:#2b1236;--a:#8b2f83;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
+@property --h{syntax:"<color>";inherits:true;initial-value:#e6d6f1}
+:root{transition:--h .9s;color-scheme:light;--l:#ece4f4;--k:#2b1236;--a:#8b2f83;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
 body{margin:0;background:#fff;color:var(--k);font:17px/1.6 "Quattrocento Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -25,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{background:var(--a);padding:0 40px}
 .cta:focus-visible{background:var(--a);outline:2px solid #fff;outline-offset:-8px}
 
-header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--l);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--h);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
 header b{font:600 34px "Cormorant Upright",Didot,serif;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{color:var(--a)}
@@ -77,6 +79,10 @@ footer small{grid-column:1/-1;font-size:15px;color:#d8c7e2;border-top:1px solid 
  .hero p{margin:12px 0 20px}.st{margin-top:18px}
  .ate .in,footer .in{grid-template-columns:minmax(0,1fr)}.ate .duo div{height:46svh}
 }
+@media(prefers-reduced-motion:no-preference){
+ #collection{height:300svh}.pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding:0;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+ .rail .i{height:min(54svh,480px,100svh - var(--hd) - 258px)}.rail{width:max-content;overflow:visible}.rail .i img{height:100%}.open{height:240svh}
+}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  #collection{height:300svh;view-timeline:--c block}
  .pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding:0;display:flex;flex-direction:column;justify-content:center;overflow:clip}
@@ -102,26 +108,101 @@ footer small{grid-column:1/-1;font-size:15px;color:#d8c7e2;border-top:1px solid 
 /* Nom complet sur une ligne : au téléphone, un seul lien reste */
 header b{white-space:nowrap}
 @media(max-width:480px){header b{font-size:28px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
+/* L'ouverture : le bijou flotte devant son nom, la pièce prend sa couleur */
+.vit{position:relative;background:var(--h);height:calc(100svh - var(--hd));min-height:600px;max-height:1000px;overflow:clip;display:flex;align-items:flex-end;padding:0 var(--g) clamp(28px,6vh,60px)}
+.vit .mot{position:absolute;left:50%;top:0;font:500 100px/1 "Cormorant Upright",Didot,serif;white-space:nowrap;letter-spacing:-.04em;translate:calc(-50% + var(--px,0)*-24px) calc(var(--py,0)*-10px)}
+.vit .tx{position:relative;z-index:3;max-width:430px}.vit .tx p{margin:14px 0 22px}.vit .st{margin-top:22px}
+.bij{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bij div{position:absolute;inset:0 0 0 36%;display:grid;grid-template:100%/100%;place-items:center}
+.bij img{max-width:none;translate:calc(var(--px,0)*16px) calc(var(--py,0)*10px);filter:drop-shadow(0 34px 30px #2b123640)}
+.bij .r{height:80%;rotate:calc(var(--px,0)*5deg + var(--s,0)*26deg)}.bij .b{width:92%;margin-top:16%;rotate:calc(-7deg + var(--px,0)*4deg - var(--s,0)*18deg)}
+.bij .p{height:106%;align-self:start;margin-top:-10%;transform-origin:52% -30%;rotate:calc(var(--px,0)*-4deg);animation:bal 5s ease-in-out infinite alternate}
+@keyframes bal{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.hero{background:var(--l)}
+@media(max-width:860px){.vit{height:auto;max-height:none;min-height:calc(100svh - var(--hd));padding-top:52svh}.bij{bottom:auto;height:52svh}.bij div{inset:4svh 0 0}.bij .r{height:84%}.bij .p{height:112%;margin-top:-8svh}.vit .tx p{margin:10px 0 16px}}
+@media(min-width:861px) and (max-height:800px){.vit h1{font-size:clamp(32px,6.4svh,48px)}}
+@media(min-width:861px) and (max-height:700px){.vit{min-height:calc(100svh - var(--hd));padding-bottom:20px}.vit .tx p{margin:8px 0 14px}.vit .st{margin-top:8px}.rail figure{width:300px}}
+@media(max-width:860px){.vit .bij .b{width:min(92%,80svh)}.vit .bij .p{height:122%;margin-top:-13svh}.st{gap:4px 16px}}
+@media(min-width:600px) and (max-width:860px){.vit{padding-top:46svh}}
+@media(max-width:400px){.st button{font-size:15px;gap:7px}}
+.open .t p,.vit p{text-wrap:pretty}
+@media(max-width:860px) and (max-height:500px){.vit .bij{left:42%;width:56%;right:auto}}
+footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}footer a[href^=tel]:hover,footer a[href^=mailto]:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Horaires */
+.hor .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px 7vw;align-items:center}
+.hor .hx p{margin-top:14px;max-width:40ch}.hor .etat{display:flex;align-items:center;gap:12px;font-weight:700}.etat::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#c2452f}.etat.ouv::before{background:#1f9d55}
+.sem .j{transition:transform .8s var(--e,cubic-bezier(.2,.8,.2,1)) calc(var(--i)*70ms),opacity .5s calc(var(--i)*70ms)}.sem.att .j{opacity:0;transform:translateY(40px)}
+@media(max-width:860px){.hor .in{grid-template-columns:minmax(0,1fr)}}
+.hor{background:var(--l)}.sem .j{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:18px;align-items:center;padding:15px 0;border-top:1px solid #cdbfd6}.sem span{white-space:nowrap;font-variant-numeric:tabular-nums}.sem b{font:600 26px/1.1 "Cormorant Upright",serif}.sem i{width:9px;height:9px;background:var(--a);rotate:45deg;justify-self:center;opacity:.35}.sem .auj i{opacity:1;scale:1.7}.sem .auj{color:var(--a);font-weight:700}.sem .fer i{visibility:hidden}
+/* Retour vers la présentation */
+header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
+header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
+.ret2{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
+#ent{position:fixed;inset:0;z-index:99;overflow:hidden;touch-action:none;contain:strict;cursor:pointer}#ent *{box-sizing:border-box}#ent img{max-width:none}#ent i{display:block}#ent .m{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}#ent .f{position:absolute;inset:0}
+#ent .f{background:radial-gradient(circle at 50% 40%,#fff,#efe5f6 70%,#e6d6f1)}#ent .m{left:50%;top:50%;font:500 100px/1.3 "Cormorant Upright",serif;letter-spacing:-.04em;color:#8b2f83;display:flex}#ent .m span{display:block;overflow:hidden;padding:0 .03em;margin:0 -.03em}#ent .m i{font-style:normal;transform:translateY(115%)}#ent .p{position:absolute;left:0;top:0;width:0;height:0}#ent .l{position:absolute;left:-.75px;top:-40px;width:1.5px;padding-top:40px;box-sizing:content-box!important;background:linear-gradient(#c9a24a,#e7cf8d)}#ent .p img{position:absolute}
+/* Gestes : réglages du site */
+:root{--g-acc:#8b2f83;--g-encre:#2b1236;--g-ray:0px;--g-pan:0px;--g-doux:#2b123614;--g-pol:'Quattrocento Sans',sans-serif}
+.bij span{position:relative;display:block;translate:calc(var(--px,0)*16px) calc(var(--py,0)*10px);filter:drop-shadow(0 34px 30px #2b123640)}.bij span.r{aspect-ratio:784/980}.bij span.b{aspect-ratio:1290/500}.bij span.p{aspect-ratio:1142/1500}.bij span img{display:block;width:100%;height:100%;filter:none;translate:none}
+/* Le reflet suit la souris et ne sort jamais du bijou */
+.bij span i{position:absolute;inset:0;-webkit-mask:var(--im) center/100% 100% no-repeat;mask:var(--im) center/100% 100% no-repeat;background:radial-gradient(circle at calc(50% + var(--px,0)*46%) calc(50% + var(--py,0)*46%),#fff,#ffffff80 9%,#fff0 26%);mix-blend-mode:soft-light}.bij span i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at calc(50% + var(--px,0)*46%) calc(50% + var(--py,0)*46%),#ffffffb0,#fff0 13%)}
+#soir{margin-top:22px}.hero{transition:background .7s,color .7s}.hero.soir{background:#2b1236;color:#fff;--g-acc:#e0b25a;--g-encre:#fff;--g-doux:#ffffff33}.gem canvas{transition:filter .7s}.soir .gem canvas{filter:brightness(.82) sepia(.35) saturate(1.5) contrast(1.12)}
+.ph2{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:0 var(--g);margin-bottom:26px}.pin .ph2 h2{padding:0;margin:0}#fam{max-width:100%}#rail{min-width:100vw}#rail0{outline:0}.rail figure[hidden]{display:none}
+.gd{min-height:44px;margin-top:6px;padding:0 18px 0 0;border:0;background:none;font-weight:700;color:var(--a);text-decoration:underline;text-underline-offset:5px}.gd[aria-pressed=true]{color:var(--k);text-decoration-thickness:3px}
+.rail .i{height:min(50svh,460px,100svh - var(--hd) - 320px)!important}
+.sel{background:#fff;padding-top:clamp(40px,5vw,72px)}.sel p{margin-top:12px}#ks{list-style:none;margin:26px 0;padding:0;display:flex;flex-wrap:wrap;gap:18px}#ks li{width:150px}#ks img{width:150px;height:150px;object-fit:cover}#ks span{display:block;margin-top:8px;font:600 21px/1.15 "Cormorant Upright",serif}.kb{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}.kb .g-msg{order:9;flex-basis:100%;margin:0}
+@media(prefers-reduced-motion:no-preference) and (min-height:560px){#plo{height:330svh}#sce{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:clip;background:var(--h)}#sce>section{position:absolute;inset:0;height:100%;min-height:0;max-height:none}#sce>.hero{visibility:hidden;overflow:clip}}
+@media(max-width:860px){#sce .hero{align-content:center}#ks li,#ks img{width:calc(44vw - 20px)}#ks img{height:calc(44vw - 20px)}.ph2{margin-bottom:16px}.rail .i{height:min(46svh,400px,100svh - var(--hd) - 340px)!important}}
+@media(max-height:500px){.rail .i{height:54svh!important}}
+.vit .tx{padding-bottom:44px}
 </style>
 </head>
 <body>
-<header><b>Maison Valcourt</b><a href="#collection">Collection</a><a class="h" href="#pierres">Les pierres</a><a class="h" href="#atelier">L'atelier</a><a href="#contact">Boutique</a></header>
+<script src="../commun/gestes.js"></script>
+<script id="entree">
+{
+// Entrée animée : jouée à l'ouverture, un toucher ou un défilement l'accélère
+const entrer=o=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(location.hash)return;const N=document.createElement('div');N.id='ent';N.setAttribute('aria-hidden','true');N.style.background=o.fond;document.body.prepend(N);
+if(calm){N.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).finished.then(()=>N.remove(),()=>N.remove());return}
+N.innerHTML=o.html;let np=0;const R=G.relais(N,{cle:'bijoux',couleur:'#8b2f83',svg:'<path class="tr" pathLength="1" d="M50 4C53 38 62 47 96 50 62 53 53 62 50 96 47 62 38 53 4 50 38 47 47 38 50 4Z"/>',vers:(W,H,w)=>[0,W<H?-H*.12:-H*.08,.5,90]});window.pause=1/0;let vite=1,t=0,av=0,go=false;const fin=()=>{window.pause=Date.now()+3500;N.remove();o.fin?.()},$=s=>N.querySelector(s),$$=s=>[...N.querySelectorAll(s)];
+for(const e of['pointerdown','wheel','touchmove'])N.addEventListener(e,()=>{vite=5;part()},{passive:true});addEventListener('keydown',()=>vite=5,{once:true});
+const api={N,$,$$,W:0,H:0},taille=()=>{const n=innerWidth+'x'+innerHeight;if(n==api.tl)return;api.tl=n;api.W=N.clientWidth;api.H=N.clientHeight;o.taille?.(api)};
+const pas=()=>{const n=performance.now(),d=Math.min(50,n-av);av=n;taille();if(go)t+=d*vite;if(t>=o.ms)return fin();try{o.paint(t/1000,api)}catch(e){fin();throw e}requestAnimationFrame(pas)};
+const feuille=new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][onload]');if(!l||l.media=='all')return r();l.addEventListener('load',r);l.addEventListener('error',r)}).then(()=>document.fonts?.load(o.police,'Oeé'));
+const part=()=>{if(go)return;go=true;R.va();api.tl=0;av=performance.now()};
+Promise.all([feuille,...$$('img').map((i,j,l)=>i.decode().catch(()=>{}).then(()=>R.pr(++np/l.length)))]).then(part,part);setTimeout(part,2200);
+o.pret?.(api);taille();try{o.paint(0,api)}catch{}av=performance.now();requestAnimationFrame(pas)};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ln=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),iq=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ou=x=>1-(1-x)**4,en=x=>x*x*x,re=x=>1+2.5*(x-1)**3+1.5*(x-1)**2,me=(a,b,x)=>a+(b-a)*x,al=(i,k=0)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+const caler=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s+'px';return s};
+const B=[['pendentif',.2,1.25,.92,1.34],['amethyste',.5,.05,1,1.24],['bracelet',.8,1.45,1.12,.39]];
+entrer({ms:4600,fond:'none',police:'500 90px "Cormorant Upright"',html:'<i class="f"></i><b class="m">'+[...'Valcourt'].map(c=>`<span><i>${c}</i></span>`).join('')+'</b>'+B.map(b=>`<div class="p"><i class="l"></i><img src="img/${b[0]}-d.webp" alt=""></div>`).join(''),
+taille(a){a.s=caler(a.$('.m'),a.W*.95,a.H*.62);a.p=a.$$('.p').map(e=>({e,l:e.firstChild,i:e.lastChild}));a.c=a.$$('.m span>i')},
+paint(t,a){const{W,H}=a,pt=W<H;a.$('.f').style.opacity=1-io(ln(t,3.75,4.4));a.p.forEach(({e,l,i},n)=>{const b=B[n],T=t-b[2],w=(pt?W*.44:Math.min(W*.24,H*.5))*b[3],c=n==1,d=T<0?0:1-Math.exp(-T*4.2)*Math.cos(T*8.5),gros=c?1+.75*(1-iq(ln(t,1.15,1.75))):1,hp=H*(c?(pt?.4:.44):pt?(n?.7:.17):n?.52:.3),up=en(ln(t,3.35+n*.12,4+n*.12)),long=me(-H*.35,hp,d)-up*H*1.3,sw=T<0?0:Math.sin(T*3.3)*Math.exp(-T*.75)*(n%2?15:-19),x=W*(pt&&!c?(n?.72:.27):b[1]);
+e.style.transform=`translate(${x}px,0) rotate(${sw.toFixed(2)}deg)`;const h=w*b[4]*gros,att=n==0?h*.02:h*.06;l.style.height=Math.max(0,long-h/2+att)+'px';const tour=c?Math.cos(6.283*2.5*(1-ou(ln(t,.1,1.9)))):Math.cos((1-ou(ln(T,0,1.5)))*6.283);i.style.cssText=`width:${w*gros}px;height:${h}px;left:${-w*gros/2}px;top:${long-h/2}px;transform:scaleX(${(Math.abs(tour)<.06?.06*Math.sign(tour||1):tour).toFixed(3)})`;i.style.filter=`brightness(${(1+.28*(1-Math.abs(tour))).toFixed(2)}) drop-shadow(0 26px 22px #2b123638)`});
+a.$('.m').style.transform=`translate(-50%,-50%) translateY(${H*.02}px)`;a.c.forEach((c,i)=>{const p=ou(ln(t,1.35+i*.06,2.15+i*.06)),o=en(ln(t,3.4+i*.035,3.9+i*.035));c.style.transform=`translateY(${(115*(1-p)-115*o).toFixed(1)}%) rotate(${(1-p)*14}deg)`})}});
+}
+</script>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Maison Valcourt</b><a href="#collection">Collection</a><a class="h" href="#pierres">Les pierres</a><a class="h" href="#atelier">L'atelier</a><a href="#horaires">Horaires</a></header>
 <main>
+<div id="plo"><div id="sce"><section class="vit" id="vit"><b class="mot" id="mot" aria-hidden="true"></b><div class="bij" id="bij"></div><div class="tx"><h1>Des bijoux taillés pour attraper la lumière</h1><p>Joaillerie à Paris. Bagues, colliers et pierres montées à la main, en pièces uniques ou en petites séries.</p><a class="cta" href="#collection">Voir la collection</a><div class="st" id="sb" role="group" aria-label="Choisir un bijou"></div></div></section>
 <section class="hero">
- <div><h1>Des bijoux taillés pour attraper la lumière</h1><p>Joaillerie à Paris. Bagues, colliers et pierres montées à la main, en pièces uniques ou en petites séries.</p><a class="cta" href="#collection">Voir la collection</a><div class="st" id="st" role="group" aria-label="Choisir une pierre"></div></div>
- <div class="gem" id="gem" role="img" aria-label="Une pierre taillée dont les facettes reflètent la photo d'un bijou"><div class="cut"><img class="ph" src="img/amethyste.jpg" alt="" fetchpriority="high"><canvas id="cv" width="960" height="960"></canvas></div><svg viewBox="-100 -100 200 200" id="fa" aria-hidden="true"></svg></div>
-</section>
+ <div><h2>Regardez à travers la pierre</h2><p>Faites-la tourner avec le doigt ou la souris : chaque facette attrape un morceau du bijou.</p><div class="st" id="st" role="group" aria-label="Choisir une pierre"></div><div id="soir"></div></div>
+ <div class="gem" id="gem" role="img" aria-label="Une pierre taillée dont les facettes reflètent la photo d'un bijou"><div class="cut"><img class="ph" src="img/amethyste.webp" alt=""><canvas id="cv" width="960" height="960"></canvas></div><svg viewBox="-100 -100 200 200" id="fa" aria-hidden="true"></svg></div>
+</section></div></div>
 
-<section id="collection"><div class="pin"><h2>La collection</h2><div class="rail" id="rail"></div></div></section>
+<section id="collection"><div class="pin"><div class="ph2"><h2>La collection</h2><div id="fam"></div></div><div id="rail0"><div class="rail" id="rail"></div></div></div></section>
 
-<section class="open" id="pierres"><div><div class="f"><img src="img/pierres.jpg" alt="Quatre saphirs bleus taillés posés sur une surface claire" loading="lazy" decoding="async"></div><div class="t"><h2>Tout commence par la pierre</h2><p>Nous choisissons chaque gemme à la main, à la lumière du jour. La monture vient ensuite, dessinée autour d'elle.</p></div></div></section>
+<section class="band sel" id="selection"><div class="in"><h2>Ma sélection</h2><p id="vide">Touchez « Garder » sous une pièce pour la retrouver ici.</p><div id="plein" hidden><ul id="ks"></ul><div class="kb"><button class="cta" id="fic">Recevoir la fiche de la pièce</button><div id="ksv"></div></div></div></div></section>
+
+<section class="open" id="pierres"><div><div class="f"><img src="img/pierres.webp" srcset="img/pierres-800.webp 800w,img/pierres.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="Quatre saphirs bleus taillés posés sur une surface claire" loading="lazy" decoding="async"></div><div class="t"><h2>Tout commence par la pierre</h2><p>Nous choisissons chaque gemme à la main, à la lumière du jour. La monture vient ensuite, dessinée autour d'elle.</p></div></div></section>
 
 <section class="band ate" id="atelier"><div class="in">
- <div class="duo"><div><img src="img/mains.jpg" alt="Deux mains levées portant bagues et bracelet fin en or" loading="lazy" decoding="async"></div><div><img src="img/ecrin.jpg" alt="Trois bagues en or rangées dans un écrin clair" loading="lazy" decoding="async"></div></div>
+ <div class="duo"><div><img src="img/mains.webp" srcset="img/mains-800.webp 800w,img/mains.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="Deux mains levées portant bagues et bracelet fin en or" loading="lazy" decoding="async"></div><div><img src="img/ecrin.webp" srcset="img/ecrin-800.webp 800w,img/ecrin.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="Trois bagues en or rangées dans un écrin clair" loading="lazy" decoding="async"></div></div>
  <div><h2 class="up">Votre bijou, pas celui de la vitrine</h2><dl><dt>Dessiner avec vous</dt><dd>On part d'une pierre, d'une photo ou d'un souvenir, et l'on esquisse devant vous.</dd><dt>Redonner vie</dt><dd>Un bijou de famille se transforme : on garde l'or et les pierres, on change la forme.</dd><dt>Entretenir</dt><dd>Mise à taille, nettoyage et vérification des griffes, à l'atelier.</dd></dl></div>
 </div></section>
+<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Les heures de la boutique</h2><p>Toutes les pièces de la collection sont visibles en vitrine.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
 </main>
-<footer class="band" id="contact"><div class="in"><h2>Passez essayer</h2><div><h3>Boutique</h3><p>3, passage des Lapidaires<br>75003 Paris<br>01 99 00 00 62</p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 11 h à 19 h<br>L'atelier reçoit sur rendez-vous</p></div><small>Site de démonstration : la maison, l'adresse et les pièces sont fictives. Photographies : Unsplash.</small></div></footer>
+<footer class="band" id="contact"><div class="in"><h2>Passez nous voir</h2><div><h3>Boutique</h3><p>3, passage des Lapidaires<br>75003 Paris<br><a href="tel:+33199000062">01 99 00 00 62</a></p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 11 h à 19 h</p></div><small>Site de démonstration : la maison, l'adresse et les pièces sont fictives.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small></div></footer>
 
 <script>
 {
@@ -133,12 +214,12 @@ let L='';for(let k=0;k<N;k++){const o=pt(100,k,N,.5),o2=pt(100,k+1,N,.5),m=pt(74
 $('fa').innerHTML=`<path d="${L}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width=".55"/>`;
 
 // La pierre : seize miroirs qui répètent un morceau de photo
-const S=[['amethyste','Améthyste','#a0388f',.47,.27,1.15],['saphir','Saphir','#2340b5',.56,.5,1.15],['or','Or','#d79a2b',.5,.62,1.25],['cornaline','Cornaline','#c4482a',.6,.66,1.1]];
-const im=S.map((s,n)=>{const i=new Image(),go=()=>i.src=`img/${s[0]}.jpg`;i.onload=()=>draw();n?addEventListener('load',go):go();return i});
+const S=[['amethyste','Améthyste','#a0388f',.47,.29,1.6],['saphir','Saphir','#2340b5',.56,.5,1.15],['or','Or','#d79a2b',.5,.62,1.25],['cornaline','Cornaline','#c4482a',.6,.66,1.1]];
+const im=S.map((s,n)=>{const i=new Image(),go=()=>i.src=`img/${s[0]}.webp`;i.onload=()=>draw();n?addEventListener('load',go):go();return i});
 const c=$('cv').getContext('2d'),C=480;let at=0,prev=-1,mix=1,ang=.3,vel=0,drag=null,px=0,py=0,sx=0,sy=0,on=true,run=false;
 const layer=(i,al)=>{const g=im[i],s=S[i];if(!g.complete||!g.naturalWidth)return false;const a=T/N,W=g.naturalWidth,H=g.naturalHeight,z=s[5]*1500/Math.min(W,H);c.globalAlpha=al;
  for(let k=0;k<N;k++){c.save();c.translate(C,C);c.rotate((k%2?k+1:k)*a+ang*.35);if(k%2)c.scale(1,-1);c.beginPath();c.moveTo(-1,-1);c.lineTo(C*1.03,-2);c.lineTo(Math.cos(a)*C*1.03-2,Math.sin(a)*C*1.03+3);c.closePath();c.clip();
-  c.rotate(ang);c.scale(z,z);c.translate(-W*(s[3]+Math.sin(ang*.7)*.1+sx*.05),-H*(s[4]+Math.cos(ang*.6)*.1+sy*.05));c.drawImage(g,0,0);c.restore()}c.globalAlpha=1;return true};
+  c.rotate(ang);c.scale(z,z);c.translate(-W*(s[3]+Math.sin(ang*.7)*.04+sx*.05),-H*(s[4]+Math.cos(ang*.6)*.04+sy*.05));c.drawImage(g,0,0);c.restore()}c.globalAlpha=1;return true};
 const draw=()=>{if(prev>=0&&mix<1)layer(prev,1);layer(at,prev>=0?mix:1)};
 $('st').innerHTML=S.map((s,i)=>`<button id="s${i}" style="--c:${s[2]}"><i></i>${s[1]}</button>`).join('');
 const pick=i=>{if(i!=at){prev=at;at=i;mix=calm?1:0;vel+=.05}S.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',i==j));draw()};S.forEach((_,i)=>$('s'+i).onclick=()=>pick(i));pick(0);
@@ -147,24 +228,81 @@ G.addEventListener('pointerdown',e=>{drag=an(e);G.setPointerCapture(e.pointerId)
 G.addEventListener('pointermove',e=>{const b=G.getBoundingClientRect();px=(e.clientX-b.left)/b.width*2-1;py=(e.clientY-b.top)/b.height*2-1;if(drag==null)return;let d=an(e)-drag;if(d>3)d-=T;if(d<-3)d+=T;drag+=d;vel=d*.5;if(calm){ang+=d;draw()}});
 for(const n of['pointerup','pointercancel'])G.addEventListener(n,()=>drag=null);
 // La boucle s'arrête quand la pierre sort de l'écran
-let last=scrollY;const tick=()=>{if(!on){run=false;return}vel=vel*.95+(scrollY-last)*.00006;ang+=.0022+vel;sx+=(px-sx)*.05;sy+=(py-sy)*.05;if(mix<1)mix=Math.min(1,mix+.03);draw();last=scrollY;requestAnimationFrame(tick)};
+let last=scrollY;const tick=()=>{if(!on){run=false;return}if(gemCache){last=scrollY;requestAnimationFrame(tick);return}vel=vel*.95+(scrollY-last)*.00006;ang+=.0022+vel;sx+=(px-sx)*.05;sy+=(py-sy)*.05;if(mix<1)mix=Math.min(1,mix+.03);draw();last=scrollY;requestAnimationFrame(tick)};
 if(!calm)new IntersectionObserver(l=>{on=l.at(-1).isIntersecting;if(on&&!run){run=true;last=scrollY;requestAnimationFrame(tick)}}).observe(G);
 
-$('rail').innerHTML=[['pendentif','Pendentif Coussin','Une pierre centrale, un halo serré, une chaîne vénitienne.','50% 72%','Pendentif serti sur chaîne argentée'],['perle','Collier Goutte','Une seule perle, portée au plus près de la peau.','50% 55%','Collier fin à perle porté sur une chemise blanche'],['bracelet','Bracelet Dentelle','L\'or ajouré comme une étoffe, ouvert sur le poignet.','50% 50%','Bracelet doré ajouré sur fond rose'],['medaille','Médaille Trois Rangs','Trois chaînes, trois longueurs, à superposer.','50% 60%','Colliers dorés superposés avec médaille'],['saphir','Boucles Géométrie','Des saphirs cernés de pierres claires, façon art déco.','50% 50%','Boucles d\'oreilles à saphirs posées sur une feuille'],['cornaline','Bagues Galet','Des pierres polies, rondes et franches.','55% 70%','Bagues à pierres polies sur un galet'],['col','Chaînes Fines','Deux rangs légers, pour tous les jours.','50% 40%','Chaînes fines portées au cou']].map(p=>`<figure><div class="i"><img src="img/${p[0]}.jpg" alt="${p[4]}" style="--o:${p[3]}" loading="lazy" decoding="async"></div><h3>${p[1]}</h3><p>${p[2]}</p></figure>`).join('');
+COL=[['pendentif','Pendentif Coussin','Une pierre centrale, un halo serré, une chaîne vénitienne.','50% 72%','Pendentif serti sur chaîne argentée','Colliers'],['perle','Collier Goutte','Une seule perle, portée au plus près de la peau.','50% 55%','Collier fin à perle porté sur une chemise blanche','Colliers'],['bracelet','Bracelet Dentelle','L\'or ajouré comme une étoffe, ouvert sur le poignet.','50% 50%','Bracelet doré ajouré sur fond rose','Bracelets'],['medaille','Médaille Trois Rangs','Trois chaînes, trois longueurs, à superposer.','50% 60%','Colliers dorés superposés avec médaille','Colliers'],['saphir','Boucles Géométrie','Des saphirs cernés de pierres claires, façon art déco.','50% 50%','Boucles d\'oreilles à saphirs posées sur une feuille','Boucles d’oreilles'],['cornaline','Bagues Galet','Des pierres polies, rondes et franches.','55% 70%','Bagues à pierres polies sur un galet','Bagues'],['col','Chaînes Fines','Deux rangs légers, pour tous les jours.','50% 40%','Chaînes fines portées au cou','Colliers']];$('rail').innerHTML=COL.map(p=>`<figure><div class="i"><img src="img/${p[0]}.webp" srcset="img/${p[0]}-800.webp 800w,img/${p[0]}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="${p[4]}" style="--o:${p[3]}" loading="lazy" decoding="async"></div><h3>${p[1]}</h3><p>${p[2]}</p><button type="button" class="gd" aria-pressed="false" aria-label="Garder ${p[1]} dans ma sélection">Garder</button></figure>`).join('');
 }
 </script>
-<script id="toucher">
-// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+<script>
 {
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-let M=[],cur=null,run=false;
-const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
-const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
-const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
-addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
-document.documentElement.addEventListener('pointerleave',free);
-addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
-}}
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
+// Section épinglée : fn reçoit l'avancée du défilement, de 0 à 1, adoucie. La boucle s'arrête hors écran.
+const pin=(sec,st,fn)=>{let c=0,vu=false,run=false;const g=()=>cl(((parseFloat(getComputedStyle(st).top)||0)-sec.getBoundingClientRect().top)/(sec.offsetHeight-st.offsetHeight));fn(c=g());let av=0;const tick=t=>{const f=1-Math.exp(-Math.min(60,t-av)/115);av=t;if(!vu){run=false;fn(c=g());return}const d=g()-c;if(Math.abs(d)>.0002){c+=d*f;fn(c)}requestAnimationFrame(tick)};if(calm)addEventListener('scroll',()=>fn(c=g()),{passive:true});else new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!run){run=true;requestAnimationFrame(tick)}}).observe(sec);addEventListener('resize',()=>fn(c));pol(()=>fn(c))};
+// Profondeur : elle vit seule sur tous les écrans, la souris prend la main quand elle bouge
+const par=el=>{if(calm)return;let x=0,y=0,X=0,Y=0,run=false,vu=false,m=-1e9;const t=n=>{if(!vu){run=false;return}if(n-m>2500){X=Math.sin(n/2300)*.85;Y=Math.cos(n/3100)*.8}x+=(X-x)*.05;y+=(Y-y)*.05;el.style.setProperty('--px',x.toFixed(3));el.style.setProperty('--py',y.toFixed(3));requestAnimationFrame(t)};new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!run){run=true;requestAnimationFrame(t)}}).observe(el);el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;m=performance.now();const b=el.getBoundingClientRect();X=(e.clientX-b.left)/b.width*2-1;Y=(e.clientY-b.top)/b.height*2-1},{passive:true})};
+// Taille d'un mot pour qu'il occupe une largeur donnée
+const fit=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s.toFixed(1)+'px';return s};
+// Trois bijoux : l'un file sur le côté pendant que l'autre arrive
+const J=[['amethyste','r','Améthyste','#e6d6f1','#8b2f83','Bague en or rose sertie d\'une pierre mauve'],['bracelet','b','Or rose','#f7d3bf','#b9562b','Bracelet ajouré en or rose'],['pendentif','p','Diamant','#cbd9e6','#2f5478','Pendentif carré serti de pierres claires']];
+let at=-1,stop=calm,on=true;const size=()=>{const m=$('mot'),W=$('vit').offsetWidth,s=innerWidth<861,lib=document.querySelector('.vit .tx').offsetTop-14,f=fit(m,W*.95,s?innerHeight*.3:Math.min($('vit').offsetHeight*.62,lib/.7));m.style.top=(s?innerHeight*.02:Math.min(Math.max(-f*.06,$('vit').offsetHeight*.26-f*.5),lib-f*.82))+'px'};
+$('sb').innerHTML=J.map((j,i)=>`<button id="j${i}" style="--c:${j[4]}"><i></i>${j[2]}</button>`).join('');
+const show=i=>{if(i==at)return;const d=i>at?1:-1,first=at<0,j=J[i],old=$('bij').lastElementChild;at=i;document.documentElement.style.setProperty('--h',j[3]);J.forEach((_,k)=>$('j'+k).setAttribute('aria-pressed',k==i));
+ $('mot').textContent=j[2];$('mot').style.color=j[4];size();const n=document.createElement('div');n.innerHTML=`<span class="${j[1]}" style="--im:url(img/${j[0]}-d.webp)"><img src="img/${j[0]}-d.webp" alt="${j[5]}"${first?' fetchpriority="high"':''}><i></i></span>`;$('bij').append(n);
+ if(first||calm){old?.remove();return}const e='cubic-bezier(.6,0,.15,1)';old.animate([{transform:'none',opacity:1,filter:'blur(0)'},{opacity:0,offset:.5},{transform:`translateX(${-d*110}%) scale(.8)`,opacity:0,filter:'blur(14px)'}],{duration:800,easing:e,fill:'forwards'}).finished.then(()=>old.remove()).catch(()=>{});
+ n.animate([{transform:`translateX(${d*120}%) scale(1.15)`,filter:'blur(14px)'},{transform:'none',filter:'blur(0)'}],{duration:1050,easing:'cubic-bezier(.3,.7,.1,1)'});$('mot').animate([{transform:`translateX(${d*22}%)`,clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(-20%)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'})};
+J.forEach((_,i)=>$('j'+i).onclick=()=>{stop=true;show(i)});show(0);addEventListener('resize',size);pol(size);addEventListener('load',()=>J.forEach(j=>new Image().src=`img/${j[0]}-d.webp`));
+new IntersectionObserver(l=>{on=l.at(-1).intersectionRatio>.3;document.documentElement.style.setProperty('--h',on?J[at][3]:'#ece4f4')},{threshold:[0,.3]}).observe($('vit'));setInterval(()=>{if(!stop&&on&&!document.hidden&&!(window.pause>Date.now()))show((at+1)%3)},5200);
+if(!calm)addEventListener('scroll',()=>{if(on)$('bij').style.setProperty('--s',cl(scrollY/innerHeight).toFixed(3))},{passive:true});par($('vit'));
+// On entre dans la pierre : la bague grossit, sa pierre remplit l'écran, puis devient la pierre taillée
+const pl=$('plo'),sc=$('sce'),GE=$('gem'),HE=document.querySelector('.hero'),V=$('vit');let anc=null,tr=null;const fixe=()=>getComputedStyle(sc).position=='sticky';
+const mes=()=>{const g=GE.style.transform;GE.style.transform='none';const s=sc.getBoundingClientRect(),b=GE.getBoundingClientRect();GE.style.transform=g;const x=b.left-s.left+b.width/2,y=b.top-s.top+b.height/2;tr={x:s.width/2-x,y:s.height/2-y,k:Math.hypot(s.width,s.height)/b.width*1.08};
+const f=$('bij').lastElementChild?.firstElementChild;if(f&&at==0){let l=f.offsetLeft+f.offsetWidth*.38,t=f.offsetTop+f.offsetHeight*.29;const D=f.parentElement;l+=D.offsetLeft;t+=D.offsetTop;anc={l:f.offsetWidth*.38,t:f.offsetHeight*.29,x:s.width/2-l,y:s.height/2-t,k:Math.hypot(s.width,s.height)/(f.offsetWidth*.3)}}};
+const plonge=p=>{if(!fixe()){GE.style.transform='';HE.style.cssText=V.style.cssText='';gemCache=0;return}if(p>.02&&at!=0){stop=true;document.querySelectorAll('#bij>div').forEach(e=>e.getAnimations().forEach(a=>a.finish()));show(0);$('bij').lastElementChild.getAnimations().forEach(a=>a.finish());anc=null}if(p>.02)stop=true;if(!anc||!tr)mes();
+const z=sm(p,.04,.5),f=sm(p,.4,.52),o=sm(p,.52,.86),t=sm(p,.76,.92),J0=$('bij').lastElementChild?.firstElementChild;if(J0&&anc&&at==0){J0.style.transformOrigin=`${anc.l}px ${anc.t}px`;J0.style.transform=z?`translate(${anc.x*sm(z,0,.7)}px,${anc.y*sm(z,0,.7)}px) rotate(${z*-18}deg) scale(${Math.pow(anc.k,z*z*.55+z*.45).toFixed(4)})`:''}
+V.style.visibility=f>=1?'hidden':'';document.querySelector('.vit .tx').style.opacity=$('mot').style.opacity=1-cl(z*4);document.querySelector('.vit .tx').style.visibility=z>.25?'hidden':'';
+gemCache=f<=0;HE.style.visibility=f>0?'visible':'hidden';HE.style.opacity=f;GE.style.transform=o<1?`translate(${tr.x*(1-o)}px,${tr.y*(1-o)}px) scale(${(1+(tr.k-1)*(1-o)).toFixed(4)}) rotate(${(1-o)*40}deg)`:'';HE.firstElementChild.style.cssText=`opacity:${t};transform:translateY(${(1-t)*40}px)`};
+versPierre=()=>{const f=fixe();scrollTo({top:f?pl.offsetTop+pl.offsetHeight-sc.offsetHeight-70:HE.getBoundingClientRect().top+scrollY-70,behavior:calm?'auto':'smooth'})};
+addEventListener('resize',()=>{anc=tr=null});pol(()=>{anc=tr=null});pin(pl,sc,plonge);
+}
+</script>
+<script id="horaire">
+// Horaires de la semaine, jour en cours et ouverture en direct
+{
+const J=[null, null, [11, 19], [11, 19], [11, 19], [11, 19], [11, 19]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
+}
+</script>
+<script id="defile">
+// Effets au défilement : même rendu sur les navigateurs qui ne savent pas les faire seuls
+{
+const L=[[".rail", "gl", "linear", ["contain", 0], ["contain", 1], "#collection"], [".open .f", "dia", "linear", ["entry", 0.6], ["contain", 0.62], ".open"], [".open img", "zo", "linear", ["entry", 0.6], ["contain", 0.62], ".open"], [".open .t", "mo", "linear", ["contain", 0.5], ["contain", 0.78], ".open"], [".ate .duo img", "pa", "linear", ["cover", 0], ["cover", 1]], [".up", "up", "cubic-bezier(.2,.8,.2,1)", ["entry", 0], ["entry", 1]]];if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!CSS.supports('animation-timeline:view()')){const A=[],V=()=>innerHeight;
+for(const[s,n,e,a,b,w]of L)document.querySelectorAll(s).forEach(x=>{x.style.animation=`${n} 1s ${e} both paused`;A.push({x,a,b,w:w?x.closest(w):x,p:-1})});
+const haut=e=>{let y=-scrollY;for(;e;e=e.offsetParent)y+=e.offsetTop;return y},P=(r,h)=>{const v=V(),[n,k]=r,[a,b]=n=='entry'?[v,v-Math.min(h,v)]:n=='contain'?[Math.max(0,v-h),Math.min(0,v-h)]:n=='exit'?[0,-h]:[v,-h];return a+(b-a)*k};
+let d=false;const f=()=>{d=false;for(const o of A){let p;if(o.a=='page')p=scrollY/Math.max(1,document.documentElement.scrollHeight-V());else{const h=o.w.offsetHeight,y=haut(o.w);if(o.p>=0&&(y>V()*2||y+h<-V()))continue;const a=P(o.a,h),b=P(o.b,h);p=(a-y)/(a-b)}p=Math.min(1,Math.max(0,p));if(Math.abs(p-o.p)>.0005){o.p=p;o.x.style.animationDelay=`-${p.toFixed(4)}s`}}},g=()=>{if(!d){d=true;requestAnimationFrame(f)}};
+addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);f()}
+}
+</script>
+<script id="gestes">
+{
+const $=i=>document.getElementById(i),SE=G.garde('bijoux',[]);
+// Ma sélection, gardée dans ce navigateur
+const peint=()=>{const n=SE.v.length;$('vide').hidden=n>0;$('plein').hidden=!n;$('ks').innerHTML=SE.v.map(k=>COL[k]).filter(Boolean).map(p=>`<li><img src="img/${p[0]}.webp" srcset="img/${p[0]}-800.webp 800w,img/${p[0]}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt=""><span>${p[1]}</span></li>`).join('');document.querySelectorAll('.gd').forEach((b,i)=>{const v=SE.v.includes(i);b.setAttribute('aria-pressed',v);b.textContent=v?'Gardée':'Garder'});$('fic').querySelector('.g-la').textContent=n>1?'Recevoir les fiches des pièces':'Recevoir la fiche de la pièce'};
+G.barre('#fic',{travail:()=>'Démonstration : rien n\'a été envoyé. La maison vous répondrait avec les détails de chaque pièce gardée.'});
+G.tenir({cible:'#ksv',texte:'Vider ma sélection',fait:()=>{SE.v=[];peint()}});
+document.querySelectorAll('.gd').forEach((b,i)=>b.onclick=()=>{SE.v=SE.v.includes(i)?SE.v.filter(x=>x!=i):[...SE.v,i];peint()});peint();
+// Collection par famille
+const FA=[...new Set(COL.map(p=>p[5]))],FG=[...$('rail').children],col=$('collection'),pi=col.querySelector('.pin');
+const haut=()=>{const f=FG.some(e=>e.hidden);col.style.height=f&&getComputedStyle(pi).position=='sticky'?pi.offsetHeight+Math.max(0,$('rail').scrollWidth-innerWidth)+2+'px':''};
+const ong=G.onglets({cible:'#fam',nom:'Familles de bijoux',liste:['Tout',...FA].map(t=>({t})),panneau:'#rail0',change:i=>{const y=col.getBoundingClientRect().top;FG.forEach((e,k)=>e.hidden=i>0&&COL[k][5]!=FA[i-1]);haut();if(y<60)scrollTo({top:scrollY+col.getBoundingClientRect().top-68,behavior:'instant'})}});addEventListener('resize',haut);
+G.incline('#rail .i');
+G.inter({cible:'#soir',texte:'Lumière du soir',change:v=>document.querySelector('.hero').classList.toggle('soir',v)});
+const PI=['Améthyste','Saphir','Or','Cornaline'];
+G.tete({texte:'Une pierre ou un bijou',exemple:'saphir',chercher:()=>[...PI.map((t,i)=>({t,s:'Regarder à travers la pierre',fait:()=>{$('s'+i).click();versPierre()}})),...COL.map((p,i)=>({t:p[1],s:p[2],m:p[4]+' '+p[5],fait:()=>{ong.va(0,1)},el:()=>{const s=getComputedStyle(pi).position=='sticky';if(!s)return FG[i];const w=$('rail').scrollWidth-innerWidth,x=Math.min(w,Math.max(0,FG[i].offsetLeft-innerWidth/2+FG[i].offsetWidth/2));scrollTo({top:col.offsetTop-68+x/w*(col.offsetHeight-pi.offsetHeight),behavior:G.calm?'auto':'smooth'});FG[i].classList.add('g-vu');setTimeout(()=>FG[i].classList.remove('g-vu'),2600)}}))]});
+}
 </script>
 </body>
 </html>

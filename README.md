@@ -1,17 +1,34 @@
 # MSK Website
 
-La page d'accueil (`index.html`) présente les neuf sites, un dossier par site :
+La page d'accueil (`index.html`) présente dix sites de démonstration, un dossier par site :
 
 - `architecte` : Delorme & Vasseur
 - `immobilier` : Montrevel Immobilier
 - `restaurant` : La Table de Marceau
 - `coiffure` : Maison Aubry
-- `sport` : Garonne Fitness
+- `sport` : O Fitness
 - `fleuriste` : Les Fleurs de Margaux
 - `bijoux` : Maison Valcourt
 - `barber` : Massilia Barber
 - `concessionnaire` : Fontanel Automobiles
+- `boisson` : ORVANE, en 3D
 
-Pages en HTML, CSS et JavaScript, sans installation : ouvrez le fichier `index.html` d'un dossier dans un navigateur.
+Le dossier `commun` contient les neuf gestes partagés par toutes les pages (interrupteur, maintenir pour confirmer, onglets, menu, recherche…). Chaque site règle ses couleurs et ses formes avec les variables `--g-…`.
 
-Contenu fictif, à remplacer. Photographies : Unsplash.
+`boisson/vendor` contient une copie de Three.js (licence MIT, fournie à côté).
+
+## Ouvrir le projet sur son ordinateur
+
+Pages en HTML, CSS et JavaScript, sans installation. La 3D d'ORVANE a besoin d'un petit serveur :
+
+```
+python3 -m http.server 8000
+```
+
+Puis ouvrir `http://localhost:8000` dans un navigateur.
+
+## Photos
+
+Chaque photo existe en deux tailles : `nom.webp` (1600 px au maximum) et `nom-800.webp`. Les originaux ne sont pas publiés.
+
+Les entreprises, les produits et les textes sont fictifs.
