@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Balthus barber shop</title>
+<meta name="claude:search" content="Site vitrine d'un barber shop fictif. Trois enseignes de barbier tournent avec de vraies photos dans leurs bandes et accélèrent au défilement. On rase la mousse sur une photo avec la souris ou le doigt. Prestations avec durées, fauteuils, horaires. Bleu profond, rouge et blanc. Barbier, barbershop, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#16308a;--r:#d8232f;--k:#0e1636;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--k);font:18px/1.55 "Sofia Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.x{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(48px,6.4vw,84px);line-height:.88;text-wrap:balance}
+h1{font-size:clamp(62px,9.4vw,136px);line-height:.82;letter-spacing:-.02em}
+h3{font-size:34px;line-height:1}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--r);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .4s var(--e)}
+.cta:hover{background:#fff;color:var(--k);transform:translateY(-3px)}
+
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--b);color:#fff;display:flex;align-items:center;gap:28px;padding:0 var(--g)}
+header b{font:800 38px "Sofia Sans Extra Condensed",sans-serif;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+
+/* Les enseignes qui tournent */
+.hero{background:var(--b);color:#fff;height:calc(100svh - var(--hd));min-height:600px;max-height:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:clip;padding-left:var(--g);gap:4vw}
+.hero .t{align-self:center}
+.hero p{margin:24px 0 28px;max-width:36ch}
+.poles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,28px);padding:0 clamp(16px,3vw,48px) 0 0}
+.pole{position:relative;overflow:clip;border-inline:4px solid #fff;isolation:isolate}
+.pole:nth-child(2){margin-block:54px -20px}.pole:nth-child(3){margin-top:120px}
+.pole:nth-child(2),.pole:nth-child(3){border-top:4px solid #fff;border-radius:200px 200px 0 0}
+.pole::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#060c2699,transparent 26%,#ffffff3d 42%,transparent 58%,#060c26a6)}
+.str{position:absolute;left:0;right:0;top:-120px}
+.str div{height:var(--h);transform:skewY(-24deg);overflow:hidden;background:var(--c)}
+.str img{width:100%;height:calc(100% + 170px);margin-top:-85px;object-fit:cover;transform:skewY(24deg);object-position:var(--o,50% 50%)}
+
+/* Prestations */
+.srv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 6vw;align-items:start}
+.lst{margin-top:36px}
+.lst button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;width:100%;text-align:left;border:0;border-top:3px solid var(--k);background:none;padding:18px 0;align-items:baseline;transition:padding .5s var(--e),color .25s}
+.lst .x{font-size:clamp(34px,4.3vw,58px);line-height:.95}
+.lst .d{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}.lst .d span{overflow:hidden}
+.lst [aria-expanded=true]{color:var(--r);padding-left:22px}.lst [aria-expanded=true] .d{grid-template-rows:1fr;color:var(--k)}
+.vis{position:sticky;top:calc(var(--hd) + 24px);height:min(660px,76svh);overflow:clip;border-radius:6px;background:var(--k)}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* La mousse à raser */
+.mou{position:relative;height:min(100svh,940px);min-height:560px;background:var(--k);overflow:clip}
+.mou>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mou canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
+.mou .t{position:absolute;left:var(--g);bottom:clamp(24px,6vh,56px);background:var(--r);color:#fff;padding:28px 32px;border-radius:6px;width:min(430px,calc(100% - 2*var(--g)))}
+.mou .t p{margin:12px 0 18px}
+.mou button{min-height:46px;border:2px solid #fff;background:none;border-radius:6px;padding:0 18px;font-weight:700;transition:background .25s,color .25s}.mou button:hover{background:#fff;color:var(--r)}
+
+.lieu{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.lieu div{overflow:clip;border-radius:6px;height:min(620px,72svh)}.lieu img{width:100%;height:118%;object-fit:cover}
+.hd2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 60px;margin-bottom:38px}.hd2 p{max-width:42ch}
+
+.str2{height:88px;background:repeating-linear-gradient(115deg,var(--r) 0 60px,#fff 60px 120px,var(--b) 120px 180px,#fff 180px 240px);background-size:264.8px 100%}
+footer{background:var(--b);color:#fff}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer small{grid-column:1/-1;font-size:15px;border-top:1px solid #ffffff70;padding-top:20px}
+footer h3{margin-bottom:8px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;padding:0 var(--g) 34px;gap:26px}.poles{order:-1;height:44svh;padding:0}
+ .pole:nth-child(2){margin-block:22px 0}.pole:nth-child(3){margin-top:48px}.hero p{margin:14px 0 20px}
+ .srv,.lieu,footer .in{grid-template-columns:minmax(0,1fr)}.vis{position:relative;top:0;order:-1;height:48svh}.lieu div{height:44svh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .str2{animation:pol 5s linear infinite}
+ @supports(animation-timeline:view()){
+ .lieu img{animation:pa linear both;animation-timeline:view()}
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}}
+}
+@keyframes pol{to{background-position-x:-264.8px}}
+@keyframes pa{to{transform:translateY(-15%)}}
+@keyframes up{from{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Balthus</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#contact">Venir</a></header>
+<main>
+<section class="hero"><div class="t"><h1>Coupe nette, barbe droite</h1><p>Barber shop à Marseille. Dégradés, ciseaux et rasage au coupe-chou, avec ou sans rendez-vous.</p><a class="cta" href="#contact">Passer au shop</a></div><div class="poles" id="poles" aria-hidden="true"></div></section>
+
+<section class="band" id="prestations"><div class="in srv"><div><h2>Ce qu'on fait au fauteuil</h2><div class="lst" id="lst"></div></div><div class="vis" id="vis"></div></div></section>
+
+<section class="mou" id="rasage"><img src="img/rasage.jpg" alt="Un barbier rase la joue d'un client barbu, en noir et blanc"><canvas id="cv" aria-hidden="true"></canvas><div class="t"><h2 style="font-size:52px">À vous de raser</h2><p>Passez la souris ou le doigt sur la mousse. Au shop, on s'occupe aussi de la serviette chaude.</p><button id="re">Remettre la mousse</button></div></section>
+
+<section class="band" id="lieu"><div class="in"><div class="hd2"><h2 class="up">Le shop</h2><p>Des briques, de vieux fauteuils en cuir et de la musique. On vient pour une coupe, on reste pour discuter.</p></div><div class="lieu"><div><img src="img/salle.jpg" alt="Salle en brique avec fauteuils de barbier et lampes suspendues" loading="lazy"></div><div><img src="img/couloir.jpg" alt="Rangée de fauteuils sous des lampes industrielles" loading="lazy"></div></div></div></section>
+</main>
+<div class="str2" aria-hidden="true"></div>
+<footer class="band" id="contact"><div class="in"><h2>Poussez la porte</h2><div><h3>Adresse</h3><p>27, rue du Vieux-Blaireau<br>13006 Marseille<br>04 65 71 00 34</p></div><div><h3>Horaires</h3><p>Du mardi au vendredi, de 10 h à 20 h<br>Le samedi, de 9 h à 19 h</p></div><small>Site de démonstration : le shop, l'adresse et les prestations sont fictifs. Photographies : Unsplash.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Enseignes : des bandes obliques qui montent sans fin
+const R='var(--r)',W='#fff',B='#0e1f63',P=[['coupe','#','chapeau',R,'fauteuil',W],['salle',R,'noir',W,'degrade','#'],['chapeau',W,'tondeuse',R,'produits','#']],O={salle:'50% 60%',coupe:'50% 40%',chapeau:'60% 40%',noir:'60% 40%'};
+const an=P.map((p,i)=>{const d=document.createElement('div');d.className='pole';const set=p.map(t=>t=='#'||t==R||t==W?`<div style="--h:64px;--c:${t=='#'?B:t}"></div>`:`<div style="--h:${[300,270,285][i]}px;--c:#111"><img src="img/${t}.jpg" alt="" style="--o:${O[t]||'50% 50%'}"></div>`).join('');d.innerHTML=`<div class="str">${set.repeat(3)}</div>`;$('poles').append(d);const s=d.firstChild;return calm?null:s.animate([{transform:'none'},{transform:'translateY(-33.3333%)'}],{duration:[26000,19000,23000][i],iterations:Infinity,direction:i==1?'reverse':'normal'})});
+if(!calm){let l=scrollY,v=0;const tick=()=>{const d=Math.abs(scrollY-l);l=scrollY;v+=(Math.min(d*.14,9)-v)*.1;if(scrollY<innerHeight*1.2)an.forEach(a=>a.playbackRate=1+v);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+// Prestations : la photo tombe comme une serviette
+const L=[['Coupe aux ciseaux','40 min','Lavage, coupe, coiffage. On garde de la matière et du mouvement.','chapeau','Un barbier en chapeau coupe les cheveux d\'un client'],['Dégradé','45 min','Fondu à la tondeuse, contours nets, finition au rasoir.','degrade','Dégradé court à la tondeuse, vu de profil'],['Barbe','30 min','On dessine la ligne, on taille, on nourrit à l\'huile.','coupe','Un barbier travaille la coiffure d\'un client bouclé'],['Rasage au coupe-chou','35 min','Serviette chaude, mousse montée au blaireau, lame neuve.','noir','Client allongé pendant un rasage, en noir et blanc'],['La totale','1 h 15','Coupe, barbe et rasage. Fermez les yeux, on s\'occupe du reste.','produits','Pots de cire, brosse et ciseaux sur une table noire']];
+$('lst').innerHTML=L.map((l,i)=>`<button id="l${i}"><span class="x">${l[0]}</span><span>${l[1]}</span><span class="d"><span>${l[2]}</span></span></button>`).join('');
+let cur=-1;const show=i=>{if(i==cur)return;const f=cur<0,up=i<cur;cur=i;L.forEach((_,j)=>$('l'+j).setAttribute('aria-expanded',i==j));const m=document.createElement('img');m.src=`img/${L[i][3]}.jpg`;m.alt=L[i][4];$('vis').append(m);while($('vis').children.length>2)$('vis').firstChild.remove();if(f||calm)return;m.animate([{clipPath:up?'polygon(0 120%,100% 100%,100% 100%,0 120%)':'polygon(0 0,100% 0,100% -20%,0 0)',transform:'scale(1.25)'},{clipPath:up?'polygon(0 -20%,100% -40%,100% 100%,0 120%)':'polygon(0 0,100% 0,100% 100%,0 120%)',transform:'none'}],{duration:900,easing:'cubic-bezier(.7,0,.15,1)'})};
+L.forEach((_,i)=>{$('l'+i).onclick=()=>show(i);$('l'+i).addEventListener('pointerenter',e=>e.pointerType=='mouse'&&show(i))});show(0);
+
+// Mousse : on l'efface d'un coup de lame
+const cv=$('cv'),c=cv.getContext('2d');let w=0,h=0,lx=null,ly=0,done=false;
+const foam=()=>{const s=document.querySelector('.mou');w=cv.width=Math.min(1600,s.clientWidth);h=cv.height=Math.round(w*s.clientHeight/s.clientWidth);c.globalCompositeOperation='source-over';c.fillStyle='#f4f6f8';c.fillRect(0,0,w,h);
+ let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<520;i++){const x=r()*w,y=r()*h,q=14+r()*70,g=c.createRadialGradient(x-q*.3,y-q*.35,q*.1,x,y,q);g.addColorStop(0,'#ffffff');g.addColorStop(.7,'#f3f5f8cc');g.addColorStop(1,'#cfd6df00');c.fillStyle=g;c.beginPath();c.arc(x,y,q,0,7);c.fill();c.strokeStyle='#c4ccd62e';c.beginPath();c.arc(x,y,q*.9,.3,1.9);c.stroke()}};
+const cutTo=(x0,y0,x1,y1)=>{c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineCap='round';c.lineWidth=Math.max(80,w*.085);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()};
+// Premiers passages déjà faits, pour deviner le visage
+const start=()=>{foam();const n=w<700?[.52]:[.5,.6];n.forEach(x=>cutTo(w*x,-20,w*(x-.03),h*.62));lx=null};
+const demo=()=>{if(calm||done)return;done=true;const t0=performance.now(),x=w*.41;let y=-20;const f=t=>{const p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3),n=h*.7*e;cutTo(x-w*.02*(y/h),y,x-w*.02*(n/h),n);y=n;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+start();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;start()}});new IntersectionObserver(l=>l[0].isIntersecting&&demo(),{threshold:.6}).observe(cv);
+cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*w,y=(e.clientY-b.top)/b.height*h;cutTo(lx??x,lx==null?y:ly,x+.1,y);lx=x;ly=y});for(const n of['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,()=>lx=null);
+$('re').onclick=()=>{done=false;start();demo()};
+}
+</script>
+</body>
+</html>

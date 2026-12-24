@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Séraphe joaillerie</title>
+<meta name="claude:search" content="Site vitrine d'une bijouterie fictive. Une grande pierre taillée tourne et recompose de vraies photos de bijoux en facettes, au choix améthyste, saphir, or ou cornaline. La collection glisse à l'horizontale pendant le défilement, une photo s'ouvre en forme de diamant. Lilas pâle et prune. Joaillerie, jewelry, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--l:#ece4f4;--k:#2b1236;--a:#8b2f83;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.6 Mulish,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Italiana,Didot,"Times New Roman",serif;font-weight:400}
+h1,h2{font-size:clamp(40px,5vw,56px);line-height:1.04;text-wrap:balance}
+h3{font-size:29px;line-height:1.15}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;background:var(--k);color:#fff;font-weight:700;text-decoration:none;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:background .3s,padding .5s var(--e)}
+.cta:hover{background:var(--a);padding:0 40px}
+
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--l);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
+header b{font:400 31px Italiana,Didot,serif;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+header a:hover{color:var(--a)}
+
+.hero{background:var(--l);height:calc(100svh - var(--hd));min-height:600px;max-height:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;overflow:clip;padding-left:var(--g)}
+.hero p{margin:20px 0 28px;max-width:38ch}
+.st{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:40px}
+.st button{min-height:48px;border:0;background:none;padding:0;display:flex;align-items:center;gap:10px;font-weight:500}
+.st i{width:20px;height:20px;background:var(--c);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);transition:scale .5s var(--e)}
+.st button:hover i{scale:1.3}.st [aria-pressed=true]{font-weight:700}.st [aria-pressed=true] i{scale:1.55}
+.gem{position:relative;justify-self:center;width:min(94%,calc(100svh - 120px),840px);aspect-ratio:1;cursor:grab;touch-action:pan-y}
+.gem canvas,.gem .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gem .cut{position:absolute;inset:0;background:#fff;clip-path:var(--poly)}
+.gem svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+/* La collection : glisse à l'horizontale */
+#collection{background:#fff}
+.pin{padding:clamp(60px,8vw,110px) 0}
+.pin h2{padding:0 var(--g);margin-bottom:34px}
+.rail{display:flex;gap:clamp(18px,2.4vw,36px);padding:0 var(--g) 18px;overflow-x:auto;width:100%}
+.rail figure{margin:0;flex:0 0 auto;width:min(74vw,390px)}
+.rail figure:nth-child(even){padding-top:46px}
+.rail .i{height:min(54svh,480px);overflow:clip}
+.rail img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);transition:scale 1.2s var(--e)}
+.rail figure:hover img{scale:1.08}
+.rail h3{margin:18px 0 4px}
+
+/* La photo s'ouvre en diamant */
+.open{position:relative;height:240svh;background:var(--l)}
+.open>div{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:clip}
+.open img{width:100%;height:100%;object-fit:cover}
+.open .f{position:absolute;inset:0}
+.open .t{position:absolute;z-index:2;left:var(--g);bottom:clamp(28px,7vh,70px);background:#fff;padding:34px 36px;width:min(480px,calc(100% - 2*var(--g)))}
+.open .t p{margin-top:14px}
+
+.ate .in{display:grid;grid-template-columns:1fr 1.1fr;gap:44px 7vw;align-items:center}
+.ate .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.ate .duo div{overflow:clip;height:min(540px,64svh)}.ate .duo div+div{margin-top:70px}
+.ate .duo img{width:100%;height:118%;object-fit:cover}
+.ate dl{margin:30px 0 0}.ate dt{font:400 27px/1.2 Italiana,serif;border-top:1px solid #cdbfd6;padding-top:18px}.ate dd{margin:6px 0 20px}
+
+footer{background:var(--k);color:#fff}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer h3{font-size:25px;margin-bottom:8px}
+footer small{grid-column:1/-1;font-size:15px;color:#d8c7e2;border-top:1px solid #5d3f6b;padding-top:20px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);height:auto;max-height:none;padding:8px var(--g) 36px}.gem{order:-1;width:min(100%,44svh);margin-bottom:22px}
+ .hero p{margin:12px 0 20px}.st{margin-top:18px}
+ .ate .in,footer .in{grid-template-columns:minmax(0,1fr)}.ate .duo div{height:46svh}
+}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ #collection{height:300svh;view-timeline:--c block}
+ .pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding:0;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+ .rail{width:max-content;overflow:visible;animation:gl linear both;animation-timeline:--c;animation-range:contain 0% contain 100%}
+ .rail .i img{height:100%}
+ .open{view-timeline:--o block}
+ .open .f{animation:dia linear both;animation-timeline:--o;animation-range:entry 60% contain 62%}
+ .open img{animation:zo linear both;animation-timeline:--o;animation-range:entry 60% contain 62%}
+ .open .t{animation:mo linear both;animation-timeline:--o;animation-range:contain 50% contain 78%}
+ .ate .duo img{animation:pa linear both;animation-timeline:view()}
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@keyframes gl{to{transform:translateX(calc(-100% + 100vw))}}
+@keyframes dia{from{clip-path:polygon(50% 26%,62% 26%,68% 42%,50% 74%,50% 74%,32% 42%,38% 26%)}to{clip-path:polygon(50% -10%,130% -10%,190% 42%,50% 230%,50% 230%,-90% 42%,-30% -10%)}}
+@keyframes zo{from{transform:scale(1.5) rotate(-8deg)}}
+@keyframes mo{from{transform:translateY(130%)}}
+@keyframes pa{to{transform:translateY(-15%)}}
+@keyframes up{from{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Séraphe</b><a href="#collection">Collection</a><a class="h" href="#pierres">Les pierres</a><a class="h" href="#atelier">L'atelier</a><a href="#contact">Boutique</a></header>
+<main>
+<section class="hero">
+ <div><h1>Des bijoux taillés pour attraper la lumière</h1><p>Joaillerie à Paris. Bagues, colliers et pierres montées à la main, en pièces uniques ou en petites séries.</p><a class="cta" href="#collection">Voir la collection</a><div class="st" id="st" role="group" aria-label="Choisir une pierre"></div></div>
+ <div class="gem" id="gem" role="img" aria-label="Une pierre taillée dont les facettes reflètent la photo d'un bijou"><div class="cut"><img class="ph" src="img/amethyste.jpg" alt=""><canvas id="cv" width="960" height="960"></canvas></div><svg viewBox="-100 -100 200 200" id="fa" aria-hidden="true"></svg></div>
+</section>
+
+<section id="collection"><div class="pin"><h2>La collection</h2><div class="rail" id="rail"></div></div></section>
+
+<section class="open" id="pierres"><div><div class="f"><img src="img/pierres.jpg" alt="Cinq saphirs bleus taillés posés sur une surface claire" loading="lazy"></div><div class="t"><h2>Tout commence par la pierre</h2><p>Nous choisissons chaque gemme à la main, à la lumière du jour. La monture vient ensuite, dessinée autour d'elle.</p></div></div></section>
+
+<section class="band ate" id="atelier"><div class="in">
+ <div class="duo"><div><img src="img/mains.jpg" alt="Deux mains levées portant bagues et bracelet fin en or" loading="lazy"></div><div><img src="img/ecrin.jpg" alt="Trois bagues en or rangées dans un écrin clair" loading="lazy"></div></div>
+ <div><h2 class="up">Votre bijou, pas celui de la vitrine</h2><dl><dt>Dessiner avec vous</dt><dd>On part d'une pierre, d'une photo ou d'un souvenir, et l'on esquisse devant vous.</dd><dt>Redonner vie</dt><dd>Un bijou de famille se transforme : on garde l'or et les pierres, on change la forme.</dd><dt>Entretenir</dt><dd>Mise à taille, nettoyage et vérification des griffes, à l'atelier.</dd></dl></div>
+</div></section>
+</main>
+<footer class="band" id="contact"><div class="in"><h2>Passez essayer</h2><div><h3>Boutique</h3><p>3, passage des Lapidaires<br>75003 Paris<br>01 99 00 00 62</p></div><div><h3>Horaires</h3><p>Du mardi au samedi<br>de 11 h à 19 h<br>L'atelier reçoit sur rendez-vous</p></div><small>Site de démonstration : la maison, l'adresse et les pièces sont fictives. Photographies : Unsplash.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,T=Math.PI*2;
+// Contour à seize pans et lignes de taille
+const pt=(r,k,n=16,o=0)=>[Math.cos((k+o)/n*T)*r,Math.sin((k+o)/n*T)*r],N=16;
+document.querySelector('.cut').style.setProperty('--poly',`polygon(${Array.from({length:N},(_,k)=>pt(50,k,N,.5).map(v=>(v+50).toFixed(2)+'%').join(' ')).join(',')})`);
+let L='';for(let k=0;k<N;k++){const o=pt(100,k,N,.5),o2=pt(100,k+1,N,.5),m=pt(74,k,N,k%2?.5:.5),t=pt(48,Math.floor(k/2),8,.5),t2=pt(48,Math.floor(k/2)+1,8,.5);L+=`M${o}L${o2}`;if(k%2==0){const s=pt(72,k/2,8,1);L+=`M${t}L${t2}M${t}L${s}L${t2}M${s}L${pt(100,k,N,1.5)}M${s}L${pt(100,k,N,2.5)}M${t}L${pt(100,k,N,.5)}M${t}L${pt(100,k,N,1.5)}`}}
+$('fa').innerHTML=`<path d="${L}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width=".55"/>`;
+
+// La pierre : seize miroirs qui répètent un morceau de photo
+const S=[['amethyste','Améthyste','#a0388f',.47,.27,1.15],['saphir','Saphir','#2340b5',.56,.5,1.15],['or','Or','#d79a2b',.5,.62,1.25],['cornaline','Cornaline','#c4482a',.6,.66,1.1]];
+const im=S.map(s=>{const i=new Image();i.src=`img/${s[0]}.jpg`;i.onload=()=>draw();return i});
+const c=$('cv').getContext('2d'),C=480;let at=0,prev=-1,mix=1,ang=.3,vel=0,drag=null,px=0,py=0,sx=0,sy=0,on=true;
+const layer=(i,al)=>{const g=im[i],s=S[i];if(!g.complete||!g.naturalWidth)return false;const a=T/N,W=g.naturalWidth,H=g.naturalHeight,z=s[5]*1500/Math.min(W,H);c.globalAlpha=al;
+ for(let k=0;k<N;k++){c.save();c.translate(C,C);c.rotate((k%2?k+1:k)*a+ang*.35);if(k%2)c.scale(1,-1);c.beginPath();c.moveTo(-1,-1);c.lineTo(C*1.03,-2);c.lineTo(Math.cos(a)*C*1.03-2,Math.sin(a)*C*1.03+3);c.closePath();c.clip();
+  c.rotate(ang);c.scale(z,z);c.translate(-W*(s[3]+Math.sin(ang*.7)*.1+sx*.05),-H*(s[4]+Math.cos(ang*.6)*.1+sy*.05));c.drawImage(g,0,0);c.restore()}c.globalAlpha=1;return true};
+const draw=()=>{if(prev>=0&&mix<1)layer(prev,1);layer(at,prev>=0?mix:1)};
+$('st').innerHTML=S.map((s,i)=>`<button id="s${i}" style="--c:${s[2]}"><i></i>${s[1]}</button>`).join('');
+const pick=i=>{if(i!=at){prev=at;at=i;mix=calm?1:0;vel+=.05}S.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',i==j));draw()};S.forEach((_,i)=>$('s'+i).onclick=()=>pick(i));pick(0);
+new IntersectionObserver(l=>on=l[0].isIntersecting).observe($('gem'));
+const G=$('gem'),an=e=>{const b=G.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
+G.addEventListener('pointerdown',e=>{drag=an(e);G.setPointerCapture(e.pointerId)});
+G.addEventListener('pointermove',e=>{const b=G.getBoundingClientRect();px=(e.clientX-b.left)/b.width*2-1;py=(e.clientY-b.top)/b.height*2-1;if(drag==null)return;let d=an(e)-drag;if(d>3)d-=T;if(d<-3)d+=T;drag+=d;vel=d*.5;if(calm){ang+=d;draw()}});
+for(const n of['pointerup','pointercancel'])G.addEventListener(n,()=>drag=null);
+let last=scrollY;if(!calm){const tick=()=>{if(on){vel=vel*.95+(scrollY-last)*.00006;ang+=.0022+vel;sx+=(px-sx)*.05;sy+=(py-sy)*.05;if(mix<1)mix=Math.min(1,mix+.03);draw()}last=scrollY;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+$('rail').innerHTML=[['pendentif','Pendentif Coussin','Une pierre centrale, un halo serré, une chaîne vénitienne.','50% 72%','Pendentif serti sur chaîne argentée'],['perle','Collier Goutte','Une seule perle, portée au plus près de la peau.','50% 55%','Collier fin à perle porté sur une chemise blanche'],['bracelet','Bracelet Dentelle','L\'or ajouré comme une étoffe, ouvert sur le poignet.','50% 50%','Bracelet doré ajouré sur fond rose'],['medaille','Médaille Trois Rangs','Trois chaînes, trois longueurs, à superposer.','50% 60%','Colliers dorés superposés avec médaille'],['saphir','Boucles Géométrie','Des saphirs cernés de pierres claires, façon art déco.','50% 50%','Boucles d\'oreilles à saphirs posées sur une feuille'],['cornaline','Bagues Galet','Des pierres polies, rondes et franches.','55% 70%','Bagues à pierres polies sur un galet'],['col','Chaînes Fines','Deux rangs légers, pour tous les jours.','50% 40%','Chaînes fines portées au cou']].map(p=>`<figure><div class="i"><img src="img/${p[0]}.jpg" alt="${p[4]}" style="--o:${p[3]}" loading="lazy"></div><h3>${p[1]}</h3><p>${p[2]}</p></figure>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Altaïr automobiles</title>
+<meta name="claude:search" content="Site vitrine d'un concessionnaire automobile fictif. On choisit une voiture par sa couleur : la photo est balayée en biais et toute la page prend la teinte. Un essai sur route accélère avec le défilement, compteur de vitesse compris. Véhicules, services, contact. Concession, car dealer, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;1,600&display=swap">
+<style>
+@property --c{syntax:"<color>";inherits:true;initial-value:#ff5a1f}
+@property --i{syntax:"<color>";inherits:true;initial-value:#17181b}
+:root{color-scheme:light;--k:#17181b;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px;transition:--c .8s,--i .5s}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--k);font:300 18px/1.55 Kanit,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.x{font-style:italic;font-weight:600;letter-spacing:-.025em}
+h1,h2{font-size:clamp(40px,5.2vw,64px);line-height:.98;text-wrap:balance}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(76px,9vw,140px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 32px;border:0;background:var(--k);color:#fff;font-weight:500;text-decoration:none;transform:skewX(-12deg);transition:background .3s,color .3s,letter-spacing .5s var(--e)}
+.cta span{transform:skewX(12deg)}
+.cta:hover{background:#fff;color:var(--k);letter-spacing:.03em}
+
+header{position:sticky;top:0;z-index:20;height:var(--hd);background:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--g)}
+header b{font-style:italic;font-weight:600;font-size:27px;letter-spacing:-.03em;margin-right:auto}
+header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:400}
+header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* Choisir par la couleur */
+.hero{position:relative;height:calc(100svh - var(--hd));min-height:600px;max-height:1000px;overflow:clip;background:var(--k)}
+.ph{position:absolute;inset:0 0 0 30%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pan{position:absolute;z-index:3;inset:0 auto 0 0;width:56%;background:var(--c);color:var(--i);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);padding:0 25% 0 var(--g);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.pan p{max-width:36ch}
+.nm{min-height:5.4em}.nm .x{font-size:30px;line-height:1.1;margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(8,44px);gap:6px}
+.sw button{width:44px;height:44px;padding:5px;border:0;background:none;border-radius:50%}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;background:var(--s);border:2px solid var(--i);transition:scale .4s var(--e)}
+.sw button:hover i{scale:1.12}.sw [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--i)}
+
+/* L'essai : le défilement accélère */
+#essai{height:420svh;position:relative;background:var(--k)}
+.stage{position:sticky;top:0;height:100svh;overflow:clip;color:#fff}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:44% 47%}
+.stage img+img{-webkit-mask:radial-gradient(ellipse at 44% 50%,transparent 16%,#000 62%);mask:radial-gradient(ellipse at 44% 50%,transparent 16%,#000 62%)}
+.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0d0e10e0)}
+.hud{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:clamp(24px,6vh,60px);display:flex;justify-content:space-between;align-items:end;gap:24px}
+.hud h2{margin-bottom:12px}.hud p{max-width:40ch;min-height:3.2em}
+.gau{position:relative;flex:0 0 auto;width:clamp(170px,23vw,310px)}
+.gau svg{width:100%;display:block}
+#v{position:absolute;inset:auto 0 0;text-align:center;font-size:clamp(46px,6vw,82px);line-height:.9;font-variant-numeric:tabular-nums}
+#v small{display:block;font:400 16px/1.4 Kanit,sans-serif;letter-spacing:0}
+
+/* Le parc */
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.ar{display:flex;gap:8px}.ar button{width:56px;height:48px;border:0;background:var(--c);color:var(--i);transform:skewX(-12deg);font-size:22px;line-height:1}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 10px;margin:0 calc(-1*var(--g));scroll-padding:0 var(--g);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.car{flex:0 0 min(78vw,520px);scroll-snap-align:start;border:0;background:none;text-align:left;padding:0}
+.car .i{display:block;height:clamp(250px,30vw,370px);overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);background:var(--s)}
+.car img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
+.car:hover img{transform:scale(1.1) translateX(2%)}
+.car h3{margin:18px 0 4px}.car .p{display:block;max-width:40ch}
+
+.srv{background:var(--c);color:var(--i)}
+.srv .in{display:grid;grid-template-columns:1fr 1.3fr;gap:40px 7vw}
+.srv ul{list-style:none;margin:0;padding:0}.srv li{padding:24px 0;border-top:2px solid var(--i)}.srv li p{margin-top:6px}
+.nuit{height:min(80svh,760px);overflow:clip;background:#0b0c0e}.nuit img{width:100%;height:118%;object-fit:cover}
+
+footer{background:var(--k);color:#fff}
+footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer h3{margin-bottom:6px}
+footer small{grid-column:1/-1;font-size:15px;border-top:1px solid #4a4d55;padding-top:20px}
+@media(max-width:860px){
+ header{gap:18px}header a.h{display:none}
+ .hero{height:auto;max-height:none;min-height:0;background:var(--c)}.ph{position:relative;inset:auto;height:44svh}
+ .pan{position:relative;width:auto;margin-top:-44px;padding:66px var(--g) 34px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);gap:16px}
+ .sw{grid-template-columns:repeat(auto-fill,44px)}
+ .hud{flex-direction:column;align-items:start}.gau{align-self:center;order:-1}
+ .srv .in,footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.ar{display:none}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .nuit img{animation:pa linear both;animation-timeline:view()}
+ .car .i{animation:cs both var(--e);animation-timeline:view(inline);animation-range:entry 0% entry 90%}
+ .up{animation:up both var(--e);animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@keyframes pa{to{transform:translateY(-15%)}}
+@keyframes cs{from{transform:translateX(18%)}}
+@keyframes up{from{transform:translateX(-70px) skewX(-10deg)}}
+@media(prefers-reduced-motion:reduce){*,:root{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Altaïr</b><a href="#parc">Véhicules</a><a class="h" href="#essai">L'essai</a><a class="h" href="#services">Services</a><a href="#contact">Contact</a></header>
+<main>
+<section class="hero"><div class="ph" id="ph"></div><div class="pan"><h1>Choisissez d'abord la couleur</h1><p>Concessionnaire multimarque à Lyon. Des voitures choisies une par une, contrôlées à l'atelier et prêtes à partir.</p><div class="sw" id="sw" role="group" aria-label="Couleur de la voiture"></div><div class="nm" aria-live="polite"><div class="x" id="n1"></div><p id="n2"></p></div><div><a class="cta" href="#parc"><span>Voir les véhicules</span></a></div></div></section>
+
+<section id="essai" aria-label="L'essai sur route"><div class="stage" id="stage"><img src="img/route.jpg" alt="Une voiture sur une route sinueuse au coucher du soleil"><img src="img/route.jpg" alt=""><div class="hud"><div><h2 id="h"></h2><p id="t"></p></div><div class="gau" aria-hidden="true"><svg viewBox="0 0 200 150"><g id="gr" stroke="#fff" stroke-width="3"></g><path id="arc" fill="none" stroke-width="9" pathLength="100" d="M32 138A84 84 0 1 1 168 138" stroke-dasharray="0 100" style="stroke:var(--c)"/></svg><div class="x" id="v">0</div></div></div></div></section>
+
+<section class="band" id="parc" style="overflow:clip"><div class="in"><div class="top"><h2>Sur le parc en ce moment</h2><div class="ar"><button id="pv" aria-label="Véhicules précédents">←</button><button id="nx" aria-label="Véhicules suivants">→</button></div></div><div class="rail" id="rail"></div></div></section>
+
+<section class="band srv" id="services"><div class="in"><h2 class="up">Et après la clé</h2><ul><li><h3>Reprise de votre voiture</h3><p>On l'examine avec vous et on vous explique chaque point relevé.</p></li><li><h3>Recherche sur commande</h3><p>Une teinte, une boîte, une année : dites-nous, on la trouve.</p></li><li><h3>Atelier sur place</h3><p>Contrôle avant départ, entretien et pneus, par la même équipe.</p></li></ul></div></section>
+<div class="nuit"><img src="img/nuit.jpg" alt="Voiture de sport grise dans la pénombre" loading="lazy"></div>
+</main>
+<footer class="band" id="contact"><div class="in"><h2>Venez l'essayer</h2><div><h3>Concession</h3><p>88, avenue des Pistons<br>69007 Lyon<br>02 61 91 00 88</p></div><div><h3>Horaires</h3><p>Du lundi au samedi<br>de 9 h à 19 h<br>Essais sur rendez-vous</p></div><small>Site de démonstration : la concession et les véhicules proposés sont fictifs, sans lien avec les marques visibles. Photographies : Unsplash.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=v=>Math.min(1,Math.max(0,v)),D='#17181b',W='#ffffff';
+const V=[['orange','Orange','#ff6a24',D,'Coupé du soir','Deux portes, une ligne tendue et une teinte qu\'on ne perd pas sur un parking.','50% 62%'],['bleu','Bleu','#1c3fd0',W,'Coupé électrisant','Un profil long et bas, confortable en ville comme sur l\'autoroute.','55% 60%'],['rouge','Rouge','#d3202a',W,'Sportive d\'exposition','À voir en vrai, moteur éteint d\'abord, allumé ensuite.','60% 50%'],['vert','Vert','#2fae3a',D,'Coupé à bandes','Du caractère, deux bandes noires et un vert franc.','50% 45%'],['jaune','Jaune','#ffc61a',D,'Grand tourisme','Long capot et assise basse, pour les routes qui tournent.','50% 60%'],['blanc','Blanc','#eef0f3',D,'Berline électrique','Silencieuse, sobre, avec un grand toit vitré.','60% 60%'],['gris','Gris','#8d9299',D,'Coupé acier','Une teinte mate qui souligne chaque pli de la carrosserie.','55% 60%'],['noir','Noir','#24262b',W,'Américaine noire','Une face large, un son grave, rien de superflu.','50% 55%']];
+let at=-1;const pick=i=>{if(i==at)return;const f=at<0,dir=i>at;at=i;const v=V[i],r=document.documentElement.style;r.setProperty('--c',v[2]);r.setProperty('--i',v[3]);V.forEach((_,j)=>$('s'+j).setAttribute('aria-pressed',i==j));$('n1').textContent=v[4];$('n2').textContent=v[5];
+ const m=document.createElement('img');m.src=`img/${v[0]}.jpg`;m.alt=`${v[4]}, ${v[1].toLowerCase()}`;m.style.objectPosition=v[6];$('ph').append(m);while($('ph').children.length>2)$('ph').firstChild.remove();if(f||calm)return;
+ m.animate(dir?[{clipPath:'polygon(130% 0,130% 0,100% 100%,100% 100%)',transform:'translateX(18%) scale(1.12)'},{clipPath:'polygon(0 0,130% 0,100% 100%,-30% 100%)',transform:'none'}]:[{clipPath:'polygon(0 0,0 0,-30% 100%,-30% 100%)',transform:'translateX(-18%) scale(1.12)'},{clipPath:'polygon(0 0,130% 0,100% 100%,-30% 100%)',transform:'none'}],{duration:850,easing:'cubic-bezier(.7,0,.1,1)'});
+ $('n1').animate([{transform:`translateX(${dir?50:-50}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})};
+$('sw').innerHTML=V.map((v,i)=>`<button id="s${i}" aria-label="${v[1]}" title="${v[1]}" style="--s:${v[2]}"><i></i></button>`).join('');V.forEach((v,i)=>{$('s'+i).onclick=()=>{stop=true;pick(i)};new Image().src=`img/${v[0]}.jpg`});
+let stop=calm,on=true;pick(0);new IntersectionObserver(l=>on=l[0].isIntersecting).observe($('ph'));setInterval(()=>{if(!stop&&on&&!document.hidden)pick((at+1)%V.length)},4800);
+
+// Compteur et route
+$('gr').innerHTML=Array.from({length:14},(_,k)=>{const a=(144+k/13*252)*Math.PI/180,p=r=>[100+Math.cos(a)*r,88+Math.sin(a)*r].map(n=>n.toFixed(1));const[a1,b1]=p(k%2?66:60),[a2,b2]=p(72);return`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}"/>`}).join('');
+const [i1,i2]=$('stage').querySelectorAll('img'),TX=[[0,'Contact','Un tour du quartier pour sentir la direction, la boîte et les freins.'],[.34,'On prend la nationale','Vingt minutes sur une vraie route, avec quelqu\'un pour répondre à vos questions.'],[.7,'Vous savez déjà','On revient au garage. Vous prenez le temps d\'y penser, on ne vous rappelle pas dix fois.']];let ph=-1,cur=0;
+const paint=p=>{const s=p<.72?p/.72:1-(p-.72)/.28*.62,e=1-Math.pow(1-s,1.6),k=Math.round(e*130);$('v').innerHTML=`${k}<small>km/h</small>`;$('arc').setAttribute('stroke-dasharray',`${e*100} 100`);i1.style.transform=`scale(${1.02+p*.75})`;i2.style.transform=`scale(${1.04+p*.75+e*.12})`;i2.style.filter=`blur(${(e*9).toFixed(1)}px)`;i2.style.opacity=Math.min(1,e*1.4);
+ const n=TX.findLastIndex(t=>p>=t[0]);if(n!=ph){ph=n;$('h').textContent=TX[n][1];$('t').textContent=TX[n][2]}};
+const goal=()=>{const b=$('essai').getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};paint(cur=goal());
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{const tick=()=>{const d=goal()-cur;if(Math.abs(d)>.0004){cur+=d*.12;paint(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+$('rail').innerHTML=V.map((v,i)=>`<button class="car" data-i="${i}" style="--s:${v[2]}"><span class="i"><img src="img/${v[0]}.jpg" alt="${v[4]}, ${v[1].toLowerCase()}" style="object-position:${v[6]}" loading="lazy"></span><h3>${v[4]}</h3><span class="p">${v[5]}</span></button>`).join('');
+$('rail').onclick=e=>{const b=e.target.closest('.car');if(b){stop=true;pick(+b.dataset.i)}};
+const go=d=>$('rail').scrollBy({left:d*540,behavior:calm?'auto':'smooth'});$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+}
+</script>
+</body>
+</html>
