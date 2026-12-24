@@ -5,17 +5,17 @@
 <title>Balthus barber shop</title>
 <meta name="claude:search" content="Site vitrine d'un barber shop fictif. Trois enseignes de barbier tournent avec de vraies photos dans leurs bandes et accélèrent au défilement. On rase la mousse sur une photo avec la souris ou le doigt. Prestations avec durées, fauteuils, horaires. Bleu profond, rouge et blanc. Barbier, barbershop, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--b:#16308a;--r:#d8232f;--k:#0e1636;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
 body{margin:0;background:#fff;color:var(--k);font:18px/1.55 "Sofia Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.x{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(48px,6.4vw,84px);line-height:.88;text-wrap:balance}
-h1{font-size:clamp(62px,9.4vw,136px);line-height:.82;letter-spacing:-.02em}
-h3{font-size:34px;line-height:1}
+h1,h2,h3,.x{font-family:"Oleo Script","Brush Script MT",cursive;font-weight:700;letter-spacing:0}
+h2{font-size:clamp(40px,5vw,68px);line-height:1;text-wrap:balance}
+h1{font-size:clamp(50px,6.7vw,100px);line-height:.98;letter-spacing:-.01em}
+h3{font-size:30px;line-height:1}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--r);outline-offset:3px}
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{background:#fff;color:var(--k);transform:translateY(-3px)}
 
 header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--b);color:#fff;display:flex;align-items:center;gap:28px;padding:0 var(--g)}
-header b{font:800 38px "Sofia Sans Extra Condensed",sans-serif;margin-right:auto}
+header b{font:700 34px "Oleo Script","Brush Script MT",cursive;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 
@@ -46,7 +46,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .srv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 6vw;align-items:start}
 .lst{margin-top:36px}
 .lst button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;width:100%;text-align:left;border:0;border-top:3px solid var(--k);background:none;padding:18px 0;align-items:baseline;transition:padding .5s var(--e),color .25s}
-.lst .x{font-size:clamp(34px,4.3vw,58px);line-height:.95}
+.lst .x{font-size:clamp(28px,3.4vw,46px);line-height:1.05}
 .lst .d{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}.lst .d span{overflow:hidden}
 .lst [aria-expanded=true]{color:var(--r);padding-left:22px}.lst [aria-expanded=true] .d{grid-template-rows:1fr;color:var(--k)}
 .vis{position:sticky;top:calc(var(--hd) + 24px);height:min(660px,76svh);overflow:clip;border-radius:6px;background:var(--k)}
@@ -127,6 +127,19 @@ start();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){rw=i
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*w,y=(e.clientY-b.top)/b.height*h;cutTo(lx??x,lx==null?y:ly,x+.1,y);lx=x;ly=y});for(const n of['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,()=>lx=null);
 $('re').onclick=()=>{done=false;start();demo()};
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

@@ -5,16 +5,17 @@
 <title>Altaïr automobiles</title>
 <meta name="claude:search" content="Site vitrine d'un concessionnaire automobile fictif. On choisit une voiture par sa couleur : la photo est balayée en biais et toute la page prend la teinte. Un essai sur route accélère avec le défilement, compteur de vitesse compris. Véhicules, services, contact. Concession, car dealer, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,100,300..600;1,125,700&display=swap">
 <style>
 @property --c{syntax:"<color>";inherits:true;initial-value:#ff5a1f}
 @property --i{syntax:"<color>";inherits:true;initial-value:#17181b}
 :root{color-scheme:light;--k:#17181b;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px;transition:--c .8s,--i .5s}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
-body{margin:0;background:#fff;color:var(--k);font:300 18px/1.55 Kanit,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--k);font:400 17px/1.6 Saira,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,.x{font-style:italic;font-weight:600;letter-spacing:-.025em}
+h1,h2,.x,header b{font-stretch:125%}
+h1,h2,.x{font-style:italic;font-weight:700;letter-spacing:-.03em}
 h1,h2{font-size:clamp(40px,5.2vw,64px);line-height:.98;text-wrap:balance}
 h3{font-size:24px;font-weight:500;line-height:1.2}
 img{display:block;max-width:100%}
@@ -27,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{background:#fff;color:var(--k);letter-spacing:.03em}
 
 header{position:sticky;top:0;z-index:20;height:var(--hd);background:#fff;display:flex;align-items:center;gap:30px;padding:0 var(--g)}
-header b{font-style:italic;font-weight:600;font-size:27px;letter-spacing:-.03em;margin-right:auto}
+header b{font-style:italic;font-weight:700;font-size:25px;letter-spacing:-.03em;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:400}
 header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
@@ -54,7 +55,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:2px;text-unde
 .gau{position:relative;flex:0 0 auto;width:clamp(170px,23vw,310px)}
 .gau svg{width:100%;display:block}
 #v{position:absolute;inset:auto 0 0;text-align:center;font-size:clamp(46px,6vw,82px);line-height:.9;font-variant-numeric:tabular-nums}
-#v small{display:block;font:400 16px/1.4 Kanit,sans-serif;letter-spacing:0}
+#v small{display:block;font:400 16px/1.4 Saira,sans-serif;font-stretch:100%;letter-spacing:0}
 
 /* Le parc */
 .top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
@@ -94,6 +95,7 @@ footer small{grid-column:1/-1;font-size:15px;border-top:1px solid #4a4d55;paddin
 @keyframes cs{from{transform:translateX(18%)}}
 @keyframes up{from{transform:translateX(-70px) skewX(-10deg)}}
 @media(prefers-reduced-motion:reduce){*,:root{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+h1{font-size:clamp(32px,3.9vw,50px)!important}
 </style>
 </head>
 <body>
@@ -133,6 +135,19 @@ $('rail').innerHTML=V.map((v,i)=>`<button class="car" data-i="${i}" style="--s:$
 $('rail').onclick=e=>{const b=e.target.closest('.car');if(b){stop=true;pick(+b.dataset.i)}};
 const go=d=>$('rail').scrollBy({left:d*540,behavior:calm?'auto':'smooth'});$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

@@ -5,14 +5,14 @@
 <title>Atelier Mornay architectes</title>
 <meta name="claude:search" content="Site vitrine d'un atelier d'architecture fictif. Des photographies de maisons se composent par lames verticales sur le premier écran. Galerie de projets en photo, maquette dont on fait tourner le soleil, méthode étage par étage, contact. Style blanc, béton et noir, très épuré. Portfolio, landing page, showcase.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--b:#d8d8d4;--k:#141413;--y:#ffe600;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#fff;color:var(--k);font:17px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--k);font:18px/1.55 Jost,"Futura",Helvetica,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2{font-weight:500;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1,h2{font-weight:400;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 h3{font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.01em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--k);outline-offset:3px}
@@ -269,6 +269,19 @@ const tick=t=>{if(seen.house)t0??=t;const s=(t-(t0??t))/1000;
  requestAnimationFrame(tick)};
 ex(9,0,0);drawHero();if(!calm)requestAnimationFrame(tick);
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

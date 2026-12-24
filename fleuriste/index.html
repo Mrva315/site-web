@@ -5,15 +5,15 @@
 <title>Corolle, fleuriste</title>
 <meta name="claude:search" content="Site vitrine d'un fleuriste fictif. Au défilement, une fleur découpée dans la photo s'ouvre et tourne pour révéler chaque saison. On choisit un bouquet, sa taille et le jour de livraison, et un calendrier montre les fleurs du mois. Vert d'eau, framboise et blanc. Florist, flower shop, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--m:#a9d8c0;--k:#10362a;--f:#b81d56;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:#fff;color:var(--k);font:18px/1.55 Karla,"Trebuchet MS",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,.c{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400}
-h1,h2{font-size:clamp(38px,4.9vw,54px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,.c{font-family:Gabriela,Georgia,serif;font-weight:400}
+h1,h2{font-size:clamp(38px,4.9vw,54px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:20px;font-weight:700}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ph,.ph img{position:absolute;inset:0;width:100%;height:100%}
 .ph img{left:17%;object-fit:cover}.ph img+img{left:calc(-83% + 2px);transform:scaleX(-1)}
 header{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:14px var(--g)}
-header b{font:400 32px Caprasimo,serif;margin-right:12px}
+header b{font:400 32px Gabriela,Georgia,serif;margin-right:12px}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .hero .t{position:absolute;z-index:3;left:var(--g);bottom:clamp(36px,9vh,96px);width:min(470px,44vw)}
@@ -101,6 +101,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 @keyframes gr{from{clip-path:inset(0 80% 0 0 round 20px)}to{clip-path:inset(0 round 20px)}}
 @keyframes pa{to{transform:translateY(-15%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+h1{max-width:8.2em}
 </style>
 </head>
 <body>
@@ -152,6 +153,19 @@ const C=[['Renoncule',2,5,'#f3a9b8'],['Tulipe',3,5,'#e2557f'],['Pivoine',5,6,'#f
 $('grid').innerHTML=`<div class="mo"><b></b>${[...'JFMAMJJASOND'].map((m,i)=>`<span class="${i+1==M?'now':''}">${m}</span>`).join('')}</div>`+C.map(([n,a,b,c])=>`<div class="ln" style="--b:${c}"><b>${n}</b>${(a>b?[[a,12],[1,b]]:[[a,b]]).map(([x,y])=>`<i style="grid-column:${x+1}/${y+2}"></i>`).join('')}</div>`).join('');
 const now=C.filter(([n,a,b])=>a<=b?M>=a&&M<=b:M>=a||M<=b).map(c=>c[0].toLowerCase());$('cm').textContent=`En ${new Date().toLocaleDateString('fr-FR',{month:'long'})}, au jardin : ${now.length?now.join(', '):'feuillages et fleurs séchées'}. Repères indicatifs, selon la région et la météo.`;
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

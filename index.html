@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>MSK Website</title>
-<meta name="claude:search" content="MSK Website, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner neuf sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Turquoise vif. Portfolio, web design.">
+<meta name="claude:search" content="MSK Website, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner neuf sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Fond clair dont la teinte change avec chaque site. Portfolio, web design.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Onest:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700&family=Outfit:wght@500&family=Gloock&family=Bodoni+Moda:opsz,wght@6..96,500&family=Archivo:wdth,wght@125,800&family=Caprasimo&family=Italiana&family=Sofia+Sans+Extra+Condensed:wght@800&family=Kanit:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap">
 <style>
-:root{color-scheme:light;--t:#1bd6c5;--k:#06201f;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
+@property --t{syntax:"<color>";inherits:true;initial-value:#e9e9e4}
+:root{transition:--t .9s ease;color-scheme:light;--t:#e9e9e4;--hb:var(--t);--hi:#111214;--k:#111214;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
-body{margin:0;background:#fff;color:var(--k);font:18px/1.55 Onest,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--k);font:18px/1.55 "Mona Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-h1,h2,.w{font-family:Anybody,"Arial Black",Arial,sans-serif;font-weight:850;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,.w{font-family:"Mona Sans","Arial Black",Arial,sans-serif;font-weight:850;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(36px,4.1vw,62px);line-height:1;font-stretch:100%}
 h2{font-size:clamp(36px,5vw,64px);line-height:1;font-stretch:112%}
 img{display:block;max-width:100%}
@@ -22,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--k);color:#fff;font-weight:700;text-decoration:none;transition:padding .5s var(--e),background .25s,color .25s}
 .cta:hover{padding:0 42px;background:#fff;color:var(--k)}
 
-header{position:sticky;top:0;z-index:30;height:var(--hd);background:#fff;display:flex;align-items:center;gap:26px;padding:0 var(--g)}
+header{position:sticky;top:0;z-index:30;height:var(--hd);background:var(--hb);color:var(--hi);transition:background .5s,color .4s;display:flex;align-items:center;gap:26px;padding:0 var(--g)}
 header .w{font-size:22px;font-stretch:125%;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
@@ -56,18 +57,19 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .ring a{position:absolute;width:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)*-.3125);color:inherit;text-decoration:none;border-radius:10px;overflow:hidden;-webkit-user-drag:none}
 .ring img{pointer-events:none}
 .now{display:flex;justify-content:center;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:0 var(--g) clamp(20px,3.6vh,36px)}
-.now .w{font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-stretch:125%;min-width:11em;text-align:right}
+.now .w{font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-stretch:125%;min-width:9em;text-align:right}
+.now .w,.fin li a{font:var(--f);font-stretch:var(--fs,100%);letter-spacing:0}.now .w{font-size:calc(clamp(30px,3.1vw,42px)*var(--tz,1));line-height:1.15}.fin li a{font-size:calc(21px*var(--tz,1))}
 
 /* Ce que je fais */
 .fais{padding:clamp(80px,10vw,150px) var(--g)}
 .fais .in{max-width:1300px;margin:auto}
 .fais>.in>p{font-size:clamp(20px,2vw,25px);line-height:1.45;max-width:42ch;margin:24px 0 54px}
-.fais li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 5vw;align-items:center;border-top:3px solid var(--k);padding:22px 0;min-height:122px}
+.fais li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 5vw;align-items:center;border-top:2px solid var(--k);padding:22px 0;min-height:122px}
 .fais .w{font-size:clamp(34px,5.6vw,80px);line-height:1;white-space:nowrap;font-stretch:100%}
 
 /* Les neuf scènes */
 .sce{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));min-height:560px;overflow:clip;background:var(--b);color:var(--i);display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(20px,4vh,44px) var(--g)}
-.sce h3{font:850 clamp(44px,9.6vw,148px)/.95 Anybody,"Arial Black",sans-serif;letter-spacing:-.035em;white-space:nowrap;font-stretch:125%}
+.sce h3{font:var(--f);font-stretch:var(--fs,100%);font-size:calc(clamp(44px,9.6vw,148px)*var(--tz,1));line-height:1.12;letter-spacing:-.015em;white-space:nowrap}
 .sce .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:5vw;align-items:center}
 .sce .x p{margin:8px 0 24px;max-width:34ch}
 .sce .x b{font-size:22px}
@@ -81,7 +83,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .fin .in{max-width:1300px;margin:auto}
 .fin h2{font-size:clamp(46px,9.2vw,140px);line-height:.92;margin-bottom:26px}.fin p{max-width:44ch;margin-bottom:28px}
 .ct{display:flex;flex-wrap:wrap;gap:12px}
-.fin ul{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:70px;border-top:3px solid var(--k);padding-top:16px}
+.fin ul{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:70px;border-top:2px solid var(--k);padding-top:16px}
 .fin li a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500}
 .fin small{display:block;font-size:15px;margin-top:14px}
 @media(max-width:860px){
@@ -90,7 +92,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
  .hero .t{flex-direction:column;align-items:start}.now{flex-direction:column}.now .w{text-align:center;min-width:0}
  .fais li{grid-template-columns:minmax(0,1fr);padding:20px 0}
  .sce{grid-template-rows:auto auto;align-content:space-evenly}.sce .r{grid-template-columns:minmax(0,1fr);gap:30px}.dev{order:-1;justify-self:start;width:min(100%,66svh)}.tel{width:22%}
- .sce h3{font-size:clamp(30px,10.4vw,90px);font-stretch:112%}.sce .x p{margin:4px 0 18px}
+ .sce h3{font-size:calc(clamp(38px,12.4vw,96px)*var(--tz,1))}.sce .x p{margin:4px 0 18px}
 }
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  .fais .w{animation:et linear both;animation-timeline:view();animation-range:entry 20% cover 48%}
@@ -98,8 +100,8 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
  .dev{animation:mo var(--e) both;animation-timeline:view();animation-range:entry 0% entry 110%}
  .fin h2{animation:et linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 }}
-@keyframes et{from{font-stretch:50%}}
-@keyframes et2{from{font-stretch:50%}}
+@keyframes et{from{font-stretch:75%}}
+@keyframes et2{from{letter-spacing:.09em}}
 @keyframes mo{from{transform:translateY(34%) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -117,7 +119,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 
 <div id="sites"></div>
 </main>
-<section class="fin" id="contact"><div class="in"><h2>À qui le tour ?</h2><p>Votre métier n'est pas dans la liste ? C'est une bonne raison de lui faire un site. Écrivez-moi par mail ou sur Snapchat.</p><div class="ct"><a class="cta" href="mailto:mskwebsite99@gmail.com">mskwebsite99@gmail.com</a><a class="cta" target="_blank" rel="noopener" href="https://www.snapchat.com/add/mskwebsite">Snapchat : mskwebsite</a></div><ul id="li"></ul><small>Les neuf entreprises présentées sont fictives, ce sont des démonstrations.</small></div></section>
+<section class="fin" id="contact"><div class="in"><h2>À qui le tour ?</h2><p>Votre métier n'est pas dans la liste ? C'est une bonne raison de lui faire un site. Écrivez-moi par mail ou sur Snapchat.</p><div class="ct"><a class="cta" href="mailto:contactmskwebsite@gmail.com">contactmskwebsite@gmail.com</a><a class="cta" target="_blank" rel="noopener" href="https://www.snapchat.com/add/mskwebsite">Snapchat : mskwebsite</a></div><ul id="li"></ul><small>Les neuf entreprises présentées sont fictives, ce sont des démonstrations.</small></div></section>
 
 <script>
 {
@@ -125,26 +127,29 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const U={architecte:'architecte/',immobilier:'immobilier/',restaurant:'restaurant/',coiffure:'coiffure/',sport:'sport/',fleuriste:'fleuriste/',bijoux:'bijoux/',barbier:'barber/',automobile:'concessionnaire/'};
 // clé, métier, enseigne, titre, forme, fond, encre, accent, encre sur accent, police, réglages, texte
 const S=[
-['architecte','Architecte','Atelier Mornay','Des maisons dessinées avec la lumière','full','#d8d8d4','#111111','#ffe600','#111','700 1em "Hanken Grotesk"','--z:5.2cqw','Des lamelles verticales changent la photo, et une maquette se monte étage par étage.'],
-['immobilier','Immobilier','Vauclair','Entrez, la visite commence ici','split','#ffffff','#0f1b2d','#1f4bff','#fff','500 1em Outfit','--z:5.8cqw;--br:1cqw','La porte s\'ouvre pendant le défilement et l\'on traverse la villa, pièce après pièce.'],
-['restaurant','Restaurant','Grenat','Une cuisine de marché, servie tard','split','#691329','#ffffff','#ffc4b8','#2e0913','400 1em Gloock','--z:5.6cqw','Les assiettes roulent d\'un plat à l\'autre, on les fait tourner du bout du doigt.'],
-['coiffure','Coiffure','Frange','La coupe qui tient quand vous rentrez chez vous','split','#f2b3ba','#1b1215','#c8202f','#fff','500 1em "Bodoni Moda"','--z:5.2cqw;--br:3cqw','Une paire de ciseaux traverse l\'écran et coupe la photo en deux.'],
-['sport','Sport','Socle','Devenez fort, à votre rythme','full','#0c0c0d','#ffffff','#e3261b','#fff','800 1em Archivo','--z:7cqw;--fs:125%;--ls:-.03em','Le défilement compte les répétitions, et les mots se remplissent de photos.'],
-['fleuriste','Fleuriste','Corolle','Des fleurs qui ont poussé dehors','full','#a9d8c0','#10362a','#b81d56','#fff','400 1em Caprasimo','--z:5.8cqw;--br:3cqw','Une fleur éclot en plein écran et laisse passer les bouquets.'],
-['bijoux','Bijouterie','Séraphe','Des bijoux taillés pour attraper la lumière','split','#ece4f4','#2b1236','#8b2f83','#fff','400 1em Italiana','--z:5.6cqw','Une pierre à seize facettes tourne et renvoie des éclats de vrais bijoux.'],
-['barbier','Barber shop','Balthus','Coupe nette, barbe droite','split','#16308a','#ffffff','#d8232f','#fff','800 1em "Sofia Sans Extra Condensed"','--z:9.4cqw;--br:.8cqw','Les enseignes tournent sans fin, et c\'est vous qui rasez la mousse.'],
-['automobile','Automobile','Altaïr','Choisissez d\'abord la couleur','split','#ff6a24','#17181b','#17181b','#fff','italic 600 1em Kanit','--z:6cqw;--ls:-.025em','La page prend la teinte de la voiture, puis le compteur grimpe sur la route.']];
+['architecte','Architecte','Atelier Mornay','Des maisons dessinées avec la lumière','full','#d8d8d4','#111111','#ffe600','#111','500 1em Jost','--z:5.2cqw','Des lamelles verticales changent la photo, et une maquette se monte étage par étage.'],
+['immobilier','Immobilier','Vauclair','Entrez, la visite commence ici','split','#ffffff','#0f1b2d','#1f4bff','#fff','400 1em Marcellus','--tz:1.06;--z:5.8cqw;--br:1cqw','La porte s\'ouvre pendant le défilement et l\'on traverse la villa, pièce après pièce.'],
+['restaurant','Restaurant','Grenat','Une cuisine de marché, servie tard','split','#691329','#ffffff','#ffc4b8','#2e0913','italic 500 1em "Playfair Display"','--z:5.6cqw','Les assiettes roulent d\'un plat à l\'autre, on les fait tourner du bout du doigt.'],
+['coiffure','Coiffure','Frange','La coupe qui tient quand vous rentrez chez vous','split','#f2b3ba','#1b1215','#c8202f','#fff','400 1em Kalnia','--z:4.6cqw;--br:3cqw','Une paire de ciseaux traverse l\'écran et coupe la photo en deux.'],
+['sport','Sport','Socle','Devenez fort, à votre rythme','full','#0c0c0d','#ffffff','#e3261b','#fff','400 1em Anton','--tz:1.12;--z:8cqw;--ls:0','Le défilement compte les répétitions, et les mots se remplissent de photos.'],
+['fleuriste','Fleuriste','Corolle','Des fleurs qui ont poussé dehors','full','#a9d8c0','#10362a','#b81d56','#fff','400 1em Gabriela','--z:5.8cqw;--br:3cqw','Une fleur éclot en plein écran et laisse passer les bouquets.'],
+['bijoux','Bijouterie','Séraphe','Des bijoux taillés pour attraper la lumière','split','#ece4f4','#2b1236','#8b2f83','#fff','500 1em "Cormorant Upright"','--tz:1.22;--z:6.4cqw','Une pierre à seize facettes tourne et renvoie des éclats de vrais bijoux.'],
+['barbier','Barber shop','Balthus','Coupe nette, barbe droite','split','#16308a','#ffffff','#d8232f','#fff','700 1em "Oleo Script"','--tz:1.06;--z:6.8cqw;--br:.8cqw','Les enseignes tournent sans fin, et c\'est vous qui rasez la mousse.'],
+['automobile','Automobile','Altaïr','Choisissez d\'abord la couleur','split','#ff6a24','#17181b','#17181b','#fff','italic 700 1em Saira','--tz:.92;--z:5cqw;--fs:125%;--ls:-.025em','La page prend la teinte de la voiture, puis le compteur grimpe sur la route.']];
 const vars=s=>`--b:${s[5]};--i:${s[6]};--a:${s[7]};--ai:${s[8]};--f:${s[9].replace(/"/g,"'")};${s[10]}`;
 const cov=(s,lz)=>{const im=`<img src="img/${s[0]}.jpg" alt=""${lz?' loading="lazy"':''}>`;return`<span class="cov ${s[4]} ${s[0]}" style="${vars(s)}">${s[0]=='barbier'?`<span class="p">${im}</span>`:im}<span class="n">${s[2]}</span><span class="h">${s[3]}</span><span class="b"></span></span>`};
 $('sites').innerHTML=S.map(s=>`<section class="sce" style="${vars(s)}"><h3>${s[1]}</h3><div class="r"><div class="x"><b>${s[2]}</b><p>${s[11]}</p><a class="cta" href="${U[s[0]]}">Ouvrir le site</a></div><div class="dev" aria-hidden="true"><div class="o">${cov(s,1)}</div><div class="tel"><img src="img/${s[0]}.jpg" alt="" loading="lazy"><span>${s[3]}</span></div></div></div></section>`).join('');
-$('li').innerHTML=S.map(s=>`<li><a href="${U[s[0]]}">${s[1]}</a></li>`).join('');
+$('li').innerHTML=S.map(s=>`<li><a style="${vars(s)}" href="${U[s[0]]}">${s[1]}</a></li>`).join('');
 
 // Neuf écrans posés en cercle autour du visiteur
+const TEINTE=['#e9e9e4','#dbe5ff','#ffd9d0','#fbd3da','#ffd2cc','#c9eedb','#e6d8f8','#d3ddfb','#ffdcc2'],root=document.documentElement.style;
 const N=S.length,A=360/N,R=$('ring'),sc=$('sc');R.innerHTML=S.map(s=>`<a href="${U[s[0]]}" tabindex="-1" draggable="false">${cov(s)}</a>`).join('');
 const P=[...R.children];let w=0,r=0,rot=0,vel=0,down=null,moved=0,cur=-1,on=true,hold=0;
 const size=()=>{w=P[0].offsetWidth;r=w/2/Math.tan(Math.PI/N)*1.05;P.forEach((p,i)=>p.style.transform=`rotateY(${i*A}deg) translateZ(${-r}px)`);paint()};
-const paint=()=>{R.style.transform=`translateZ(${r}px) rotateY(${rot}deg)`;P.forEach((p,i)=>{let d=((i*A+rot)%360+540)%360-180;p.style.visibility=Math.abs(d)>95?'hidden':'visible'});const k=((Math.round(-rot/A)%N)+N)%N;if(k!=cur){cur=k;$('nw').textContent=S[k][1];$('na').href=U[S[k][0]];$('na').setAttribute('aria-label',`Ouvrir le site ${S[k][1]}`)}};
-size();addEventListener('resize',size);new IntersectionObserver(l=>on=l[0].isIntersecting).observe(sc);
+const paint=()=>{R.style.transform=`translateZ(${r}px) rotateY(${rot}deg)`;P.forEach((p,i)=>{let d=((i*A+rot)%360+540)%360-180;p.style.visibility=Math.abs(d)>95?'hidden':'visible'});const k=((Math.round(-rot/A)%N)+N)%N;if(k!=cur){cur=k;root.setProperty('--t',TEINTE[k]);$('nw').textContent=S[k][1];$('nw').style.cssText=vars(S[k]);$('na').href=U[S[k][0]];$('na').setAttribute('aria-label',`Ouvrir le site ${S[k][1]}`)}};
+size();addEventListener('resize',size);
+// L'en-tête prend la couleur de la scène affichée
+const sc9=[...document.querySelectorAll('.sce')],fin=$('contact'),fa=$('fais');let hk=-2;const head=()=>{let k=-1;if(fin.getBoundingClientRect().top>40)sc9.forEach((s,i)=>{if(s.getBoundingClientRect().top<72)k=i});if(k<0){const f=fa.getBoundingClientRect();if(f.top<40&&f.bottom>40)k=-3}if(k==hk)return;hk=k;root.setProperty('--hb',k>=0?S[k][5]:k==-3?'#fff':'var(--t)');root.setProperty('--hi',k>=0?S[k][6]:'#111214');if(k>=0||scrollY<innerHeight)root.setProperty('--t',TEINTE[k>=0?k:cur])};head();addEventListener('scroll',head,{passive:true});new IntersectionObserver(l=>on=l[0].isIntersecting).observe(sc);
 sc.addEventListener('pointerdown',e=>{down=e.clientX;moved=0;vel=0});
 addEventListener('pointermove',e=>{if(down==null)return;const d=(e.clientX-down)/w*A*.9;down=e.clientX;moved+=Math.abs(d);rot+=d;vel=d;paint()});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(down!=null){down=null;hold=performance.now()+2600}});
@@ -154,6 +159,19 @@ let ls=scrollY;if(!calm){const tick=t=>{const ds=scrollY-ls;ls=scrollY;if(on&&do
 // Les écrans suivent le pointeur
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest?.('.sce');if(s){s.style.setProperty('--ry',((e.clientX/innerWidth-.5)*12).toFixed(2)+'deg');s.style.setProperty('--rx',((.5-e.clientY/innerHeight)*9).toFixed(2)+'deg')}},{passive:true})}
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

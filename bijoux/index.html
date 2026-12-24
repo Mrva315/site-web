@@ -5,14 +5,14 @@
 <title>Séraphe joaillerie</title>
 <meta name="claude:search" content="Site vitrine d'une bijouterie fictive. Une grande pierre taillée tourne et recompose de vraies photos de bijoux en facettes, au choix améthyste, saphir, or ou cornaline. La collection glisse à l'horizontale pendant le défilement, une photo s'ouvre en forme de diamant. Lilas pâle et prune. Joaillerie, jewelry, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light;--l:#ece4f4;--k:#2b1236;--a:#8b2f83;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
-body{margin:0;background:#fff;color:var(--k);font:17px/1.6 Mulish,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.6 "Quattrocento Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Italiana,Didot,"Times New Roman",serif;font-weight:400}
+h1,h2,h3{font-family:"Cormorant Upright",Didot,"Times New Roman",serif;font-weight:500}
 h1,h2{font-size:clamp(40px,5vw,56px);line-height:1.04;text-wrap:balance}
 h3{font-size:29px;line-height:1.15}
 img{display:block;max-width:100%}
@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{background:var(--a);padding:0 40px}
 
 header{position:sticky;top:0;z-index:20;height:var(--hd);background:var(--l);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
-header b{font:400 31px Italiana,Didot,serif;margin-right:auto}
+header b{font:600 34px "Cormorant Upright",Didot,serif;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{color:var(--a)}
 
@@ -63,7 +63,7 @@ header a:hover{color:var(--a)}
 .ate .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .ate .duo div{overflow:clip;height:min(540px,64svh)}.ate .duo div+div{margin-top:70px}
 .ate .duo img{width:100%;height:118%;object-fit:cover}
-.ate dl{margin:30px 0 0}.ate dt{font:400 27px/1.2 Italiana,serif;border-top:1px solid #cdbfd6;padding-top:18px}.ate dd{margin:6px 0 20px}
+.ate dl{margin:30px 0 0}.ate dt{font:600 30px/1.2 "Cormorant Upright",serif;border-top:1px solid #cdbfd6;padding-top:18px}.ate dd{margin:6px 0 20px}
 
 footer{background:var(--k);color:#fff}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
@@ -143,6 +143,19 @@ let last=scrollY;if(!calm){const tick=()=>{if(on){vel=vel*.95+(scrollY-last)*.00
 
 $('rail').innerHTML=[['pendentif','Pendentif Coussin','Une pierre centrale, un halo serré, une chaîne vénitienne.','50% 72%','Pendentif serti sur chaîne argentée'],['perle','Collier Goutte','Une seule perle, portée au plus près de la peau.','50% 55%','Collier fin à perle porté sur une chemise blanche'],['bracelet','Bracelet Dentelle','L\'or ajouré comme une étoffe, ouvert sur le poignet.','50% 50%','Bracelet doré ajouré sur fond rose'],['medaille','Médaille Trois Rangs','Trois chaînes, trois longueurs, à superposer.','50% 60%','Colliers dorés superposés avec médaille'],['saphir','Boucles Géométrie','Des saphirs cernés de pierres claires, façon art déco.','50% 50%','Boucles d\'oreilles à saphirs posées sur une feuille'],['cornaline','Bagues Galet','Des pierres polies, rondes et franches.','55% 70%','Bagues à pierres polies sur un galet'],['col','Chaînes Fines','Deux rangs légers, pour tous les jours.','50% 40%','Chaînes fines portées au cou']].map(p=>`<figure><div class="i"><img src="img/${p[0]}.jpg" alt="${p[4]}" style="--o:${p[3]}" loading="lazy"></div><h3>${p[1]}</h3><p>${p[2]}</p></figure>`).join('');
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>

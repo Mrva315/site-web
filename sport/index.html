@@ -5,15 +5,16 @@
 <title>Socle, salle de sport</title>
 <meta name="claude:search" content="Site vitrine d'une salle de sport fictive. Une série de douze répétitions avance au défilement, chaque répétition change la photo, et de grands mots remplis de photos glissent en sens inverse. Planning par jour, trois formules, séance d'essai. Noir, blanc et rouge. Fitness, gym, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--k:#0c0c0d;--r:#e3261b;--m:#b8b8bd;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--k);color:#fff;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,.x{font-stretch:120%;font-weight:800}
-h1,h2{font-size:clamp(34px,4.6vw,52px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,.x,header b,.mots div,#n{font-family:Anton,Impact,"Arial Narrow",sans-serif}
+h1,h2,.x{font-weight:400}
+h1,h2{font-size:clamp(42px,5.4vw,68px);line-height:1.14;letter-spacing:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,92px);line-height:.92}
 h3{font-size:21px;font-weight:700;line-height:1.25}
 img{display:block;max-width:100%}
@@ -25,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{background:#fff;color:var(--k);transform:translateY(-3px)}
 
 header{position:sticky;top:0;z-index:20;height:64px;background:var(--k);display:flex;align-items:center;gap:28px;padding:0 var(--g)}
-header b{font-size:25px;font-stretch:125%;font-weight:900;letter-spacing:-.04em;margin-right:auto}
+header b{font-size:29px;font-weight:400;letter-spacing:.01em;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 header a:hover{color:#ff6a5f}
 
@@ -39,7 +40,7 @@ header a:hover{color:#ff6a5f}
 
 /* Mots remplis de photos */
 .mots{padding:clamp(40px,6vw,90px) 0;overflow:clip}
-.mots div{font-stretch:125%;font-weight:900;font-size:clamp(84px,18.5vw,300px);line-height:.88;letter-spacing:-.055em;white-space:nowrap;width:max-content;background:var(--i) 50% 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(var(--l,1.15));padding-right:.1em}
+.mots div{font-weight:400;font-size:clamp(112px,23vw,370px);line-height:1.14;letter-spacing:-.01em;white-space:nowrap;width:max-content;background:var(--i) 50% 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(var(--l,1.15));padding-right:.1em}
 
 /* La série : douze répétitions */
 #serie{height:640svh;position:relative}
@@ -48,7 +49,7 @@ header a:hover{color:#ff6a5f}
 .stage img.on{visibility:visible}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0c0c0de6)}
 .hud{position:absolute;z-index:3;inset:auto var(--g) clamp(24px,5vh,52px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,60px);align-items:end}
-#n{font-stretch:125%;font-weight:900;font-size:clamp(150px,30vw,440px);line-height:.72;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+#n{font-weight:400;font-size:clamp(170px,32vw,470px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .hud h2{margin-bottom:10px}.hud p{max-width:40ch}
 .bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:22px}
 .bar i{height:8px;background:#ffffff4d;transition:background .2s}.bar i.on{background:var(--r)}
@@ -60,7 +61,7 @@ header a:hover{color:#ff6a5f}
 .day button:hover{background:#d9d9dd}
 .day button[aria-pressed=true]{background:var(--r);color:#fff}
 .ses{display:grid;grid-template-columns:7em minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:20px 0;border-bottom:2px solid var(--k);position:relative}
-.ses .x{white-space:nowrap;font-size:clamp(23px,2.6vw,34px);line-height:1;letter-spacing:-.03em}
+.ses .x{white-space:nowrap;font-size:clamp(23px,2.6vw,34px);line-height:1.1;letter-spacing:0}
 .ses button{min-height:46px;padding:0 20px;border:2px solid var(--k);background:none;font-weight:700;transition:background .25s,color .25s}
 .ses button:hover,.ses button[aria-pressed=true]{background:var(--k);color:#fff}
 #pmsg{margin-top:20px;min-height:1.6em;font-weight:600}
@@ -78,12 +79,12 @@ header a:hover{color:#ff6a5f}
 .off button{border:0;background:#1d1d20;text-align:left;padding:30px 28px;display:flex;flex-direction:column;gap:16px;min-height:300px;transition:background .3s,transform .5s var(--e)}
 .off button:hover{transform:translateY(-8px)}
 .off button[aria-pressed=true]{background:var(--r)}
-.off .x{white-space:nowrap;font-size:clamp(44px,4.7vw,66px);line-height:.85;letter-spacing:-.06em}
+.off .x{white-space:nowrap;font-size:clamp(44px,4.7vw,66px);line-height:1.1;letter-spacing:0}
 .go{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin-top:26px}.go p{flex:1 1 300px}
 
 footer{background:#fff;color:var(--k)}
 footer .in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
-footer .x{font-weight:900;font-size:clamp(72px,12vw,170px);line-height:.75;letter-spacing:-.06em}
+footer .x{font-size:clamp(92px,14vw,200px);line-height:1;letter-spacing:0}
 footer small{grid-column:1/-1;font-size:15px;border-top:2px solid var(--k);padding-top:18px}
 @media(max-width:760px){
  header{gap:18px}header a.h{display:none}
@@ -161,6 +162,19 @@ const up=()=>{A.forEach((_,i)=>$('a'+i).setAttribute('aria-pressed',i==of));$('m
 A.forEach((_,i)=>$('a'+i).onclick=()=>{of=i;up()});up();
 $('ok').onclick=()=>$('msg').textContent='Ce site est une démonstration : aucune demande n\'est envoyée. Par téléphone : 05 36 49 00 71.';
 }
+</script>
+<script id="toucher">
+// Boutons et petits textes : ils suivent la souris et s'enfoncent à peine sous le pouce
+{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let M=[],cur=null,run=false;
+const btn=t=>{const b=t.closest?.('a,button');if(!b)return null;const w=b.offsetWidth,h=b.offsetHeight;return w>30&&w<340&&h>24&&h<76?b:null};
+const free=()=>{if(cur){cur.tx=cur.ty=0;cur=null;wake()}},wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{M=M.filter(o=>{o.x+=(o.tx-o.x)*.16;o.y+=(o.ty-o.y)*.16;const z=!o.tx&&!o.ty&&Math.abs(o.x)+Math.abs(o.y)<.2;o.e.style.translate=z?'':`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`;return!z});if(M.length)requestAnimationFrame(tick);else run=false};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=btn(e.target);if(!b)return free();if(cur?.e!=b){free();cur=M.find(o=>o.e==b);if(!cur){if(getComputedStyle(b).translate!='none')return;cur={e:b,x:0,y:0};M.push(cur)}}const q=b.getBoundingClientRect();cur.tx=(e.clientX-q.left-q.width/2+cur.x)*.22;cur.ty=(e.clientY-q.top-q.height/2+cur.y)*.3;wake()},{passive:true});
+document.documentElement.addEventListener('pointerleave',free);
+addEventListener('pointerdown',e=>{const b=btn(e.target);if(b)b.animate([{scale:'1'},{scale:'.96',offset:.35},{scale:'1'}],{duration:260,easing:'ease-out'})},{passive:true});
+}}
 </script>
 </body>
 </html>
