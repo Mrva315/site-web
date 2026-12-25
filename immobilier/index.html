@@ -6,10 +6,15 @@
 <meta name="description" content="Montrevel Immobilier : villas, maisons et appartements entre Marseille et Nice. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'une agence immobilière fictive. En défilant, on entre dans une villa : la photo s'agrandit puis chaque pièce s'ouvre comme une porte. On filtre les biens par type et on ouvre une fiche. Blanc, encre et bleu cobalt, grandes photographies. Annonces, real estate, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%2300658a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Montrevel Immobilier, agence à Aix-en-Provence"><meta property="og:description" content="Agence immobilière à Aix-en-Provence. Villas, maisons et appartements entre Marseille et Nice. Vente et estimation."><meta property="og:image" content="https://mrva315.github.io/site-web/immobilier/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/immobilier/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/e/patio-l.webp" fetchpriority="high">
+<link rel="stylesheet" href="../commun/defil.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/villa-d.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap"></noscript><script>var B,els,liste,ongT,apresListe,SEUL=false,FAV;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
+<link rel="stylesheet" href="../commun/film3d.css">
 <style>
 :root{color-scheme:light;--ink:#0f1b2d;--blue:#1f4bff;--soft:#eef1f4;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
 *{box-sizing:border-box;min-width:0}
@@ -131,8 +136,6 @@ footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}fo
 header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
 header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
 .ret2{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
-#ent{position:fixed;inset:0;z-index:99;overflow:hidden;touch-action:none;contain:strict;cursor:pointer}#ent *{box-sizing:border-box}#ent img{max-width:none}#ent i{display:block}#ent .m{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}#ent .f{position:absolute;inset:0}
-#ent .c{position:absolute;inset:0;background:linear-gradient(#0d1c44,#3d4f8e 34%,#c97f77 62%,#f6b566 80%,#ffdf9f)}#ent .o{position:absolute;left:-250px;top:-250px;width:500px;height:500px;border-radius:50%;background:radial-gradient(#fffbe9 0 9%,#ffe39a 14%,#ffc46a99 30%,#ffb35a00 70%)}#ent .m{font:400 100px/1 Marcellus,serif;letter-spacing:-.04em;color:#fff}#ent canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 /* Gestes : réglages du site */
 :root{--g-acc:#1f4bff;--g-encre:#0f1b2d;--g-ray:14px;--g-pan:18px;--g-doux:#eef1f4;--g-pol:'Nunito Sans',sans-serif}
 .por{position:absolute;z-index:3;visibility:hidden;pointer-events:none;box-shadow:0 0 0 var(--ep,20px) #f1ede6,0 0 0 calc(var(--ep,20px) + 5px) #c9c2b6,inset 0 0 0 3px #b9b1a3,inset 0 0 60px #0b142055;clip-path:inset(-60vh -60vw 0 -60vw)}
@@ -141,48 +144,55 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 .rien{grid-column:1/-1;padding:40px 0}.fb:not([hidden]){display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:44px;padding:24px 26px;border-radius:20px;background:var(--soft)}.fb b{font:400 26px Marcellus,serif;margin-right:auto}.fb .g-msg{order:9;flex-basis:100%;margin:0}#seg{max-width:100%}
 .cap,.stage .ttl{bottom:clamp(74px,9vh,96px)}
 @media(max-width:860px){.dr{flex-direction:row;align-items:flex-end;justify-content:space-between;width:100%}#mp{width:118px;order:2}.cap{bottom:72px!important}.stage .ttl{bottom:74px}}@media(max-width:560px){#dots button{width:38px}}
+/*f3*/#film{--f3b:linear-gradient(#f7f9fb,#dfe5ec);--f3e:#0f1b2d;--f3w:#1f4bff;--f3t:35vw;--f3tt:42vw;--f3bas:128px;--f3h:600vh}#film .ph{color:#fff;text-shadow:0 1px 3px #0009,0 2px 22px #000c}
+#film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
+@media(min-width:861px){#film .f3k{bottom:92px}#film .f3t.mi{top:40%;width:26vw}}
+#film .f3m{font-family:Marcellus,Georgia,serif;font-weight:400}#film .f3s::after{transition:background .3s}@media(max-width:860px){#film{--f3v:#eaeff4}}#film:has(.ph.on) .f3s::after{background:linear-gradient(transparent,#0b1424d9)}#film:has(.f3t:nth-of-type(3).on) .f3s::after{height:34%}/*/f3*/
+/*ouverture*/#ouv{--n:5.6;--ot:68px;--of:#d9b98c;--o-f:400 48px/1.08 Marcellus,serif;--o-l:-.02em}.o-l{position:absolute;inset:0}#ouv .mur{position:absolute;inset:0;z-index:21;will-change:transform;--mu:#ddc198;perspective:1500px}#ouv .mur>i{position:absolute}#ouv .m1,#ouv .m2,#ouv .m3,#ouv .m4{background:radial-gradient(60vmax 40vmax at 20% 10%,#f3dfbe80,transparent),radial-gradient(50vmax 50vmax at 90% 80%,#b98f5e59,transparent),#dcc097;background-attachment:local}#ouv .m1{left:-20%;right:-20%;top:-20%;height:calc(20% + var(--y))}#ouv .m2{left:-20%;right:-20%;top:calc(var(--y) + var(--h));bottom:-20%}#ouv .m3{left:-20%;width:calc(20% + var(--x));top:var(--y);height:var(--h)}#ouv .m4{right:-20%;left:calc(var(--x) + var(--w));top:var(--y);height:var(--h)}#ouv .m1,#ouv .m2,#ouv .m3,#ouv .m4{background:#e2c8a1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 .9 0 0 0 -.33'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23a)' opacity='.55'/%3E%3C/svg%3E")}#ouv .li{left:calc(var(--x) - 16px);top:calc(var(--y) - 16px);width:calc(var(--w) + 32px);height:calc(var(--h) + 32px);border:16px solid #efe3cc;box-shadow:0 2px 10px #5a3a1a4d,inset 0 26px 40px -14px #1c1206b3,inset 18px 0 26px -14px #1c120680,inset 0 0 0 9px #f7f4ee,inset 0 0 0 11px #0003}#ouv .ap{left:calc(var(--x) - 34px);top:calc(var(--y) + var(--h) + 14px);width:calc(var(--w) + 68px);height:26px;background:linear-gradient(#f7eedd,#d8c3a0);box-shadow:0 18px 26px #5a3a1a66}#ouv .vl{position:absolute;top:var(--y);height:var(--h);width:calc(var(--w)/2);transform-style:preserve-3d;will-change:transform}#ouv .vl.g{left:var(--x);transform-origin:0 50%}#ouv .vl.d{left:calc(var(--x) + var(--w)/2);transform-origin:100% 50%}#ouv .vl u,#ouv .vl s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:clamp(12px,1.5vw,24px) solid #6f93a8;border-top-color:#83a5b8;border-bottom-color:#587a8e;border-image:none;background:linear-gradient(#6f93a8,#6f93a8) 0 50%/100% clamp(14px,1.7vw,26px) no-repeat,repeating-linear-gradient(#9dbccc 0,#7fa2b5 5px,#5f8296 13px,#365565 17px,#223b48 19px);box-shadow:inset 0 0 0 2px #2c4756,inset 0 0 22px #122a36a6,0 0 2px #14303c}#ouv .vl s{transform:rotateY(180deg);filter:brightness(.86)}#ouv .vl.g u::after,#ouv .vl.d u::before{content:"";position:absolute;width:12px;height:64px;top:46%;border-radius:4px;background:linear-gradient(90deg,#1b1f22,#5d666c,#15181a);box-shadow:3px 5px 6px #0007}#ouv .vl.g u::after{right:-18px}#ouv .vl.d u::before{left:-18px}#ouv .o-t.cl,#ouv .o-h{color:#3a2a18}@media(min-width:861px),(orientation:landscape){#ouv .o-t.cl{font-size:3.5vw;max-width:5.2em;bottom:auto;top:34%}}/*finouverture*/
+/*visite*/
+#visite{position:relative;height:calc(100svh - var(--hd));min-height:560px;background:#0f1b2d;color:#fff;overflow:clip;--so:0;--or:0}
+#vz{isolation:isolate;position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#vz.ti{cursor:grabbing}
+#vz .pi{position:absolute;inset:0;visibility:hidden;will-change:transform,opacity}#vz .pi.ic{visibility:visible}
+#vz .ca{position:absolute;left:50%;top:50%;will-change:transform;--iz:1}#vz .ca img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none;pointer-events:none}#vz .so{opacity:var(--so)}
+#visite::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,#ff9a3c,#ff9a3c00 70%);opacity:var(--or)}
+#visite::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0b1424d9,#0b14248c 24%,#0b142400 46%,#0b142400 60%,#0b1424cc)}
+#vz .pt{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;cursor:pointer;transform:scale(var(--iz))}
+#vz .pt i{position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 2px 12px #0b142466;transition:transform .35s var(--e),background .25s}#vz .pt i::before,#vz .pt i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#0f1b2d;transition:transform .35s var(--e)}#vz .pt i::after{transform:rotate(90deg)}
+#vz .pt:hover i{transform:scale(1.18)}#vz .pt.on i{background:var(--blue)}#vz .pt.on i::before{background:#fff}#vz .pt.on i::after{background:#fff;transform:none}
+#vz .pr{position:absolute;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 20px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:600 17px/1 "Nunito Sans",sans-serif;white-space:nowrap;cursor:pointer;transform:translate(-50%,-50%);transition:opacity .3s,padding .35s var(--e)}#vz .pr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#vz .pr:hover{padding:0 22px 0 26px}#visite.de .pr{opacity:0;pointer-events:none}
+#vz button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+#visite .vt{position:absolute;z-index:2;left:var(--g);top:5vh;max-width:min(620px,90vw);pointer-events:none;transition:opacity .35s}#visite .vt h2{margin:0 0 8px;font-size:clamp(34px,4.6vw,68px);line-height:1.04}#visite .vt p{margin:0;font-size:18px;max-width:34ch}#visite.de .vt{opacity:0}#visite .vt p{transition:opacity .4s}#visite.en .vt p{opacity:0}
+#vfi{position:absolute;z-index:3;left:var(--g);bottom:148px;width:min(400px,calc(100vw - 2*var(--g)));padding:20px 22px;border-radius:14px;background:#fff;color:#0f1b2d;visibility:hidden}#visite.de #vfi{visibility:visible}#vfi b{display:block;font:400 27px/1.15 Marcellus,serif;margin-bottom:6px}#vfi span{font-size:17px;line-height:1.45}
+#visite .vb{position:absolute;z-index:3;left:max(var(--g),204px);right:var(--g);bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;--g-doux:#fff;--g-sur:#fff;color:#0f1b2d}
+#visite .vl{display:flex;align-items:center;gap:16px;color:#fff;font-weight:600;font-size:17px;width:min(400px,38vw)}#visite .vl output{min-width:4.6em;text-align:right}
+#vlu{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:none;cursor:pointer}#vlu::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#cfe6ff,#ffc37a 52%,#3a57a8)}#vlu::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#cfe6ff,#ffc37a 52%,#3a57a8)}#vlu::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px #0b142488}#vlu::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}#vlu:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:9px}
+@media(max-width:860px){#visite .vb{flex-direction:column-reverse;align-items:stretch;left:var(--g);bottom:78px;gap:8px}#vpi .g-ong button{padding:0 13px}#visite .vl{width:auto}#vfi{bottom:206px}}
+@media(max-height:500px){#visite .vt p{display:none}#visite .vb{bottom:14px;flex-direction:row}#vfi{bottom:84px;padding:12px 16px}}
+/*finvisite*/
 </style>
 </head>
 <body>
 <script src="../commun/gestes.js"></script>
-<script id="entree">
-{
-// Entrée animée : jouée à l'ouverture, un toucher ou un défilement l'accélère
-const entrer=o=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(location.hash)return;const N=document.createElement('div');N.id='ent';N.setAttribute('aria-hidden','true');N.style.background=o.fond;document.body.prepend(N);
-if(calm){N.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).finished.then(()=>N.remove(),()=>N.remove());return}
-N.innerHTML=o.html;let np=0;const R=G.relais(N,{cle:'immobilier',couleur:'#fff',svg:'<path class="tr" pathLength="1" d="M28 96V6H72V96Z"/><circle class="tr" pathLength="1" cx="64" cy="54" r="2.5"/>',vers:(W,H,w)=>[0,0,Math.max(W,H)*2.4/w]});window.pause=1/0;let vite=1,t=0,av=0,go=false;const fin=()=>{window.pause=Date.now()+3500;N.remove();o.fin?.()},$=s=>N.querySelector(s),$$=s=>[...N.querySelectorAll(s)];
-for(const e of['pointerdown','wheel','touchmove'])N.addEventListener(e,()=>{vite=5;part()},{passive:true});addEventListener('keydown',()=>vite=5,{once:true});
-const api={N,$,$$,W:0,H:0},taille=()=>{const n=innerWidth+'x'+innerHeight;if(n==api.tl)return;api.tl=n;api.W=N.clientWidth;api.H=N.clientHeight;o.taille?.(api)};
-const pas=()=>{const n=performance.now(),d=Math.min(50,n-av);av=n;taille();if(go)t+=d*vite;if(t>=o.ms)return fin();try{o.paint(t/1000,api)}catch(e){fin();throw e}requestAnimationFrame(pas)};
-const feuille=new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][onload]');if(!l||l.media=='all')return r();l.addEventListener('load',r);l.addEventListener('error',r)}).then(()=>document.fonts?.load(o.police,'Oeé'));
-const part=()=>{if(go)return;go=true;R.va();api.tl=0;av=performance.now()};
-Promise.all([feuille,...$$('img').map((i,j,l)=>i.decode().catch(()=>{}).then(()=>R.pr(++np/l.length)))]).then(part,part);setTimeout(part,2200);
-o.pret?.(api);taille();try{o.paint(0,api)}catch{}av=performance.now();requestAnimationFrame(pas)};
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ln=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),iq=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ou=x=>1-(1-x)**4,en=x=>x*x*x,re=x=>1+2.5*(x-1)**3+1.5*(x-1)**2,me=(a,b,x)=>a+(b-a)*x,al=(i,k=0)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
-const caler=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s+'px';return s};
-// Nuages calculés : bruit doux, bords effilochés, lumière venue du haut
-const nuage=(g,w,h,clair,ombre)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),I=x.createImageData(w,h),R=(a,b)=>al(a+g*57,b),B=(a,b)=>{const i=Math.floor(a),j=Math.floor(b),u=io(a-i),v=io(b-j);return me(me(R(i,j),R(i+1,j),u),me(R(i,j+1),R(i+1,j+1),u),v)},F=(a,b)=>B(a,b)*.5+B(a*2.1,b*2.1)*.27+B(a*4.3,b*4.3)*.14+B(a*8.7,b*8.7)*.09;
-for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=i/w*2-1,v=j/h*2-1,n=F(i/w*5,j/h*3.4),d=1-Math.hypot(u,v*1.05),a=io(cl((n-.62+d*.62)*2.6))*io(cl(d*2.4)),l=cl(.55+(n-F(i/w*5,j/h*3.4-.28))*3.2-v*.25),k=(j*w+i)*4;for(let q=0;q<3;q++)I.data[k+q]=me(ombre[q],clair[q],l);I.data[k+3]=a*255}x.putImageData(I,0,0);return c};
-entrer({ms:4300,fond:'none',police:'400 90px Marcellus',html:'<i class="c"></i><i class="o"></i><b class="m">Montrevel</b><div class="n"></div><img src="img/villa-d.webp" alt="" hidden>',
-pret(a){const T=[0,1,2].map(g=>nuage(g+1,300,190,[255,246,232],[196,150,160]));a.n=Array.from({length:17},(_,i)=>{const e=document.createElement('canvas');e.width=300;e.height=190;e.getContext('2d').drawImage(T[i%3],0,0);a.$('.n').append(e);const s=i%2?1:-1;return{e,x:s*(.12+al(i)*.5),y:(al(i,2)-.35)*.75,z:.9+i*.27,r:i%3?1:-1}}).reverse();a.n.forEach(c=>a.$('.n').append(c.e))},
-taille(a){a.s=caler(a.$('.m'),a.W*.9)},
-paint(t,a){const{W,H}=a,z=3.9*io(ln(t,.1,3.9))+t*.18,f=1-io(ln(t,2.75,3.5)),l=ln(t,0,1.7),U=Math.max(W,H);a.$('.c').style.opacity=f;const o=a.$('.o');o.style.transform=`translate(${W*.5}px,${me(H*.95,H*.44,ou(l))}px) scale(${U/500})`;o.style.opacity=f*cl(l*2);
-for(const c of a.n){const d=c.z-z*.95;if(d<=.06||f<=0&&d>1.2){c.e.style.opacity=0;continue}const s=1/d,w=U*.95*s;c.e.style.opacity=(cl((d-.06)*4)*cl(z*3+.25)*(d>1?me(1,f,.9):1)).toFixed(3);c.e.style.transform=`translate(${(W/2+c.x*U*s-w/2).toFixed(1)}px,${(H/2+c.y*H*s-w*.31).toFixed(1)}px) scale(${(c.r*w/300).toFixed(3)},${(w/300).toFixed(3)})`;c.e.style.transformOrigin=c.r<0?'150px 0':'0 0';if(c.r<0)c.e.style.transform=`translate(${(W/2+c.x*U*s-150).toFixed(1)}px,${(H/2+c.y*H*s-w*.31).toFixed(1)}px) scale(${(-w/300).toFixed(3)},${(w/300).toFixed(3)})`}
-const m=a.$('.m'),p=document.querySelector('.shot .mt')?.getBoundingClientRect(),v=ou(ln(t,.35,1.7)),q=io(ln(t,2.3,3.4)),x=me(W/2,p?p.left+p.width/2:W/2,q),y=me(H*.42,p?p.top+p.height/2:H*.2,q),k=me(.55+.45*v,p?p.width/m.offsetWidth:1,q);m.style.transform=`translate(${x}px,${y+(1-v)*H*.2}px) translate(-50%,-50%) scale(${k})`;m.style.opacity=v*(1-ln(t,3.45,3.8));const g=ln(t,2.7,4.2),st=document.querySelector('.shot');if(st)st.style.transform=g>0&&g<1?`scale(${1.35-.35*ou(g)})`:''},fin(){const s=document.querySelector('.shot');if(s)s.style.transform=''}});
-}
-</script>
-<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#visite">Visiter</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
 
 <main>
+<!--ouv--><section id="ouv" aria-label="Des volets s'ouvrent sur un patio"><div class="o-s"><div class="o-t cl" data-a="-1" data-b="0.2"><p>Ouvrez, il fait beau dehors</p></div><div class="o-t" data-a="0.55" data-b="0.68"><p>Un patio, une piscine, pas de voisins</p></div><div class="o-t" data-a="0.84" data-b="1"><p>Et le soir, on y dîne</p></div><div class="o-h" aria-hidden="true"><span>Défilez pour pousser les volets</span><span>Défilez</span></div></div></section>
+<script src="../commun/defil.js"></script><script src="ouverture.js"></script><!--/ouv-->
 <section id="tour" aria-label="Visite d'une villa">
  <div class="stage" id="stage">
-  <div class="ttl"><h1>Entrez, la visite commence ici</h1><p>Villas, maisons et appartements entre Marseille et Nice, choisis et visités par notre équipe. Faites défiler pour passer la porte.</p><a class="cta" href="#biens">Voir les biens</a></div>
+  <div class="ttl"><h1>On visite avant vous</h1><p>Montrevel, agence à Aix. On vend entre Marseille et Nice, et on refuse les biens qu'on n'aimerait pas habiter.</p><a class="cta" href="#biens">Voir les biens</a></div>
   <div class="cap" id="cap"><div><strong id="c1"></strong><span id="c2"></span></div><div class="dr"><svg id="mp" viewBox="0 0 200 132" aria-hidden="true"><path class="ea" d="M8 84h38v40H8z"/><g><path d="M52 8h76v116H52z"/><path d="M132 8h60v56h-60z"/><path d="M132 68h60v56h-60z"/></g><circle r="8"/></svg><div id="dots"></div></div></div>
  </div>
 </section>
 
+<!--f3--><section class="f3" id="film" aria-label="La clé et la porte, en trois dimensions"><div class="f3s"><b class="f3m" aria-hidden="true">Clés</b><canvas role="img" aria-label="Une clé en laiton entre dans la serrure d'une porte bleue, qui s'ouvre sur un salon"></canvas>
+<div class="f3t mi" data-a=".29" data-b=".5"><h2>Le jour des clés</h2><p>On sera là. En général, il y a une bouteille au frais.</p></div>
+<div class="f3t ph" data-a=".7" data-b=".81"><h2>Ça y est, c'est à vous</h2><p>Le plus dur maintenant, c'est de choisir la peinture.</p></div>
+<div class="f3t mi" data-a=".89" data-b="1"><h2>Il y a quoi derrière ?</h2><p>Choisissez une pièce et rouvrez la porte.</p></div>
+<div class="f3k ga"><div id="fpiece"></div></div></div></section><!--/f3-->
+<!--visite--><section id="visite" aria-label="Visite pièce par pièce"><div id="vz"></div><div class="vt"><h2>Faites le tour</h2><p>Regardez partout, même dans les coins. Et changez l'heure pour voir la maison le soir.</p></div><div id="vfi" role="status"></div><div class="vb"><div id="vpi"></div><label class="vl"><span class="g-lu">Heure de la journée</span><input type="range" id="vlu" min="0" max="100" value="0"><output id="vhe">8 h</output></label></div></section><!--/visite-->
 <section class="band" id="biens"><div class="in">
- <h2>Nos biens en ce moment</h2>
+ <h2>À vendre en ce moment</h2>
  <div class="fil"><div id="seg"></div><div id="sf"></div></div>
  <div id="grid"></div>
  <div class="fb" id="fb" hidden><b id="fn"></b><button class="cta" id="dp">Demander les plans</button><div id="fv"></div></div>
@@ -190,16 +200,16 @@ const m=a.$('.m'),p=document.querySelector('.shot .mt')?.getBoundingClientRect()
 
 <section class="band sell" id="vendre"><div class="in">
  <figure><img src="img/sejour.webp" srcset="img/sejour-800.webp 800w,img/sejour.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="Salon baigné de soleil, fauteuils en cuir et grandes plantes" loading="lazy" decoding="async"></figure>
- <div><h2 class="up">Vendre sans y passer vos soirées</h2>
- <ol><li class="up"><h3>Une estimation argumentée</h3><p>Nous visitons, comparons avec les ventes du quartier et vous remettons un avis écrit sous une semaine.</p></li>
- <li class="up"><h3>De vraies photographies</h3><p>Un reportage à la bonne heure du jour, un plan coté et une visite filmée.</p></li>
- <li class="up"><h3>Des visites triées</h3><p>Nous vérifions le projet et le financement avant d'ouvrir votre porte.</p></li></ol></div>
+ <div><h2 class="up">Vous vendez ?</h2>
+ <ol><li class="up"><h3>On vient voir</h3><p>On regarde ce qui s'est vendu dans la rue et on vous écrit un prix sous une semaine. Un vrai, pas un prix pour vous faire plaisir.</p></li>
+ <li class="up"><h3>On fait de belles photos</h3><p>Au bon moment de la journée, lit fait et vaisselle rangée.</p></li>
+ <li class="up"><h3>On filtre</h3><p>Les curieux du dimanche, on les repère. Seuls viennent ceux qui peuvent acheter.</p></li></ol></div>
 </div></section>
-<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Les horaires de l'agence</h2><p>On vous accueille cours des Platanes, à deux pas de la fontaine.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
+<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Où nous trouver</h2><p>Cours des Platanes, juste après la fontaine.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
 </main>
 
 <footer class="band" id="contact"><div class="in">
- <div><h2>Parlons de votre projet</h2></div>
+ <div><h2>Un café et on en parle</h2></div>
  <div><h3>Agence</h3><p>21, cours des Platanes<br>13100 Aix-en-Provence<br><a href="tel:+33465710018">04 65 71 00 18</a></p></div>
  <div><h3>Horaires</h3><p>Du lundi au samedi<br>de 9 h 30 à 19 h<br><a href="mailto:bonjour@montrevel.example">bonjour@montrevel.example</a></p></div>
  <small>Site de démonstration : l'agence et les biens sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small>
@@ -239,15 +249,15 @@ addEventListener('resize',()=>paint(cur));pol(()=>paint(cur));
 
 // Biens
 B=[
- {i:'palmier',t:'Villa',n:'Villa des Palmes',v:'Antibes',s:240,c:7,d:'Deux étages de terrasses autour d\'une piscine, à l\'abri des regards derrière les palmiers.',x:'Piscine'},
- {i:'blanche',t:'Villa',n:'Villa Calade',v:'Cassis',s:186,c:5,d:'Des volumes blancs posés en escalier, avec une terrasse à chaque niveau.',x:'Piscine et spa'},
- {i:'patio',t:'Villa',n:'Villa Patio',v:'Hyères',s:165,c:5,d:'Un plain-pied dont toutes les pièces regardent le bassin.',x:'Plain-pied'},
- {i:'moderne',t:'Maison',n:'Maison Cobalt',v:'Aix-en-Provence',s:172,c:6,d:'Une maison récente, sobre côté rue, avec un jardin déjà planté.',x:'Jardin'},
- {i:'baie',t:'Appartement',n:'Appartement Horizon',v:'Nice',s:118,c:4,d:'Un angle entièrement vitré, du soleil du matin jusqu\'au soir.',x:'Vue dégagée'},
- {i:'sejour',t:'Appartement',n:'Appartement Longchamp',v:'Marseille',s:104,c:4,d:'Un grand salon plein sud, et assez de murs pour accrocher ce que vous aimez.',x:'Plein sud'},
- {i:'plantes',t:'Appartement',n:'Appartement du Cours',v:'Aix-en-Provence',s:71,c:3,d:'Une pièce claire et calme, avec de vraies étagères pour les livres.',x:'Au calme'},
- {i:'parquet',t:'Appartement',n:'Appartement Préfecture',v:'Marseille',s:78,c:3,d:'Parquet en bon état, larges fenêtres et cuisine séparée.',x:'Parquet'},
- {i:'studio',t:'Appartement',n:'Deux-pièces du Port',v:'Toulon',s:46,c:2,d:'Compact et bien pensé, une porte-fenêtre sur la rue colorée.',x:'Balcon'}];
+ {i:'palmier',t:'Villa',n:'Villa des Palmes',v:'Antibes',s:240,c:7,d:'Grande piscine, et personne ne vous voit derrière les palmiers.',x:'Piscine'},
+ {i:'blanche',t:'Villa',n:'Villa Calade',v:'Cassis',s:186,c:5,d:'Une terrasse à chaque étage. Celle du haut voit la mer.',x:'Piscine et spa'},
+ {i:'patio',t:'Villa',n:'Villa Patio',v:'Hyères',s:165,c:5,d:'Tout est de plain-pied. De la chambre à l\'eau, il y a huit pas.',x:'Plain-pied'},
+ {i:'moderne',t:'Maison',n:'Maison Cobalt',v:'Aix-en-Provence',s:172,c:6,d:'Récente et bien isolée. Le jardin est déjà planté, il n\'y a rien à faire.',x:'Jardin'},
+ {i:'baie',t:'Appartement',n:'Appartement Horizon',v:'Nice',s:118,c:4,d:'Dernier étage, en angle. On a du soleil toute la journée.',x:'Vue dégagée'},
+ {i:'sejour',t:'Appartement',n:'Appartement Longchamp',v:'Marseille',s:104,c:4,d:'Le salon est plein sud et la rue est calme.',x:'Plein sud'},
+ {i:'plantes',t:'Appartement',n:'Appartement du Cours',v:'Aix-en-Provence',s:71,c:3,d:'Idéal si vous avez beaucoup de livres.',x:'Au calme'},
+ {i:'parquet',t:'Appartement',n:'Appartement Préfecture',v:'Marseille',s:78,c:3,d:'Le parquet est d\'origine et il ne grince presque pas.',x:'Parquet'},
+ {i:'studio',t:'Appartement',n:'Deux-pièces du Port',v:'Toulon',s:46,c:2,d:'Petit, mais tout rentre. Le port est au bout de la rue.',x:'Balcon'}];
 let type='Tous';const types=[['Tous','Tous'],['Villa','Villas'],['Maison','Maisons'],['Appartement','Appartements']];
 FAV=G.garde('immo',[]);els=new Map(B.map(b=>{const e=document.createElement('button');e.className='card';e.innerHTML=`<span class="im"><img src="img/${b.i}.webp" srcset="img/${b.i}-800.webp 800w,img/${b.i}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="${b.n}" loading="lazy" decoding="async"><span class="go">Voir la fiche</span></span><span class="tx"><b>${b.n}</b><small>${b.v}, ${b.c} pièces, ${b.s} m²</small></span>`;e.onclick=()=>open(b);const w=document.createElement('div');w.className='cw';w.style.viewTransitionName='b-'+b.i;w.append(e);w.insertAdjacentHTML('beforeend',`<button type="button" class="co" data-i="${b.i}" aria-pressed="false" aria-label="Garder ${b.n} dans mes favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.6 3 12 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 3.2-2 6.8-9 11.7Z"/></svg></button>`);return[b,w]}));
 let sig='';const list=anim=>{const L=B.filter(b=>(type=='Tous'||b.t==type)&&(!SEUL||FAV.v.includes(b.i))),k=L.map(b=>b.i).join()+SEUL;if(k==sig)return;sig=k;const put=()=>{if(L.length)$('grid').replaceChildren(...L.map(b=>els.get(b)));else $('grid').innerHTML='<p class="rien">Aucun favori ici pour le moment. Touchez le cœur sur un bien pour le garder.</p>';apresListe?.()};if(anim&&!calm&&document.startViewTransition)document.startViewTransition(put).ready.catch(()=>{});else put()};
@@ -291,5 +301,7 @@ apresListe=()=>{peint();relire()};const relire=G.incline('#grid .im')||(()=>{});
 G.tete({texte:'Ville, type ou pièces',exemple:'Marseille',chercher:()=>B.map(b=>({t:b.n,s:`${b.v}, ${b.c} pièces, ${b.s} m²`,m:b.t+' '+b.x+' '+b.d,fait:()=>{SEUL=false;iv.met(false);ongT.va(0,1);liste(0)},el:()=>els.get(b)}))});
 }
 </script>
+<script src="visite.js"></script>
+<script type="module" src="porte.js"></script>
 </body>
 </html>

@@ -6,10 +6,16 @@
 <meta name="description" content="Delorme &amp; Vasseur, atelier d'architecture : maisons neuves, extensions et rénovations. Site de démonstration.">
 <meta name="claude:search" content="Site vitrine d'un atelier d'architecture fictif. Des photographies de maisons se composent par lames verticales sur le premier écran. Galerie de projets en photo, maquette dont on fait tourner le soleil, méthode étage par étage, contact. Style blanc, béton et noir, très épuré. Portfolio, landing page, showcase.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%220%22%20fill%3D%22%231f2a44%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ED%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Delorme &amp; Vasseur, architectes à Nantes"><meta property="og:description" content="Architectes à Nantes. Maisons neuves, extensions et rénovations, dessinées à la main et suivies sur le chantier."><meta property="og:image" content="https://mrva315.github.io/site-web/architecte/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/architecte/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/e/plan-p.webp" fetchpriority="high" media="(orientation:portrait)">
+<link rel="preload" as="image" href="img/e/plan-l.webp" fetchpriority="high" media="(orientation:landscape)">
+<link rel="stylesheet" href="../commun/defil.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/plan.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"></noscript><script>var projs,COT=true,redessine;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
+<link rel="stylesheet" href="../commun/film3d.css">
 <style>
 :root{color-scheme:light;--b:#d8d8d4;--k:#141413;--y:#ffe600;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
@@ -149,8 +155,6 @@ footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}fo
 header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
 header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
 .ret2{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
-#ent{position:fixed;inset:0;z-index:99;overflow:hidden;touch-action:none;contain:strict;cursor:pointer}#ent *{box-sizing:border-box}#ent img{max-width:none}#ent i{display:block}#ent .m{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}#ent .f{position:absolute;inset:0}
-#ent .f{background:#141413}#ent .s{position:absolute;inset:0;perspective:1100px}#ent .g{position:absolute;inset:0;transform-style:preserve-3d}#ent .g i{position:absolute;will-change:transform;backface-visibility:visible}#ent .m{left:50%;top:50%;translate:-50% -50%;font:500 100px/1 Jost,sans-serif;letter-spacing:-.04em;color:#fff;perspective:1100px;display:flex}#ent .m span{display:block;will-change:transform}
 header a.ret{background:none}/* Gestes : réglages du site */
 :root{--g-acc:#141413;--g-sur:#fff;--g-encre:#141413;--g-ray:0px;--g-pan:0px;--g-doux:#e9e9e6;--g-pol:Jost,sans-serif}
 #lum{position:absolute;inset:0;z-index:1;pointer-events:none}#lum::before,#lum::after{content:"";position:absolute;inset:0;background:#9cc3ff;opacity:var(--ma,.16)}#lum::after{background:linear-gradient(#ffb457,#ff7a1a);opacity:var(--so,0)}
@@ -163,61 +167,42 @@ header a.ret{background:none}/* Gestes : réglages du site */
 .sb:not([hidden]){display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:28px var(--g) 0;padding-top:24px;border-top:2px solid var(--k)}.sb p{flex:1 1 260px}.sb .g-msg{order:9;flex-basis:100%;margin:0}.sb b{font-weight:500}#cotes{margin-top:8px}
 @media(max-width:760px){#lx{top:54px;translate:none;right:24px;left:24px;display:flex;justify-content:space-between;gap:6px;font-size:15px}#lx li{padding:0 0 8px}#lx li::after{top:auto;bottom:0;width:100%}#scn .cp{left:26px;right:26px;bottom:74px}.nav{display:none}}
 @media(max-width:760px){#scn .cp{bottom:84px}}@media(min-width:761px){#scn .cp{bottom:clamp(84px,11vh,110px)}}
+/*f3*/#film{--f3b:#d8d8d4;--f3e:#141413;--f3w:#ffe600;--f3t:25vw;--f3tt:26vw;--f3bas:190px;--f3h:560vh}#film .f3t{transition:opacity .35s,transform .5s,color .3s}#film .f3k{color:var(--f3e)}
+#film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
+@media(min-width:861px){#film .f3k{bottom:88px}#film .f3t{top:36%;width:27vw}}/*/f3*/
+/*ouverture*/#ouv{--n:6.4;--ot:64px;--of:#0d0d0c;--o-f:500 48px/1.06 Jost,sans-serif;--o-l:-.03em}.o-l{position:absolute;inset:0}#ouv .br{position:absolute;inset:0;perspective:1700px}#ouv .lo{position:absolute;top:0;bottom:0;perspective:1700px}#ouv .fa{position:absolute;inset:0 -.6px;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-repeat:no-repeat}#ouv .fa i{position:absolute;inset:0;background:#000;will-change:opacity}#ouv .o-t{max-width:min(13em,88vw)}/*finouverture*/
 </style>
 </head>
 <body>
 <script src="../commun/gestes.js"></script>
-<script id="entree">
-{
-// Entrée animée : jouée à l'ouverture, un toucher ou un défilement l'accélère
-const entrer=o=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(location.hash)return;const N=document.createElement('div');N.id='ent';N.setAttribute('aria-hidden','true');N.style.background=o.fond;document.body.prepend(N);
-if(calm){N.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).finished.then(()=>N.remove(),()=>N.remove());return}
-N.innerHTML=o.html;let np=0;const R=G.relais(N,{cle:'architecte',couleur:'#141413',svg:'<path class="tr" pathLength="1" d="M4 88H96M12 88V48L50 16 88 48V88M34 88V58H54V88M64 58H78V72H64Z"/>',vers:(W,H,w)=>[0,0,Math.min(W,H)*1.1/w]});window.pause=1/0;let vite=1,t=0,av=0,go=false;const fin=()=>{window.pause=Date.now()+3500;N.remove();o.fin?.()},$=s=>N.querySelector(s),$$=s=>[...N.querySelectorAll(s)];
-for(const e of['pointerdown','wheel','touchmove'])N.addEventListener(e,()=>{vite=5;part()},{passive:true});addEventListener('keydown',()=>vite=5,{once:true});
-const api={N,$,$$,W:0,H:0},taille=()=>{const n=innerWidth+'x'+innerHeight;if(n==api.tl)return;api.tl=n;api.W=N.clientWidth;api.H=N.clientHeight;o.taille?.(api)};
-const pas=()=>{const n=performance.now(),d=Math.min(50,n-av);av=n;taille();if(go)t+=d*vite;if(t>=o.ms)return fin();try{o.paint(t/1000,api)}catch(e){fin();throw e}requestAnimationFrame(pas)};
-const feuille=new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][onload]');if(!l||l.media=='all')return r();l.addEventListener('load',r);l.addEventListener('error',r)}).then(()=>document.fonts?.load(o.police,'Oeé'));
-const part=()=>{if(go)return;go=true;R.va();api.tl=0;av=performance.now()};
-Promise.all([feuille,...$$('img').map((i,j,l)=>i.decode().catch(()=>{}).then(()=>R.pr(++np/l.length)))]).then(part,part);setTimeout(part,2200);
-o.pret?.(api);taille();try{o.paint(0,api)}catch{}av=performance.now();requestAnimationFrame(pas)};
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ln=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),iq=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ou=x=>1-(1-x)**4,en=x=>x*x*x,re=x=>1+2.5*(x-1)**3+1.5*(x-1)**2,me=(a,b,x)=>a+(b-a)*x,al=(i,k=0)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
-const caler=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s+'px';return s};
-entrer({ms:4100,fond:'none',police:'500 90px Jost',html:'<i class="f"></i><div class="s"><div class="g"></div></div><b class="m">'+[...'Delorme'].map(c=>`<span>${c}</span>`).join('')+'</b><img src="img/soir.webp" alt="" hidden>',
-taille(a){const{W,H}=a,c=W>H?7:4,r=W>H?4:7,k=Math.max(W/2000,H/1333),w=2000*k,h=1333*k;a.g=[];const G=a.$('.g');G.innerHTML='';for(let y=0;y<r;y++)for(let x=0;x<c;x++){const e=document.createElement('i'),i=y*c+x;e.style.cssText=`left:${x*W/c}px;top:${y*H/r}px;width:${W/c+1}px;height:${H/r+1}px;background:url(img/soir.webp) ${(W-w)/2-x*W/c}px ${(H-h)/2-y*H/r}px/${w}px ${h}px`;G.append(e);a.g.push({e,x:(x+.5)/c*2-1,y:(y+.5)/r*2-1,i})}a.b=a.$$('.m span');a.s=caler(a.$('.m'),W*(W>H?.8:.92))},
-paint(t,a){const{W,H}=a;a.$('.f').style.opacity=1-ln(t,2.75,3.3);a.$('.s').style.transform=`scale(${1+.16*io(ln(t,.4,3))})`;
-for(const{e,x,y,i}of a.g){const d=al(i)*.6,p=ou(ln(t,-.3+d,1.2+d)),q=1-p,o=en(ln(t,2.6+al(i,2)*.4,3.55+al(i,2)*.5));e.style.transform=`translate3d(${((x*.9+(al(i,3)-.5)*1.4)*W*q+x*o*W*.8).toFixed(1)}px,${((y*.8+(al(i,4)-.5)*1.6)*H*q+y*o*H*.8).toFixed(1)}px,${((al(i,5)*1500-1100)*q+o*700).toFixed(1)}px) rotateX(${((al(i,6)-.5)*300*q+y*o*100).toFixed(1)}deg) rotateY(${((al(i,7)-.5)*340*q-x*o*120).toFixed(1)}deg)`;e.style.opacity=cl(p*2.2)*(1-ln(o,.45,1))}
-const v=ou(ln(t,.9,1.9)),z=en(ln(t,1.9,3.05));a.b.forEach((s,i)=>{const j=i-3;s.style.transform=`translate3d(${(j*(1-v)*W*.16+j*z*W*.16).toFixed(1)}px,${(H*.12*(1-v)).toFixed(1)}px,${((1-v)*-900+z*1050).toFixed(1)}px) rotateY(${((1-v)*j*-22).toFixed(1)}deg)`;s.style.opacity=cl(v*1.6)*(1-ln(z,.62,.95))})}});
-}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Delorme &amp; Vasseur</b><a href="#proj">Projets</a><a href="#methode">Méthode</a><a class="h" href="#services">Missions</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a><i id="bar"></i></header>
 
 <main>
-<section id="entrer" aria-label="Du dessin à la maison"><div id="scn">
- <div id="lum" aria-hidden="true"></div><svg id="vis" aria-hidden="true"><path class="om"/><path class="eq"/><path class="om co"/><path class="cl"/></svg>
- <ol id="lx"><li>Plan</li><li>Façade</li><li>Séjour</li><li>Terrasse</li></ol>
- <div class="cp on"><h1>Des maisons dessinées avec la lumière</h1><p>Atelier d'architecture à Nantes. Nous concevons des maisons, des extensions et de petits équipements, de l'esquisse à la remise des clés.</p></div>
- <div class="cp"><p class="g">Le trait devient une maison</p><p>La maison du Grand Chêne, 168 m² posés sous un arbre.</p></div>
- <div class="cp"><p class="g">La maison, une pièce</p><p>Un séjour traversé par le jour, du matin au soir.</p></div>
- <div class="cp"><p class="g">Et la pièce, une terrasse</p><p>De l'intérieur, on ne sait plus où commence le dehors.</p></div>
-</div></section>
+<!--ouv--><section id="ouv" aria-label="Des lames qui tournent et montrent quatre photos de nos maisons"><div class="o-s"><div class="o-o"></div><div class="o-t" data-a="-1" data-b="0.14"><h1>On dessine des maisons où il fait clair</h1><small>Delorme &amp; Vasseur, architectes à Nantes. Du neuf, des extensions, des rénovations.</small></div><div class="o-t" data-a="0.33" data-b="0.45"><p>La maison du Grand Chêne</p><small>168 m² à Orvault. Les clients ne voulaient pas couper l'arbre, on a dessiné autour.</small></div><div class="o-t" data-a="0.61" data-b="0.73"><p>Le séjour</p><small>Le soleil entre le matin par la cuisine et le soir par le jardin.</small></div><div class="o-t" data-a="0.89" data-b="1"><p>La terrasse</p><small>L'été, tout s'ouvre et on mange dehors.</small></div><div class="o-h" aria-hidden="true"><span>Défilez, les lames tournent</span><span>Défilez</span></div></div></section>
+<script src="../commun/defil.js"></script><script src="ouverture.js"></script><!--/ouv-->
 <section class="open">
  <div class="frame" id="frame" ></div>
- <div class="plane"><h2>Trois maisons, trois façons d'attraper le jour</h2><p>Un arbre, une rue étroite, un salon trop sombre : chaque projet répond à un lieu.</p></div>
+ <div class="plane"><h2>Trois maisons qu'on a livrées</h2><p>Aucune ne ressemble aux deux autres, et c'est normal : les terrains non plus.</p></div>
  <div class="pick" id="pick" role="group" aria-label="Choisir une photographie"></div>
 </section>
 <section class="band intro"><div class="in">
- <h2 class="up">Chaque projet commence par une course du soleil</h2>
- <div class="up"><p>Avant de tracer un mur, nous relevons où la lumière entre en décembre, où elle brûle en juillet, et ce que le voisin voit. Le plan vient ensuite, souvent plus simple que prévu.</p><p>L'atelier travaille en petite équipe. La personne qui dessine votre maison est aussi celle qui suit le chantier.</p></div>
+ <h2 class="up">On vient d'abord regarder le soleil chez vous</h2>
+ <div class="up"><p>La première fois, on ne dessine rien. On fait le tour du terrain, on note où ça tape l'été et ce que le voisin voit depuis sa fenêtre.</p><p>On est cinq à l'atelier. Celui ou celle qui dessine votre maison sera aussi sur le chantier avec vous.</p></div>
 </div></section>
 
+<!--f3--><section class="f3" id="film" aria-label="La maquette, en trois dimensions"><div class="f3s"><b class="f3m" aria-hidden="true">Volume</b><canvas role="img" aria-label="La maquette d'une maison s'ouvre étage par étage, puis s'allume à la nuit"></canvas>
+<div class="f3t mi" data-a=".22" data-b=".42"><h2>Votre maison en pièces détachées</h2><p>C'est plus facile à comprendre qu'un plan, et on peut encore tout changer.</p></div>
+<div class="f3t mi" data-a=".52" data-b=".7"><h2>Vu du dessus</h2><p>La plupart des gens commencent par chercher où ira la table.</p></div>
+<div class="f3t mi" data-a=".87" data-b="1"><h2>Et la nuit, ça donne quoi ?</h2><p>Tournez la maquette, enlevez le toit, allumez les lampes.</p></div>
+<div class="f3k ga"><div id="ftoit"></div><div id="fnuit"></div></div></div></section><!--/f3-->
 <section class="band" id="proj" >
- <div class="ph"><h2>Projets choisis</h2><div id="ty"></div><div class="nav"><button id="prev" aria-label="Projet précédent">←</button><button id="next" aria-label="Projet suivant">→</button></div></div>
+ <div class="ph"><h2>Nos derniers projets</h2><div id="ty"></div><div class="nav"><button id="prev" aria-label="Projet précédent">←</button><button id="next" aria-label="Projet suivant">→</button></div></div>
  <div id="rp"><div id="rail" tabindex="0" aria-label="Galerie de projets"></div></div>
- <div class="sb" id="sb" hidden><p>Ma sélection : <b id="sn"></b></p><button class="cta" id="etu">Demander une étude</button><div id="sv"></div></div>
+ <div class="sb" id="sb" hidden><p>Vos coups de cœur : <b id="sn"></b></p><button class="cta" id="etu">Demander une étude</button><div id="sv"></div></div>
 </section>
 <section class="hero" id="soleil">
  <div class="t">
-  <div><h2>La maquette, avant le chantier</h2><p>Chaque projet passe par une maquette. Déplacez le curseur : les ombres suivent l'heure, et le soir les fenêtres s'allument.</p></div>
+  <div><h2>On fabrique toujours une maquette</h2><p>En carton, à la main. Celle-ci, vous pouvez la mettre à l'heure que vous voulez.</p></div>
   <div class="sun"><label for="hour"><span>Faites tourner le soleil</span><output id="out" for="hour">9 h 00</output></label><input id="hour" type="range" min="7" max="21" step="0.05" value="9"><div id="cotes"></div></div>
  </div>
  <div id="house"></div>
@@ -227,31 +212,31 @@ const v=ou(ln(t,.9,1.9)),z=en(ln(t,1.9,3.05));a.b.forEach((s,i)=>{const j=i-3;s.
 
 
 
-<div class="mt" id="methode"><div class="in"><h2>Une maison, étage par étage</h2></div></div>
+<div class="mt" id="methode"><div class="in"><h2>Comment ça se passe avec nous</h2></div></div>
 <section class="band meth"><div class="in">
  <div id="steps">
-  <div class="step on"><h3>Lire le terrain</h3><p>Relevé, orientation, vues, règles d'urbanisme. Vous recevez une étude de faisabilité claire.</p></div>
-  <div class="step"><h3>Poser les volumes</h3><p>Deux ou trois scénarios en maquette blanche. On compare, on déplace, on retire. Le permis de construire part de la version retenue.</p></div>
-  <div class="step"><h3>Ouvrir et détailler</h3><p>Chaque niveau est dessiné séparément : structure, menuiseries, réseaux, mobilier. Les entreprises chiffrent sur des plans complets.</p></div>
-  <div class="step"><h3>Bâtir</h3><p>Une visite de chantier par semaine et un compte rendu écrit le lendemain, jusqu'au premier soir où les fenêtres s'allument.</p></div>
+  <div class="step on"><h3>On visite</h3><p>On mesure le terrain et on épluche les règles d'urbanisme. Vous saurez vite ce qui est faisable.</p></div>
+  <div class="step"><h3>On essaie</h3><p>On arrive avec deux ou trois idées en carton. Vous gardez celle qui vous plaît, et on dépose le permis.</p></div>
+  <div class="step"><h3>On précise</h3><p>Les prises, les fenêtres, l'évier. Les artisans font leur devis sur des plans complets, ça évite les surprises.</p></div>
+  <div class="step"><h3>On construit</h3><p>On passe sur le chantier une fois par semaine et on vous écrit le lendemain où ça en est.</p></div>
  </div>
  <div class="fig" id="ex"></div>
 </div></section>
 
 <section class="band" id="services"><div class="in srv">
- <div><h2 class="up">Ce que nous prenons en charge</h2><figure><img src="img/plan.webp" alt="Deux mains tracent un plan au crayon sur une table" loading="lazy" decoding="async"></figure></div>
+ <div><h2 class="up">Ce qu'on sait faire</h2><figure><img src="img/plan.webp" alt="Deux mains tracent un plan au crayon sur une table" loading="lazy" decoding="async"></figure></div>
  <ul>
-  <li><h3>Maison neuve</h3><p>Mission complète, du terrain à la réception des travaux.</p></li>
-  <li><h3>Extension et surélévation</h3><p>Gagner une pièce ou un étage sans perdre le jardin.</p></li>
-  <li><h3>Rénovation</h3><p>Isolation, redistribution des pièces, reprise de structure.</p></li>
-  <li><h3>Petits équipements</h3><p>Ateliers, crèches, salles communales et lieux de travail.</p></li>
+  <li><h3>Maison neuve</h3><p>On s'occupe de tout, jusqu'à la remise des clés.</p></li>
+  <li><h3>Extension et surélévation</h3><p>Une pièce en plus, ou un étage si le jardin est petit.</p></li>
+  <li><h3>Rénovation</h3><p>Isoler, ouvrir un mur, refaire ce qui est fatigué.</p></li>
+  <li><h3>Petits équipements</h3><p>Une crèche, un atelier, une salle des fêtes.</p></li>
  </ul>
 </div></section>
-<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Les horaires de l'atelier</h2><p>Passez voir les maquettes, elles sont en vitrine.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
+<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>L'atelier est ouvert</h2><p>Les maquettes sont en vitrine, on les voit même le dimanche.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
 </main>
 
 <footer class="band" id="contact"><div class="in">
- <div><h2>Vous avez un terrain, ou une maison à transformer ?</h2><a class="big" href="mailto:bonjour@delorme-vasseur.example">bonjour@delorme-vasseur.example</a></div>
+ <div><h2>Vous avez un projet ? Écrivez-nous.</h2><a class="big" href="mailto:bonjour@delorme-vasseur.example">bonjour@delorme-vasseur.example</a></div>
  <div><h3>Atelier</h3><p>8, quai des Tanneurs<br>44000 Nantes<br><a href="tel:+33261910008">02 61 91 00 08</a></p></div>
  <div><h3>Horaires</h3><p>Du lundi au vendredi<br>de 9 h à 18 h</p></div>
  <small>Site de démonstration : l'atelier, l'adresse et les projets sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small>
@@ -308,10 +293,10 @@ const house={alt:'Maquette blanche d\'une maison à deux niveaux avec bassin et 
  {p:[7,2.8,5.22],s:[1.1,1.1,.8],l:3},
  {p:[12.6,10],r:1,h:2.3},{p:[10.6,11.6],r:.7,h:1.6}]};
 projs=[
- ['bois','820px','Maison Bardage','Maison neuve, 142 m²','Des planches brutes côté rue, de grandes baies côté jardin.','Maison en bois et métal noir entourée de jeunes plantations'],
- ['facade','420px','Façade plissée','Surélévation, 64 m²','Un étage de métal sombre au-dessus d\'un rez-de-chaussée tout en bois.','Façade de métal sombre éclairée de l\'intérieur, la nuit'],
- ['soir','820px','Maison du Grand Chêne','Maison neuve, 168 m²','Une longue pièce vitrée posée sous un arbre que personne n\'a voulu couper.','Maison basse vitrée, allumée à la tombée du jour sous un grand arbre'],
- ['sejour','820px','Séjour traversant','Rénovation, 96 m²','L\'escalier ajouré laisse passer la lumière d\'une façade à l\'autre.','Grand séjour clair avec un escalier en bois ajouré']];
+ ['bois','820px','Maison Bardage','Maison neuve, 142 m²','Fermée sur la rue, grande ouverte sur le jardin.','Maison en bois et métal noir entourée de jeunes plantations'],
+ ['facade','420px','Façade plissée','Surélévation, 64 m²','Du métal en haut, du bois en bas. Le voisin a fini par s\'y faire.','Façade de métal sombre éclairée de l\'intérieur, la nuit'],
+ ['soir','820px','Maison du Grand Chêne','Maison neuve, 168 m²','L\'arbre a cent vingt ans. Il était là avant nous.','Maison basse vitrée, allumée à la tombée du jour sous un grand arbre'],
+ ['sejour','820px','Séjour traversant','Rénovation, 96 m²','On a remplacé l\'escalier en béton, et le salon a gagné deux heures de jour.','Grand séjour clair avec un escalier en bois ajouré']];
 $('rail').innerHTML=projs.map(p=>`<article style="--w:${p[1]}"><figure><img src="img/${p[0]}.webp" srcset="img/${p[0]}-800.webp 800w,img/${p[0]}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="${p[5]}" loading="lazy" decoding="async"></figure><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p><button type="button" class="gd" aria-pressed="false">Garder ce projet</button></article>`).join('');
 const cards=[...$('rail').children],par=()=>cards.forEach(c=>{const r=c.getBoundingClientRect(),k=cl((r.left+r.width/2)/innerWidth-.5,-1,1);c.querySelector('img').style.transform=calm?'':`translateX(${(-k*9).toFixed(2)}%)`});
 $('rail').addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
@@ -361,22 +346,7 @@ const pin=(sec,st,fn)=>{let c=0,vu=false,run=false;const g=()=>cl(((parseFloat(g
 const par=el=>{if(calm)return;let x=0,y=0,X=0,Y=0,run=false,vu=false,m=-1e9;const t=n=>{if(!vu){run=false;return}if(n-m>2500){X=Math.sin(n/2300)*.85;Y=Math.cos(n/3100)*.8}x+=(X-x)*.05;y+=(Y-y)*.05;el.style.setProperty('--px',x.toFixed(3));el.style.setProperty('--py',y.toFixed(3));requestAnimationFrame(t)};new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!run){run=true;requestAnimationFrame(t)}}).observe(el);el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;m=performance.now();const b=el.getBoundingClientRect();X=(e.clientX-b.left)/b.width*2-1;Y=(e.clientY-b.top)/b.height*2-1},{passive:true})};
 // Taille d'un mot pour qu'il occupe une largeur donnée
 const fit=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidth*100,h);e.style.fontSize=s.toFixed(1)+'px';return s};
-// Zoom continu : chaque photo contient la suivante, posée exactement dans une fenêtre
-const Z=[['plan',1800/1013,[.28,.47,.6,.7],'Deux mains tracent un plan au crayon'],['soir',1.5,[.565,.545,.755,.735],'Maison basse vitrée, allumée à la tombée du jour'],['sejour',1.5,[.385,.42,.51,.6],'Grand séjour clair avec un escalier en bois'],['terrasse',1400/933,null,'Terrasse derrière de grandes baies vitrées']];
-const E=Z.map((z,i)=>{const d=document.createElement('div');d.className='z';d.innerHTML=`<img src="img/${z[0]}.webp" alt="${z[3]}"${i?'':' fetchpriority="high"'}>`;$('scn').insertBefore(d,$('scn').firstElementChild.classList.contains('z')?$('scn').querySelector('.cp'):$('scn').firstElementChild);return d}),C=[...$('scn').querySelectorAll('.cp')];
-let W=0,H=0,G=[];const VI=[...document.querySelectorAll('#vis path')],LX=[...$('lx').children],LU=$('lum');
-const size=()=>{W=$('scn').offsetWidth;H=$('scn').offsetHeight;G=Z.map((z,i)=>{const bw=Math.max(W,H*z[1]),bh=bw/z[1],t=z[2],cx=t?(t[0]+t[2])/2:.5,cy=t?(t[1]+t[3])/2:.5,x=cl(W/2-cx*bw,W-bw,0),y=cl(H/2-cy*bh,H-bh,0);E[i].firstChild.style.cssText=`left:${x}px;top:${y}px;width:${bw}px;height:${bh}px`;if(!t)return null;
- const b=y+t[1]*bh,w=Math.min((t[2]-t[0])*bw,W*.62),h=(t[3]-t[1])*bh,k=Math.max(w/W,h/H),x0=x+cx*bw-W*k/2,y0=b+h/2-H*k/2;return{k,x0,y0,ix:(1-w/(W*k))/2,iy:(1-h/(H*k))/2}})};
-const SG=[[.05,.32],[.38,.64],[.70,.95]];
-const paint=p=>{if(W!=$('scn').offsetWidth||H!=$('scn').offsetHeight)size();let i=SG.findIndex(s=>p<s[1]);if(i<0)i=2;const q=calm?+(p>(SG[i][0]+SG[i][1])/2):sm(p,...SG[i]),g=G[i],S=1/g.k,s=Math.pow(S,q),fx=g.x0*S/(S-1),fy=g.y0*S/(S-1),tx=fx*(1-s),ty=fy*(1-s);
- E.forEach((e,j)=>e.style.visibility=j==i||j==i+1&&q>.01?'visible':'hidden');E[i].style.transform=`translate(${tx}px,${ty}px) scale(${s})`;E[i].style.clipPath='none';E[i].style.opacity=1;
- const n=E[i+1],o=1-sm(q,.35,.95);n.style.transform=`translate(${tx+g.x0*s}px,${ty+g.y0*s}px) scale(${s*g.k})`;n.style.clipPath=`inset(${(g.iy*o*100).toFixed(2)}% ${(g.ix*o*100).toFixed(2)}%)`;n.style.opacity=sm(q,.02,i?.3:.55).toFixed(3);
- const c=p<.07?0:p<.2?-1:p<.42?1:p<.52?-1:p<.74?2:p<.86?-1:3;C.forEach((e,j)=>e.classList.toggle('on',j==c));
- // Équerres et ligne de cote : elles cadrent la fenêtre suivante, puis tout l'écran
- const jx=g.ix*o,jy=g.iy*o,m=W<761?14:26,X=Math.max(m,tx+(g.x0+W*g.k*jx)*s),Y=Math.max(m+(W<761?34:30),ty+(g.y0+H*g.k*jy)*s),X2=Math.min(W-m,tx+(g.x0+W*g.k*(1-jx))*s),Y2=Math.min(H-m,ty+(g.y0+H*g.k*(1-jy))*s),a=Math.min(46,(X2-X)*.2,(Y2-Y)*.25),f=v=>v.toFixed(1),eq=`M${f(X)} ${f(Y+a)}V${f(Y)}H${f(X+a)}M${f(X2-a)} ${f(Y)}H${f(X2)}V${f(Y+a)}M${f(X2)} ${f(Y2-a)}V${f(Y2)}H${f(X2-a)}M${f(X+a)} ${f(Y2)}H${f(X)}V${f(Y2-a)}`,cy=Math.max(14,Y-16),t=cl(q*1.9),x2=X+(X2-X)*t,co=`M${f(X)} ${f(cy)}H${f(x2)}M${f(X)} ${f(cy-7)}v14M${f(x2)} ${f(cy-7)}v14`,vi=sm(p,.03,.07);
- VI[0].setAttribute('d',eq);VI[1].setAttribute('d',eq);VI[2].setAttribute('d',co);VI[3].setAttribute('d',co);VI[0].parentNode.style.opacity=vi;VI[2].style.opacity=VI[3].style.opacity=q>.01?1-sm(q,.9,1):0;
- const li=i+(q>.5);LX.forEach((e,j)=>{e.classList.toggle('on',j==li);e.style.setProperty('--v',j<li?1:j==li?(j==i+1?1:q>0?1:1):j==i+1?q:0)});LU.style.setProperty('--ma',(.16*(1-sm(p,0,.5))).toFixed(3));LU.style.setProperty('--so',(.18*sm(p,.25,1)).toFixed(3))};
-pin($('entrer'),$('scn'),paint);
+
 }
 </script>
 <script id="horaire">
@@ -412,5 +382,6 @@ G.tenir({cible:'#sv',texte:'Effacer ma sélection',fait:()=>{SE.v=[];peint()}});
 G.tete({texte:'Un projet ou une mission',exemple:'rénovation',chercher:()=>[...projs.map((p,i)=>({t:p[2],s:p[3],m:p[4]+' '+p[5],fait:()=>ong.va(0,1),el:()=>K[i]})),...[...document.querySelectorAll('.srv li')].map(l=>({t:l.children[0].textContent,s:l.children[1].textContent,m:'mission',el:()=>l}))]});
 }
 </script>
+<script type="module" src="maquette.js"></script>
 </body>
 </html>

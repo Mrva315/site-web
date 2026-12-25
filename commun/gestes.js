@@ -52,6 +52,13 @@ const va=(i,jeu)=>{if(i==k&&jeu)return;const a=bo(B[k]),b=bo(B[i]),s=i>k?1:-1;k=
 r.addEventListener('keydown',e=>{const n={ArrowRight:k+1,ArrowDown:k+1,ArrowLeft:k-1,ArrowUp:k-1,Home:0,End:B.length-1}[e.key];if(n==null)return;e.preventDefault();va((n+B.length)%B.length,1);B[k].focus({preventScroll:true})});
 peint();new ResizeObserver(peint).observe(d);document.fonts?.ready.then(peint);return{va,B,get k(){return k}}};
 
+// Ce qui peut attendre la fin de l'entrée animée (photos suivantes, 3D)
+// Avec une ouverture au défilement, le gros travail attend une pause du visiteur, ou la fin de la scène, et passe un par un
+let mvt=0,file=Promise.resolve();addEventListener('scroll',()=>mvt=performance.now(),{passive:true});
+const calmeplat=()=>new Promise(r=>{const o=document.getElementById('ouv');if(!o||location.hash=='#v')return r();const v=()=>performance.now()-mvt>650||o.getBoundingClientRect().bottom<innerHeight*1.7?r():setTimeout(v,160);setTimeout(v,350)});
+const apres=f=>{const g=()=>{file=file.then(calmeplat).then(()=>new Promise(r=>(window.requestIdleCallback||setTimeout)(()=>{f();setTimeout(r,120)},{timeout:900})))};if(document.getElementById('ent'))addEventListener('entree',g,{once:true});else if(document.readyState=='complete')g();else addEventListener('load',g,{once:true})};
+window.APRES=apres;
+
 // 5. Relais : dessin de chargement posé dans l'entrée, qui rejoint sa place dans la page
 const relais=(hote,{svg,vers,cle,couleur})=>{if(calm)return{pr(){},va(){}};let vu=false;try{vu=sessionStorage.getItem('msk-r-'+cle)||sessionStorage.getItem('msk-zoom');sessionStorage.setItem('msk-r-'+cle,1);sessionStorage.removeItem('msk-zoom')}catch{}if(vu)return{pr(){},va(){}};
 const e=E('div','g-rel',`<svg viewBox="0 0 100 100" aria-hidden="true">${svg}</svg>`);if(couleur)e.style.setProperty('--g-rel',couleur);hote.append(e);return{pr:v=>e.style.setProperty('--pr',v),va(){e.style.setProperty('--pr',1);const[x,y,s,r=0]=vers(innerWidth,innerHeight,e.offsetWidth);e.animate([{transform:'none',opacity:1},{opacity:1,offset:.55},{transform:`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`,opacity:0}],{duration:700,easing:mou,fill:'forwards'}).onfinish=()=>e.remove()}}};
@@ -87,8 +94,14 @@ inp.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(ch)cherche(false);if(ouv)menu(false)}else if(e.key=='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')&&!document.getElementById('ent')){e.preventDefault();cherche(true)}});
 addEventListener('pointerdown',e=>{if(ch&&!rec.contains(e.target)&&!lo.contains(e.target))cherche(false);if(ouv&&!pan.contains(e.target)&&!me.contains(e.target))menu(false)});
 document.addEventListener('focusin',e=>{if(ouv&&!pan.contains(e.target)&&e.target!=me)menu(false);if(ch&&!rec.contains(e.target)&&e.target!=lo)cherche(false)});addEventListener('resize',()=>{if(ouv)cl();if(ch)place()});addEventListener('scroll',()=>{if(ouv)cl();if(ch)place()},{passive:true});
+// Contact immédiat : appeler, itinéraire et horaires, toujours à portée de main
+{const tl=document.querySelector('footer a[href^="tel:"]'),ho=document.getElementById('horaires');if(tl&&ho&&re){const ad=[];for(let n=tl.parentNode.firstChild;n&&n!=tl;n=n.nextSibling)if(n.nodeType==3&&n.data.trim())ad.push(n.data.trim());
+if(!ad.length)ad.push(tl.closest('footer').dataset.ad||document.title);
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,n=E('nav','g-con g-g');n.setAttribute('aria-label','Contact');
+n.innerHTML=`<a href="${tl.getAttribute('href')}">${ic('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>')}<span class="g-tx">Appeler</span><span class="g-nu">${tl.textContent}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad.join(', '))}" target="_blank" rel="noopener">${ic('<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>')}<span>Itinéraire</span></a><a href="#horaires">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>Horaires</span></a>`;
+n.append(Object.assign(re.cloneNode(true),{className:'g-rt'}));n.lastChild.querySelector('span').textContent='Retour';const mq=matchMedia('(max-width:860px),(max-height:500px)'),pl=()=>mq.matches?document.body.append(n):o.prepend(n);mq.addEventListener('change',pl);pl();document.documentElement.classList.add('a-con')}}
 // Pastille de retour, cachée quand le pied de page montre déjà le lien ou qu'un champ est ouvert
 if(re){re.classList.add('g-ret','g-g');re.classList.remove('ret');document.body.append(re);const pe=()=>re.classList.toggle('pe',scrollY>innerHeight*.5);addEventListener('scroll',pe,{passive:true});pe();const f=document.querySelector('.ret2');if(f){f.insertAdjacentHTML('beforebegin','<a class="g-cta2" href="../index.html#devis">Un site comme celui-ci ?</a><br>');new IntersectionObserver(l=>re.classList.toggle('ca',l.at(-1).isIntersecting)).observe(f)}}
 return{menu,cherche}};
 const montre=e=>{if(!e)return;e.scrollIntoView({block:e.offsetHeight>innerHeight*.8?'start':'center',behavior:calm?'auto':'smooth'});e.classList.remove('g-vu');void e.offsetWidth;e.classList.add('g-vu');setTimeout(()=>e.classList.remove('g-vu'),1900);if(!e.matches('a,button,input,[tabindex]')){e.tabIndex=-1}e.focus({preventScroll:true})};
-return{calm,garde,inter,tenir,incline,onglets,relais,barre,tete,montre,net,E}})();
+return{calm,apres,garde,inter,tenir,incline,onglets,relais,barre,tete,montre,net,E}})();

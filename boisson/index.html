@@ -6,6 +6,8 @@
 <meta name="description" content="ORVANE, boisson pétillante aux fruits : trois goûts, une canette en 3D et un pack à composer. Site de démonstration.">
 <meta name="claude:search" content="Site de produit d'une marque fictive de boisson pétillante. Une canette en 3D tombe devant le mot géant ORVANE, une roue fait passer de l'orange sanguine à la framboise noire et à la poire verte, puis la caméra plonge dans la canette. On compose un pack de 6, 12 ou 24. Drink, soda can, 3D product page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231a0a05%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb347%22%3EO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="ORVANE, boisson pétillante"><meta property="og:description" content="Trois goûts, une canette et un pack à composer. Site de démonstration."><meta property="og:image" content="https://mrva315.github.io/site-web/boisson/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/boisson/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a0a05">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +76,6 @@ header a{color:inherit;text-decoration:none;display:inline-flex;align-items:cent
 footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;align-items:center}footer b{font:900 54px/.9 "Big Shoulders Display",Impact,sans-serif;color:var(--acc)}footer small{font-size:16px;line-height:1.7}footer small a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 /* Sans 3D : les canettes restent là, en photo */
 .sec{display:none}.plat .sec{display:block;position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-50%);transition:opacity .5s}.plat canvas{display:none}.plat .fin .sec{top:62%;height:56%}.plat .vue{display:none}.plat #pack .in{grid-template-columns:minmax(0,680px)}
-#ent{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center}
 @media(max-width:860px){
  #film{height:var(--film,610svh)}h1,h2{font-size:clamp(44px,13vw,64px)}
  .mot{font-size:35vw;place-items:start center;padding-top:15svh}
@@ -88,17 +89,11 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
 @media(max-width:400px){.gt .nav{gap:3px}.gt .br{gap:6px}}@media(max-width:360px){.nav button{width:46px;height:46px}.gt .g-int{gap:8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){:root,*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(max-height:500px) and (orientation:landscape){.st,.fin{min-height:0}h1,h2{font-size:38px!important}.mot{font-size:27vw;place-items:start center;padding-top:9svh}.pl0{flex-direction:row;align-items:end;bottom:18px}.pl0 .d{flex:none;width:30vw;margin-right:22px}.pl0 .cta{padding-inline:13px;white-space:nowrap}.pl0 .d p{font-size:15px;line-height:1.4}.gt{inset:var(--hd) var(--g) 12px;align-items:center}.gt>div{width:46vw}.gt h2{min-height:0}.gt .q{font-size:15px}.arc{display:none}.vue{height:92svh}.ph3 h2{font-size:9vw!important}}
+
 </style>
 </head>
 <body>
 <script src="../commun/gestes.js"></script>
-<script>
-// Rideau d'ouverture : la bulle suit le vrai chargement, puis devient une goutte sur la canette
-{const N=document.createElement('div');N.id='ent';N.setAttribute('aria-hidden','true');document.body.prepend(N);
-const R=G.relais(N,{cle:'boisson',couleur:'#ffb347',svg:'<circle class="tr" pathLength="1" cx="50" cy="50" r="42"/><path class="tr" pathLength="1" d="M27 41A26 26 0 0 1 45 25"/>',vers:(W,H,w)=>[W<861?W*.09:H*.09,-H*.02,.09]});
-let fait=false,n=0;window.OUVRE={plus(){R.pr(Math.min(1,++n/4))},va(){if(fait)return;fait=true;R.va();N.animate([{opacity:1,offset:.35},{opacity:0}],{duration:G.calm?300:700,fill:'forwards'}).onfinish=()=>N.remove();window.CHUTE=performance.now()+(G.calm?0:260)}};
-if(location.hash)N.remove();setTimeout(()=>OUVRE.va(),2500)}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
 <section id="film" aria-label="Découvrir ORVANE">
@@ -109,7 +104,7 @@ if(location.hash)N.remove();setTimeout(()=>OUVRE.va(),2500)}
  <img class="sec" id="sec" src="img/canette-0.webp" alt="">
  <canvas id="c1" aria-hidden="true"></canvas>
  <div class="voi" id="voi"></div>
- <div class="pl0" id="p0"><h1>Le soir a <em>un goût.</em></h1><div class="d"><p>ORVANE, une boisson pétillante aux fruits. Trois goûts, à ouvrir quand la journée ralentit.</p><a class="cta" href="#pack">Composer mon pack</a></div></div>
+ <div class="pl0" id="p0"><h1>Le soir a <em>un goût.</em></h1><div class="d"><p>Du jus, de l'eau, des bulles. On en a fait trois, et on n'arrive pas à choisir.</p><a class="cta" href="#pack">Composer mon pack</a></div></div>
  <div class="pl0 gt" id="p1"><div><h2 id="gn"></h2><p class="q" id="gq" aria-live="polite"></p><dl id="gd"></dl><div class="br"><div class="nav"><button id="gp" aria-label="Goût précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="gi"></span><button id="gs" aria-label="Goût suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="ouv"></div></div></div></div>
  <div class="ph3" id="f0"><h2>Des fruits <em>pressés.</em></h2></div><div class="ph3" id="f1"><h2>Une bulle <em>fine.</em></h2></div><div class="ph3" id="f2"><h2>Rien <em>à cacher.</em></h2></div>
 </div>
@@ -122,7 +117,7 @@ if(location.hash)N.remove();setTimeout(()=>OUVRE.va(),2500)}
 <script>
 {
 const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},calm=G.calm;
-const F=[{n:'Orange sanguine',h:'Orange <em>sanguine</em>',c:'#ffb347',q:'L\'orange rouge, pressée avec sa pointe d\'amertume. Le goût des fins de journée au soleil.',f:'orange sanguine, zeste, citron',a:'olives, grillades, fromage frais',l:'zeste amer, pulpe rouge, soleil bas'},{n:'Framboise noire',h:'Framboise <em>noire</em>',c:'#ff6b8f',q:'Framboise et mûre, un fruit sombre et une fin acidulée. Pour quand la nuit est déjà là.',f:'framboise, mûre, cassis',a:'chocolat noir, chèvre, tarte aux fruits',l:'fruit sombre, fin acide, nuit douce'},{n:'Poire verte',h:'Poire <em>verte</em>',c:'#c6e64b',q:'Une poire croquante et un trait de citron vert. La plus fraîche des trois.',f:'poire, citron vert, une feuille de menthe',a:'comté, jambon cru, salade de fenouil',l:'chair croquante, citron vert, air frais'}];
+const F=[{n:'Orange sanguine',h:'Orange <em>sanguine</em>',c:'#ffb347',q:'Un peu amère, comme une vraie orange sanguine. Très bien avec des olives.',f:'orange sanguine, zeste, citron',a:'olives, grillades, fromage frais',l:'zeste amer, pulpe rouge, soleil bas'},{n:'Framboise noire',h:'Framboise <em>noire</em>',c:'#ff6b8f',q:'Framboise et mûre. Elle pique un peu à la fin, c\'est fait exprès.',f:'framboise, mûre, cassis',a:'chocolat noir, chèvre, tarte aux fruits',l:'fruit sombre, fin acide, nuit douce'},{n:'Poire verte',h:'Poire <em>verte</em>',c:'#c6e64b',q:'Poire et citron vert. À sortir du frigo au dernier moment.',f:'poire, citron vert, une feuille de menthe',a:'comté, jambon cru, salade de fenouil',l:'chair croquante, citron vert, air frais'}];
 // Repères du film, en hauteurs d'écran
 const D=innerWidth<861?2:3,Y0=1,PA=.8,W1=Y0+PA*2+.5,TOT=W1+D;$('film').style.setProperty('--film',(TOT+1)*100+'svh');
 $('gouts').style.top=Y0/(TOT+1)*100+'%';$('dedans').style.top=(W1+D*.34)/(TOT+1)*100+'%';
@@ -173,9 +168,9 @@ const E=window.OR,calm=G.calm,$=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Ma
 const PAL=[['#1a0a05','#c2410c','#ffb347','#fff1e6'],['#16060d','#b3123f','#ff6b8f','#ffe9ef'],['#0b1206','#4a6614','#c6e64b','#f4f8e6']],col=c=>new T.Color(c),PC=PAL.map(p=>p.map(col));
 const tel=innerWidth<861||matchMedia('(pointer:coarse)').matches;
 try{
-OUVRE.plus();
+
 await Promise.all([new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][onload]');if(!l||l.media=='all')return r();l.addEventListener('load',r);l.addEventListener('error',r);setTimeout(r,1800)})]);
-await Promise.race([Promise.all(['900 200px "Big Shoulders Display"','italic 400 90px "Instrument Serif"','600 30px Geist'].map(f=>document.fonts.load(f,'ORVANEé'))),new Promise(r=>setTimeout(r,1800))]);OUVRE.plus();
+await Promise.race([Promise.all(['900 200px "Big Shoulders Display"','italic 400 90px "Instrument Serif"','600 30px Geist'].map(f=>document.fonts.load(f,'ORVANEé'))),new Promise(r=>setTimeout(r,1800))]);
 const R=new T.WebGLRenderer({antialias:!tel||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.setClearColor(0,0);R.autoClear=true;
 let PR=Math.min(devicePixelRatio||1,tel?1.6:1.75);
 
@@ -212,7 +207,7 @@ const gouttes=(n,k)=>{const m=new T.InstancedMesh(gg,eau,n),o=new T.Object3D;for
 const canette=(g,n)=>{const c=new T.Group,k=new T.Group;k.add(new T.Mesh(geo.cy,eti[g]),new T.Mesh(geo.ep,laque[g]),new T.Mesh(geo.ha,metal),new T.Mesh(geo.cou,brosse),new T.Mesh(geo.ba,metal));
  const h=new T.Mesh(lan,trou);h.position.set(0,1.1255,.235);h.visible=false;const l=new T.Mesh(lanH,brosse);l.position.set(0,1.127,.35);const r=new T.Mesh(new T.CylinderGeometry(.03,.034,.02,20),anneau[g]);r.position.set(0,1.138,.045);const a=new T.Mesh(an,anneau[g]);a.position.set(0,1.131,.075);const bo=new T.Mesh(lisere,ombre);bo.scale.set(.155,.115,1);bo.rotation.x=-Math.PI/2;bo.position.set(0,1.1252,.235);k.add(h,l,r,a,bo);if(n)k.add(gouttes(n,g*9+1));c.add(k);
  c.ouvre=o=>{a.rotation.x=Math.sin(cl(o*1.15)*Math.PI)*.95+o*.06;l.rotation.x=-1.7*sm(o,.28,.75);l.visible=o<.6;h.visible=o>.3};c.k=k;return c};
-OUVRE.plus();
+
 
 // Les fruits
 const disque=(g)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.translate(256,256);x.fillStyle='#e8641b';x.beginPath();x.arc(0,0,256,0,7);x.fill();x.fillStyle='#ffe3bd';x.beginPath();x.arc(0,0,240,0,7);x.fill();for(let k=0;k<11;k++){x.save();x.rotate(k*6.2832/11);const d=x.createRadialGradient(0,0,20,0,0,222);d.addColorStop(0,'#ff8a2a');d.addColorStop(.45,'#ee3b16');d.addColorStop(1,'#8f0f14');x.fillStyle=d;x.beginPath();x.moveTo(0,-16);x.lineTo(56,-198);x.quadraticCurveTo(0,-240,-56,-198);x.closePath();x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#ffe3bd';x.fill();x.stroke();x.globalAlpha=.3;x.strokeStyle='#ffc48a';x.lineWidth=2;for(let j=0;j<16;j++){const a=(al(j,k)-.5)*.42,r0=60+al(j,k+9)*80;x.beginPath();x.moveTo(Math.sin(a)*r0,-Math.cos(a)*r0);x.lineTo(Math.sin(a)*(r0+46),-Math.cos(a)*(r0+46));x.stroke()}x.restore()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
@@ -240,7 +235,7 @@ const face=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=
 let boi=[];const GR={6:[3,2],12:[4,3],24:[6,4]},cam={w:3,h:2},EC=1.2,place=(i,n)=>{const[a,b]=GR[n];return[(i%a-(a-1)/2)*EC,((b-1)/2-Math.floor(i/a))*-EC*-1*-1]};
 // Scène 3 : contre-jour
 const S4=new T.Scene;lampes(S4);S4.environmentIntensity=.2;S4.L[0].intensity=9;S4.L[1].intensity=9;S4.L[2].intensity=.12;const K4=new T.PerspectiveCamera(28,1,.1,60),TR=[1,0,2].map((g,i)=>{const c=canette(g,tel?90:200);S4.add(c);return c});
-OUVRE.plus();
+
 
 // Une vue = une scène recopiée dans sa zone de la page
 const vues=[[$('c1'),S1,K1],[$('c2'),S3,K3],[$('c3'),S4,K4]].map(([c,s,k])=>({c,s,k,x:c.getContext('2d'),v:false,w:0,h:0}));
@@ -251,7 +246,7 @@ const dessine=(v,s=v.s,k=v.k)=>{if(!v.w||!v.h)return;k.aspect=v.w/v.h;k.updatePr
 let sx=0,sy=0,px=0,py=0;if(!calm&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{sx=e.clientX/innerWidth*2-1;sy=e.clientY/innerHeight*2-1},{passive:true});
 let ov=0,rg=0,rv=0,rt=0,rd=0,tg=-1,lent=0,nb=0,ay=scrollY,pen=0,cou=[0,1,2,3].map(i=>PC[0][i].clone()),tl=0;
 const oX=new T.Vector3,oL=new T.Vector3,PM=[[0,0,0],[0,2.7,2.6],[0,1.62,.72],[0,1.2,.27]],PL=[[0,0,0],[0,.95,0],[0,1.12,.2],[0,1.05,.23]];
-window.RENDU=(dt,t)=>{const g=E.g,p=E.d,v=Math.abs(E.ty-E.y)>.0003;
+let chaud=0;window.RENDU=(dt,t)=>{if(document.documentElement.classList.contains('i-on')&&chaud++>3)return;const g=E.g,p=E.d,v=Math.abs(E.ty-E.y)>.0003;
  // les lumières suivent la page
  const f=calm?1:1-Math.exp(-dt*3.6);for(let i=0;i<4;i++)cou[i].lerp(PC[g][i],f);for(const s of[S1,S2,S3]){s.L[0].color.copy(cou[2]);s.L[1].color.copy(cou[1]).lerp(cou[2],.45)}trou.color.copy(cou[0]).lerp(cou[1],.12);
  px+=(sx-px)*(1-Math.exp(-dt*4));py+=(sy-py)*(1-Math.exp(-dt*4));const dy=scrollY-ay;ay=scrollY;const ci=calm?0:cl(dy*.006,-.105,.105);pen+=(ci-pen)*(1-Math.exp(-dt*(Math.abs(ci)>Math.abs(pen)?9:5)));
@@ -282,8 +277,8 @@ window.RENDU=(dt,t)=>{const g=E.g,p=E.d,v=Math.abs(E.ty-E.y)>.0003;
 };
 CAN.forEach((o,i)=>o.p.visible=true);R.compile(S1,K1);R.compile(S2,K2);
 window.OR.scene={R,T,S1,K1,CAN,canette,lampes,env};
-OUVRE.va();
-}catch(e){console.warn('3D indisponible',e);document.documentElement.classList.add('plat');delete window.RENDU;OUVRE.va()}
+window.E3P=1;if(window.CHUTE==null&&!window.INTRO?.v)window.CHUTE=performance.now();
+}catch(e){console.warn('3D indisponible',e);document.documentElement.classList.add('plat');delete window.RENDU;window.E3P=1}
 </script>
 <noscript><style>#ent{display:none}</style></noscript>
 </body>

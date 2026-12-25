@@ -77,4 +77,12 @@
 @media(prefers-reduced-motion:reduce){.g-int i,.g-bar,.g-bar *,.g-ong i,.g-ret,.g-vu{transition:none!important;animation:none!important}.g-vu{outline:4px solid var(--g-acc);outline-offset:6px}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* Téléphone couché : la pastille devient une flèche et laisse la place aux textes */
-@media(max-height:500px) and (orientation:landscape){.g-ret{left:auto;right:max(12px,env(safe-area-inset-right));width:44px;padding:0;justify-content:center}.g-ret span{position:absolute;opacity:0}}
+@media(max-height:700px) and (orientation:landscape){.g-ret{left:auto;right:max(12px,env(safe-area-inset-right));width:44px;padding:0;justify-content:center}.g-ret span{position:absolute;opacity:0}}
+
+/* Contact : dans l'en-tête sur ordinateur, barre en bas sur téléphone */
+.g-con{display:flex;align-items:center;gap:4px;font-size:16px;line-height:1}
+.g-con a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;color:inherit;text-decoration:none;white-space:nowrap;border-radius:var(--g-ray);font-weight:600}.g-con svg{width:18px;height:18px;flex:none}.g-con a:first-child{background:var(--g-acc);color:var(--g-sur);padding:0 16px;margin-right:4px}.g-con .g-tx,.g-con .g-rt{display:none}
+.g-con a:active{opacity:.75}.g-con a:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+@media(max-width:1000px) and (min-width:861px){.g-con a:not(:first-child) svg{display:none}}
+@media(max-width:860px),(max-height:500px){.g-con{position:fixed;z-index:69;left:0;right:0;bottom:0;gap:0;background:var(--g-fond);color:var(--g-encre);font:600 13px/1 var(--g-pol);box-shadow:0 -1px 8px #0002;padding-bottom:env(safe-area-inset-bottom)}.g-con a,.g-con .g-rt,.g-con a:first-child{display:flex;flex:1;flex-direction:column;justify-content:center;gap:5px;min-height:56px;padding:0 4px;margin:0;border-radius:0}.g-con .g-nu{display:none}.g-con .g-tx{display:inline}.a-con .g-ret{display:none!important}.a-con body{padding-bottom:56px}}
+@media(max-height:500px){.g-con a,.g-con .g-rt,.g-con a:first-child{flex-direction:row;min-height:44px}.a-con body{padding-bottom:44px}}
