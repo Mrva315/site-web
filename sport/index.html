@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="O Fitness, salle de sport à Toulouse"><meta property="og:description" content="Salle de sport à Toulouse, 1 200 m², ouverte tous les jours de 6 h à 23 h. Poids libres, cardio, cours collectifs et coachs."><meta property="og:image" content="https://mrva315.github.io/site-web/sport/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/sport/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/e/barre-p.webp" fetchpriority="high" media="(orientation:portrait)">
 <link rel="preload" as="image" href="img/e/barre-l.webp" fetchpriority="high" media="(orientation:landscape)">
-<link rel="stylesheet" href="../commun/defil.css">
+<link rel="stylesheet" href="../commun/intro.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap"></noscript><script>var D,C,W,ongJ,jour,peintSem,SEM,SOIR=false;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
@@ -153,36 +153,47 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 @media(max-width:760px){.ses{grid-template-columns:4.6em minmax(0,1fr) auto}.ses button{padding:0 12px;font-size:15px}.ms li{min-width:calc(50% - 5px)}.col{height:34svh;width:10px}}
 /*f3*/#film{--f3b:radial-gradient(80% 70% at 50% 40%,#2c2c30,#0c0c0d 75%);--f3w:#e3261b;--f3t:27vw;--f3tt:30vw;--f3bas:255px;--f3v:#0c0c0d;--f3h:560vh}
 #film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
-.fkg{margin:0;font-size:20px}.fkg b{font-size:54px;font-weight:400;line-height:1}#fdi{display:flex;gap:8px}#fdi button{width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle,#17171a 0 9%,#d4d7dc 10% 20%,#0006 21% 24%,#0000 25% 77%,#0004 79%,#0000 84%),var(--c);color:var(--t);font:400 0/1 Anton,Impact,sans-serif;cursor:pointer;position:relative;transition:transform .2s}#fdi b{position:absolute;inset:auto 0 6px;font-size:14px;font-weight:400}#fdi button:active{transform:scale(.9)}#fms{margin:0;min-height:1.2em;font-size:15px}
+.fkg{margin:0;font-size:20px}.fkg b{font-size:54px;font-weight:400;line-height:1}#fdi{display:flex;gap:8px}#fdi button{width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle,#c9cbd0 0 15%,#0004 16% 19%,var(--c) 20%);color:var(--t);font:400 0/1 Anton,Impact,sans-serif;cursor:pointer;position:relative;transition:transform .2s}#fdi b{position:absolute;inset:auto 0 5px;font-size:14px;font-weight:400}#fdi button:active{transform:scale(.9)}#fms{margin:0;min-height:1.2em;font-size:15px}
 @media(min-width:861px){#film .f3k{bottom:84px}}
 @media(max-height:500px) and (orientation:landscape){#fms,.fkg b{font-size:26px}#fms{display:none}}
 @media(min-width:861px){#film .f3t.ha{width:21vw}}/*/f3*/
-/*ouverture*/#ouv{--n:5.4;--ot:64px;--of:#0c0c0d;--o-f:400 48px/1.06 Anton,Impact,sans-serif;--o-l:0}.o-l{position:absolute;inset:0}#ouv .bd,#ouv .bw{position:absolute;left:50%;top:50%;will-change:transform}#ouv .bd{overflow:hidden}#ouv .o-t{font-size:clamp(46px,6.6vw,108px)}/*finouverture*/
+/*film*/:root{--i-f:400 48px/1.05 Anton,Impact,sans-serif;--i-ls:0;--i-br:4px;--i-s:clamp(48px,7.4vw,124px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}.i-t.enc{color:#241c22}/*finfilm*/
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script>
+<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
+<script id="entree">
+{
+// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+
+const PT=innerWidth<innerHeight;
+INTRO({fond:'#0c0c0d',police:'400 90px Anton',lq:['data:image/webp;base64,UklGRhgDAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggKgEAADAGAJ0BKhIAIAA+0VimTSglI6IwGAgBABoJQBOggQOy2sC3qi1/TvqfkZ/wpvAwEiW/0m1OZ1sI40AA/vDoW1wVCPcts7w7ATB4WJanLM6sfAJ5yCDReCpVSS8oCtK5MV8rbdUgKvmDGOU/Hdrlt/8oflIvXDMscEZTMO6Rk6o7dPf+D6RHGXJyDZ3IKex7aMS9gGYEFDoZL5qdb77fZF2TsMaK30QUNqz412W17/PeBcOXAXGA9HEHbh11n1pEe8KhAEvaEuOG/ZAoZdlNtFtNkmatxGyNUTDVM0Jf8wEg1Kq+3yu0XptTVN7R04p4dLfjvy1tS9OH0V+iIL7aEh2k8UMiTL8H9E2Y9oaToDxAFwklKrl6QrmpFpt/UlHfnRu9F8tcTdYAAAA=','data:image/webp;base64,UklGRgYDAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggGAEAAJAGAJ0BKiAAFAA+0VikTSglI6IwGAgBABoJQBYj7STgVr6BPM18cbNcKhCMgJ3LETnx84Fp5M+Z4aUqZY4A/vV5sNhN0yKnmeZMc3U6hjLaftH0D+dV7cEuR73fY6S0eqpXVjqFhUdM0ozmb5U447/PDocSi8VsVKUgYp61r/5Vfnmf5VCjD4B2v+Zkr/23+XzW6fWb8kk7HTGQTQES+tNak3nP53OMrxiaPbqwLmiB+GX8eFlMLSxCfhy5Vb+w0G5G2PwmmWfsYsShgF0Q6pZLl0sndJSMC6dPWecLHnltp4xygU/DStslwlCvkC3bIujcVNOmoi2bK/rSsDqivWgd6djqu0Vt8NDaer7WET/ZwE7wGKygAAA='],tape:({Sc})=>{Sc.animate([{transform:'none'},{transform:'translateY(11px) scale(1.012)'},{transform:'translateY(-6px)'},{transform:'translateY(3px)'},{transform:'none'}],{duration:420,easing:'ease-out'})},
+plans:[{i:'barre',d:1.9,c:[1.22,1.04,2,-1,-2,0],txt:['6 h.','On y est.']},
+{i:'haltere',d:1.6,c:[1.02,1.18,-2,1],t:'volet',a:90,tr:.55,txt:['On serre,']},
+{i:'hero',d:2.4,c:[1.03,1.13],t:'volet',a:-90,tr:.55,dec:1,sz:1.07,sy:.5,mot:'FORT',mc:'#e3261b',my:['5%','8%'],ml:.86},
+{i:'tirage',d:2.4,c:[1.14,1.02,0,0,3,-2],t:'volet',a:90,tr:.55,dec:1,sz:1.05,mot:'HAUT',mc:'#fff',my:['63%','22%'],ml:.9},
+{i:'groupe',d:2.4,c:[1.02,1.12],t:'volet',a:0,tr:.7,txt:['À votre','rythme.']}]});
+}
+</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>O Fitness</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a class="h" href="#formules">Formules</a><a href="#horaires">Horaires</a></header>
 <main>
-<!--ouv--><section id="ouv" aria-label="Trois photos de la salle se recouvrent par bandes"><div class="o-s"><div class="o-o"></div><div class="o-t" data-a="-1" data-b="0.22"><p>6&nbsp;h&nbsp;10, il y a déjà du monde</p></div><div class="o-t" data-a="0.38" data-b="0.58"><p>On vous montre le geste</p></div><div class="o-t" data-a="0.8" data-b="1"><p>Et on finit ensemble</p></div><div class="o-h" aria-hidden="true"><span>Défilez pour commencer</span><span>Défilez</span></div></div></section>
-<script src="../commun/defil.js"></script><script src="ouverture.js"></script><!--/ouv-->
-<section id="trio" aria-label="Fort, haut, souple"><div id="stg"><div class="t"><h1>Venez comme vous êtes</h1><div><p>Une salle à Toulouse, ouverte de 6 h à 23 h. La moitié des gens ici n'avaient jamais touché une barre.</p><a class="cta" href="#formules">Découvrir les formules</a></div></div></div></section>
+<section id="trio" aria-label="Fort, haut, souple"><div id="stg"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p><a class="cta" href="#formules">Découvrir les formules</a></div></div></div></section>
 
 <section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.webp)">Soulever, encore</div><div style="--i:url(img/cours.webp)">Tirer, pousser</div><div style="--i:url(img/abdos.webp)">Puis respirer</div></section>
 
 <!--f3--><section class="f3" id="film" aria-label="Une barre à charger en trois dimensions"><div class="f3s"><b class="f3m x" aria-hidden="true">Chargez</b><canvas role="img" aria-label="Une barre d'haltérophilie qui se charge de disques, puis qui se soulève"></canvas>
-<div class="f3t" data-a=".13" data-b=".42"><h2>Un disque de chaque côté</h2><p>La barre seule fait déjà 20 kg. Pour une première fois, elle suffit largement.</p></div>
-<div class="f3t" data-a=".5" data-b=".7"><h2>Et un jour, vous passez les 100</h2><p>Elle plie un peu, c'est normal.</p></div>
-<div class="f3t ha" data-a=".84" data-b="1"><h2>Vous mettez combien ?</h2><p>Un disque touché, c'est un de chaque côté.</p></div>
+<div class="f3t" data-a=".13" data-b=".42"><h2>Disque après disque</h2><p>On commence léger. Un coach règle la charge avec vous.</p></div>
+<div class="f3t" data-a=".5" data-b=".7"><h2>Et ça monte</h2><p>La barre plie, vous non.</p></div>
+<div class="f3t ha" data-a=".84" data-b="1"><h2>À vous de charger</h2><p>Touchez un disque pour l'ajouter des deux côtés, ou la barre pour la secouer.</p></div>
 <div class="f3k ga"><p class="fkg x" id="fkg" aria-live="polite"></p><div id="fdi" role="group" aria-label="Ajouter des disques"></div><p id="fms" role="status"></p><div id="fvi"></div></div></div></section><!--/f3-->
 <section id="serie" aria-label="Une série de trois temps"><div class="stage" id="stage"><div class="rg" id="rg" aria-hidden="true"></div><div class="col" id="col" aria-hidden="true"><i></i></div><div class="hud"><div id="n" aria-hidden="true">1</div><div><h2 id="ph"></h2><p id="pt"></p></div><div class="bar" id="bar"></div></div></div></section>
 
 <section class="band wh" id="planning"><div class="in"><h2>Le planning de la semaine</h2><div id="day"></div><div id="soir"></div><div id="ses"></div><div class="ms" id="ms" hidden><h3>Ma semaine</h3><ul id="mk"></ul><div class="kb"><button class="cta" id="prog">Recevoir mon programme</button><div id="vs"></div></div></div></div></section>
 
-<section class="band" id="espaces"><div class="in"><h2 class="up">1 200 m², et de la place même à 18 h</h2><div class="esp" id="esp"></div></div></section>
+<section class="band" id="espaces"><div class="in"><h2 class="up">1 200 m² pour ne jamais attendre son tour</h2><div class="esp" id="esp"></div></div></section>
 
-<section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Les abonnements</h2><div class="off" id="off"></div><p id="msg" role="status" style="margin-top:26px"></p></div></section>
-<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Ouvert même le dimanche</h2><p>De 6 h à 23 h. Il y a quelqu'un à l'accueil entre 9 h et 20 h.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
+<section class="band" id="formules" style="padding-top:0;scroll-margin-top:48px"><div class="in"><h2>Trois formules, à vous de choisir</h2><div class="off" id="off"></div><p id="msg" role="status" style="margin-top:26px"></p></div></section>
+<section class="band hor" id="horaires"><div class="in"><div class="hx"><h2>Ouvert de 6 h à 23 h, tous les jours</h2><p>L'accueil est présent de 9 h à 20 h.</p><p class="etat" id="etat"></p></div><div class="sem" id="sem"></div></div></section>
 </main>
 <footer class="band"><div class="in"><div class="x">O Fitness</div><div><h3>Adresse</h3><p>40, rue des Forgerons<br>31000 Toulouse<br><a href="tel:+33536490071">05 36 49 00 71</a></p></div><div><h3>Ouverture</h3><p>Tous les jours<br>de 6 h à 23 h<br>Accueil de 9 h à 20 h</p></div><small>Site de démonstration : la salle et le planning sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small></div></footer>
 
@@ -194,7 +205,7 @@ const im=['haltere','barre','banc'];
 im.forEach(n=>{const e=new Image();e.fetchPriority='low';e.src=`img/${n}.webp`;e.alt='';$('stage').prepend(e)});
 const pics=[...$('stage').querySelectorAll('img')].reverse();
 $('bar').innerHTML='<i></i>'.repeat(3);
-const PH=[[1,'Échauffement','Rien sur la barre. On regarde votre dos et vos pieds, on corrige.'],[2,'La charge monte','On note vos poids à chaque fois, comme ça vous n\'avez pas à vous en souvenir.'],[3,'Les dernières comptent','Ce sont les plus dures. Quelqu\'un reste à côté de vous, au cas où.']];
+const PH=[[1,'Échauffement','On apprend le geste à vide. Un coach corrige l\'angle avant d\'ajouter le moindre disque.'],[2,'La charge monte','Vos poids sont notés à chaque séance. Vous savez toujours quoi mettre sur la barre.'],[3,'Les dernières comptent','Celles qui font progresser. Il y a quelqu\'un à côté de vous pour les finir proprement.']];
 let rep=0,ph=null;
 const set=n=>{if(n==rep)return;rep=n;$('n').textContent=n;pics.forEach((p,i)=>p.classList.toggle('on',i==n-1));[...$('bar').children].forEach((b,i)=>b.classList.toggle('on',i<n));
  const p=PH.findLast(x=>n>=x[0]);if(p!=ph){ph=p;$('ph').textContent=p[1];$('pt').textContent=p[2]}
@@ -213,7 +224,7 @@ jour=day;ongJ=G.onglets({cible:'#day',nom:'Jour',liste:D.map(t=>({t})),actif:d,p
 $('esp').innerHTML=[['rack','Poids libres','Rangée d\'haltères le long des baies vitrées'],['groupe','Studio des cours','Un groupe s\'échauffe bras levés dans un studio en brique'],['cardio','Plateau cardio','Tapis de course et machines devant de grandes fenêtres'],['salle','Machines guidées','Grande salle blanche remplie de machines']].map(x=>`<figure><img src="img/${x[0]}.webp" srcset="img/${x[0]}-800.webp 800w,img/${x[0]}.webp 1600w" sizes="(max-width:860px) 92vw,46vw" alt="${x[2]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
 
 // Formules
-const A=[['Libre','La salle, quand vous voulez.'],['Cours','La salle, plus tous les cours.'],['Suivi','Tout, et une heure par semaine avec un coach rien que pour vous.']];let of=1;
+const A=[['Libre','Accès à la salle, tous les jours.'],['Cours','La salle et tous les cours en groupe.'],['Suivi','Tout, plus une séance avec un coach chaque semaine.']];let of=1;
 $('off').innerHTML=A.map((a,i)=>`<button id="a${i}"><span class="x">${a[0]}</span><span style="margin-top:auto;font-size:19px">${a[1]}</span></button>`).join('');
 const up=()=>{A.forEach((_,i)=>$('a'+i).setAttribute('aria-pressed',i==of));$('msg').textContent=`Formule ${A[of][0]}. Sans engagement, on change quand on veut.`};
 A.forEach((_,i)=>$('a'+i).onclick=()=>{of=i;up()});up();

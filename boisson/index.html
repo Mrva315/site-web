@@ -8,6 +8,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231a0a05%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb347%22%3EO%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="ORVANE, boisson pétillante"><meta property="og:description" content="Trois goûts, une canette et un pack à composer. Site de démonstration."><meta property="og:image" content="https://mrva315.github.io/site-web/boisson/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/boisson/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/e/soleil-p.webp" fetchpriority="high" media="(orientation:portrait)">
+<link rel="preload" as="image" href="img/e/soleil-l.webp" fetchpriority="high" media="(orientation:landscape)">
+<link rel="stylesheet" href="../commun/intro.css">
 <meta name="theme-color" content="#1a0a05">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,11 +92,24 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
 @media(max-width:400px){.gt .nav{gap:3px}.gt .br{gap:6px}}@media(max-width:360px){.nav button{width:46px;height:46px}.gt .g-int{gap:8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){:root,*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(max-height:500px) and (orientation:landscape){.st,.fin{min-height:0}h1,h2{font-size:38px!important}.mot{font-size:27vw;place-items:start center;padding-top:9svh}.pl0{flex-direction:row;align-items:end;bottom:18px}.pl0 .d{flex:none;width:30vw;margin-right:22px}.pl0 .cta{padding-inline:13px;white-space:nowrap}.pl0 .d p{font-size:15px;line-height:1.4}.gt{inset:var(--hd) var(--g) 12px;align-items:center}.gt>div{width:46vw}.gt h2{min-height:0}.gt .q{font-size:15px}.arc{display:none}.vue{height:92svh}.ph3 h2{font-size:9vw!important}}
-
+/*film*/:root{--i-f:italic 400 48px/1.05 "Instrument Serif",serif;--i-ls:-.02em;--i-s:clamp(48px,7vw,116px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}/*orvro*/@media(orientation:portrait){.i-ro{background:linear-gradient(transparent 38%,#0c0503e0 84%)}}.i-t.enc{color:#241c22}/*finfilm*/
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script>
+<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
+<script id="entree">
+{
+// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+
+const PT=innerWidth<innerHeight;
+INTRO({fond:'#1a0a05',police:'italic 400 90px "Instrument Serif"',lq:['data:image/webp;base64,UklGRpIDAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggpAEAABAIAJ0BKhIAIAA+0VSjS6gkoyGwCAEAGglsAJ0yhH4w2fM88A5/Bi7NwGLO5z/p/fzCMXQpj/SQwwZiX9bTWnyYa64wCvN2mAAA/eI2LkJ6bBXz5eSznEsd0zIg8hNxjBUPZ4PDbrabfYbEBTfLaeA1ivUjpzQWKCmE6nMLev70s6cJSc4UT+YXkZhfm5ICrq6QYq84LRpS29Xlq1Ds8Wkpe6uuRtLkncrBxW+xtb+z9goq/DKe/WZzUjdOj4t4xxr/3tkaW8r6AMpSwRjF4MvBVLe25+h35mkFggvuCDfTb+M41x216FlEH2GefTefiaGzG+wt9l+vTNaZ4T9tRgRQM7LinHfEb5nkxI8pzzq1F1pzKebTfvsWV0OKPmz0kHuevKq20XBe9fAaQJW/7i33eaZkFXAUaTkWDfQAgA3sn5h6p/uaIN+wAyPOBX6L1rxDGQ/nPYXRgMKC0SGqEj3xY2jqPF/HORwRPi5xPfmvkPpBnR+sBqh6CedyWTQUG/TivAGz4NJz8pPGk57HwewEA8sRArTQT+S/UW4PgXwhzxgAAA==','data:image/webp;base64,UklGRjoDAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggTAEAALAGAJ0BKiAAFAA+0VqmTigko6IoCqkAGglsAJ0yhHSGgDlgxnbEALY2WEThjykXVbFkM3hbE9NYeLSSkmcQAP72jjn7Ry3/vw7V371ig2oPsyws5mYgfeFpDnNoEyod9f2ODdp6Rl8lxAiuxT9yeeI1wIcYZ/j8tniBpN57oiBszNa7z1c+61dSq0S+0NSd1dfYPp4R3pBgFrCd2ReY09OhcIYhMMiPJdWzueKsqjMFj/svXtphqIUqUZQiAnNFeTRZEnHmkx64qk397VX5i+AKSX+FbLPOWnHKvvXo3EyK5OFtz9J63FsyJ2K+YThO6wwIIlvrMgVI9ypcR0Io/Ene5WxZk0o7ohPUL9KBZfQ+2JP+fpEhzMn9g4xIhgOaZFLbFaM2VUIkK69OezmFjig6QL04DEWVK4EVsew+T0z4hn1Zvm7nlDX7DgAA'],attend:1,tape:({N,Sc})=>{Sc.animate([{transform:'none'},{transform:'scale(1.02) rotate(-.6deg)'},{transform:'scale(.995) rotate(.4deg)'},{transform:'none'}],{duration:480,easing:'ease-out'})},sortie(){window.CHUTE=performance.now()+120},
+plans:[{i:'soleil',d:2.5,c:[1.16,1.02,3,0,2,0],dec:1,sz:1.05,txt:['Le soleil','d\'une orange,']},
+{i:'nuit',d:2.3,c:[1.02,1.15,-3,1],t:'volet',a:-10,tr:.9,dec:1,sz:1.06,txt:['la nuit','d\'une framboise,']},
+{i:'frais',d:2.3,c:[1.15,1.02,3,-1],t:'volet',a:170,tr:.9,dec:1,sz:1.05,txt:['le croquant','d\'une poire,']},
+{i:'ferme',d:1.7,c:[1.3,1.14],t:'zoom',tr:.9,x:[.5,.6],y:[.3,.4],txt:['et puis…']},
+{i:'clac',d:2.2,c:[1.14,1.3],t:'fondu',tr:.16,txt:['clac.']}]});
+}
+</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
 <section id="film" aria-label="Découvrir ORVANE">
@@ -104,7 +120,7 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
  <img class="sec" id="sec" src="img/canette-0.webp" alt="">
  <canvas id="c1" aria-hidden="true"></canvas>
  <div class="voi" id="voi"></div>
- <div class="pl0" id="p0"><h1>Le soir a <em>un goût.</em></h1><div class="d"><p>Du jus, de l'eau, des bulles. On en a fait trois, et on n'arrive pas à choisir.</p><a class="cta" href="#pack">Composer mon pack</a></div></div>
+ <div class="pl0" id="p0"><h1>Le soir a <em>un goût.</em></h1><div class="d"><p>ORVANE, une boisson pétillante aux fruits. Trois goûts, à ouvrir quand la journée ralentit.</p><a class="cta" href="#pack">Composer mon pack</a></div></div>
  <div class="pl0 gt" id="p1"><div><h2 id="gn"></h2><p class="q" id="gq" aria-live="polite"></p><dl id="gd"></dl><div class="br"><div class="nav"><button id="gp" aria-label="Goût précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="gi"></span><button id="gs" aria-label="Goût suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="ouv"></div></div></div></div>
  <div class="ph3" id="f0"><h2>Des fruits <em>pressés.</em></h2></div><div class="ph3" id="f1"><h2>Une bulle <em>fine.</em></h2></div><div class="ph3" id="f2"><h2>Rien <em>à cacher.</em></h2></div>
 </div>
@@ -117,7 +133,7 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
 <script>
 {
 const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},calm=G.calm;
-const F=[{n:'Orange sanguine',h:'Orange <em>sanguine</em>',c:'#ffb347',q:'Un peu amère, comme une vraie orange sanguine. Très bien avec des olives.',f:'orange sanguine, zeste, citron',a:'olives, grillades, fromage frais',l:'zeste amer, pulpe rouge, soleil bas'},{n:'Framboise noire',h:'Framboise <em>noire</em>',c:'#ff6b8f',q:'Framboise et mûre. Elle pique un peu à la fin, c\'est fait exprès.',f:'framboise, mûre, cassis',a:'chocolat noir, chèvre, tarte aux fruits',l:'fruit sombre, fin acide, nuit douce'},{n:'Poire verte',h:'Poire <em>verte</em>',c:'#c6e64b',q:'Poire et citron vert. À sortir du frigo au dernier moment.',f:'poire, citron vert, une feuille de menthe',a:'comté, jambon cru, salade de fenouil',l:'chair croquante, citron vert, air frais'}];
+const F=[{n:'Orange sanguine',h:'Orange <em>sanguine</em>',c:'#ffb347',q:'L\'orange rouge, pressée avec sa pointe d\'amertume. Le goût des fins de journée au soleil.',f:'orange sanguine, zeste, citron',a:'olives, grillades, fromage frais',l:'zeste amer, pulpe rouge, soleil bas'},{n:'Framboise noire',h:'Framboise <em>noire</em>',c:'#ff6b8f',q:'Framboise et mûre, un fruit sombre et une fin acidulée. Pour quand la nuit est déjà là.',f:'framboise, mûre, cassis',a:'chocolat noir, chèvre, tarte aux fruits',l:'fruit sombre, fin acide, nuit douce'},{n:'Poire verte',h:'Poire <em>verte</em>',c:'#c6e64b',q:'Une poire croquante et un trait de citron vert. La plus fraîche des trois.',f:'poire, citron vert, une feuille de menthe',a:'comté, jambon cru, salade de fenouil',l:'chair croquante, citron vert, air frais'}];
 // Repères du film, en hauteurs d'écran
 const D=innerWidth<861?2:3,Y0=1,PA=.8,W1=Y0+PA*2+.5,TOT=W1+D;$('film').style.setProperty('--film',(TOT+1)*100+'svh');
 $('gouts').style.top=Y0/(TOT+1)*100+'%';$('dedans').style.top=(W1+D*.34)/(TOT+1)*100+'%';
