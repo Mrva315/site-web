@@ -8,9 +8,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%2300658a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EM%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Montrevel Immobilier, agence à Aix-en-Provence"><meta property="og:description" content="Agence immobilière à Aix-en-Provence. Villas, maisons et appartements entre Marseille et Nice. Vente et estimation."><meta property="og:image" content="https://novatechdigital.fr/immobilier/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/immobilier/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/e/blanche-p.webp" fetchpriority="high" media="(orientation:portrait)">
-<link rel="preload" as="image" href="img/e/blanche-l.webp" fetchpriority="high" media="(orientation:landscape)">
-<link rel="stylesheet" href="../commun/intro.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/villa-d.webp" fetchpriority="high">
@@ -174,21 +171,8 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
-<script id="entree">
-{
-// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+<script src="../commun/gestes.js"></script>
 
-const PT=innerWidth<innerHeight;
-INTRO({fond:'#6aa6d8',police:'400 90px Marcellus',lq:['data:image/webp;base64,UklGRhIDAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggJAEAADAGAJ0BKhIAIAA+0VSjS6gkoyGwCAEAGglsAJ0yga/+zQQQEeB7pSjJ7HX4Hl6RqNDnr9xKGOy3XoAA/R3RJaX+CS+i3Ff7GivIGnBJ3Cm/H7a8gQbUj/R9ssSa+VwViuuU/8wneXDd0kvnUpXehV99RPlkGgxM6P+ozZ1V469U2d5Xf5FpkEOCSzETdnPxrn2Qbl23kRgN0f1U7Fc3BMK00qaBvy/poZUJOBfdxPcru/qP7gNgv1Y+WYAbVa9MbK20aHJndRlPimmhL/0XZv2oWS6/hH/iez8mD2EZXGoG6762CC6MJ2hQPUrqIBJ4agiANVdSTZmswUJw2PCfyJUIYNtf+AZ0e0HYc+4VazniO8HWpCHaFRsz7pnsRnN0AG4VIAA=','data:image/webp;base64,UklGRigDAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggOgEAABAGAJ0BKiAAFAA+0VSjS6gkoyGwCAEAGglsALEfGGdOUubtDak2C5j+cMSiv6Y85aroxhAcF0Yp9AD+tB7T+UvKZJ26xrb0TYyYbq8hbb/S1GIalitKhrJ7lYkKfDMOcMJUIVR4XOrtBaasrL59ADvqQPI9+Bsxr8XIy9SGc1HSBZr7OBHUAcWIPJx+M7b6Dpn32quqTAbnHOnOT2gGexNoXLe9B76SzHD6G6ycqxIdVrcDbtAX4+YLxbG88HcdlET33lcRLIacXLbiFpi6uqs1LLqooKrcrZ4YHuR7+/VjmR/sre3FTQxe6Mev9WMlp17Rw5f0s1uuR1i5x6rtD+n/tvDkByeXECM2pB3dajF9yTxuF3c4btmOnNxhpigSBTUvr/YPt9YtY5KM0uBjFD2t+9ytk+sIWAAA'],tape:({N,E,x,y})=>{const g=E('i','i-la',N);g.style.left=x+'px';g.style.top=y+'px';g.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1800,easing:'ease-out'}).onfinish=()=>g.remove()},
-plans:[{i:'blanche',d:2.2,c:[1.02,1.2,0,-2,2,0],ou:'ht',txt:['Quelque part,','au soleil…']},
-{i:'patio',d:1.9,c:[1.02,1.16,2,-1],t:'zoom',x:[.62,.6],y:[.42,.42],ou:'ht',txt:['une porte s\'ouvre.']},
-{i:'salon',d:2.1,c:[1,1.16,3,-2],t:'zoom',x:[.45,.35],y:[.5,.5],txt:['On pose','ses affaires,']},
-{i:'cuisine',d:1.9,c:[1.02,1.14,-3,2],t:'zoom',x:[.5,.62],y:[.38,.35],txt:['on se voit','dîner ici,']},
-{i:'chambre',d:1.9,c:[1.02,1.14,2,-1],t:'zoom',x:[.4,.15],y:[.42,.5],txt:['puis se réveiller là.']},
-{i:'villa',d:2.5,c:[1.2,1,0,0,2,0],t:'zoom',x:[.5,.42],y:[.4,.42],ou:'ht',txt:['Bienvenue','chez vous.']}]});
-}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#visite">Visiter</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
 
 <main>

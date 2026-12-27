@@ -8,9 +8,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%234b2c6e%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EA%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Maison Aubry, coiffeur à Lille"><meta property="og:description" content="Coiffeur à Lille pour femmes, hommes et enfants. Coupe, couleur et boucles, sans prévenir. Essayez une couleur en ligne."><meta property="og:image" content="https://novatechdigital.fr/coiffure/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/coiffure/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/e/salon-p.webp" fetchpriority="high" media="(orientation:portrait)">
-<link rel="preload" as="image" href="img/e/salon-l.webp" fetchpriority="high" media="(orientation:landscape)">
-<link rel="stylesheet" href="../commun/intro.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/longueurs-e.webp" media="(max-width:860px)" fetchpriority="high">
@@ -153,20 +150,8 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
-<script id="entree">
-{
-// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+<script src="../commun/gestes.js"></script>
 
-const PT=innerWidth<innerHeight;
-INTRO({fond:'#e9b9bf',police:'500 90px Kalnia',lq:['data:image/webp;base64,UklGRsoCAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg3AAAAJAFAJ0BKhIAIAA+0VSlTagkIyIwGAgBABoJZQDM0YtLWWOfWh8s2AMG6u3RvvTh6ra+x2RcAP72ECIhD3hh3t1CgsoyBnXL5guRGO225oFKGZRVmQp/kBIFm1YUxVtlXsNzHHWfpwt7LrAGOHJSHLMQ6q/TIvQUdullIVlAPVXkAHuhEFLOwcIza7jaYbuSHWqbR9c+Xf/z1jIGG8SPT7oQvB3pqgRqp/VZUxN6KO71IgzVGiDuYg/+JoObtfxm6k7ulhBc2ibjGvV2gyuC+Lsk1aCO7+m9E8l4QAA=','data:image/webp;base64,UklGRvYCAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggCAEAANAFAJ0BKiAAFAA+0VajS6gkoyGwCAEAGgljAM453RV8Nv1qOiv8rF0m+godme9zVmIx9NRBK0AA/u1RfHcRAayPmec2gKXY+WvcxR3rEG1GS3B+Kf7ZsbflWHqTUl4R6wScpdeQYZNMAafTrhipkQYXG8EUE9c+PDQ6m4iFJfVd3QD/k8RISQHQ19wAElQbfkpxCnXXVOGS5aO75jlsd4jSzXv3SzvzUXmn41z8f4IT8icor15vWzdaxMwrd+nJfKAbtHVfqP9EdXHXN5vy8YHL1iIENKhapUuz4ASJMm8b1OxJx7EbHFse0a8VZ0wQQy4q0+/B4L4q3g0igEBnbeDkmRPc5AAAAA=='],
-plans:[{i:'salon',d:2,c:[1.18,1.04,-3,2],ou:'ht cl enc',txt:['Asseyez-vous.']},
-{i:'lavage',d:2.2,c:[1.02,1.14,1,-1],t:'volet',a:-14,txt:['On prend','le temps.']},
-{i:'sechoir',d:2,c:[1.14,1.03,3,-1],t:'volet',a:166,txt:['Un geste,','puis un autre.']},
-{i:'longueurs',d:2.1,c:[1.02,1.13,0,0,-1,1],t:'volet',a:-14,txt:['Vos longueurs,']},
-{i:'boucles',d:2.6,c:[1.16,1.02,0,0,2,0],t:'volet',a:76,tr:1.05,txt:['vos boucles,','votre style.']}]});
-}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Maison Aubry</b><a href="#prestations">Prestations</a><a class="h" href="#visite">La coupe</a><a class="h" href="#salon">Le salon</a><a href="#horaires">Horaires</a></header>
 <main>
 <section class="hero" id="roue" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Les styles du salon">

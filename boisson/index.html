@@ -8,9 +8,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231a0a05%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffb347%22%3EO%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="ORVANE, boisson pétillante"><meta property="og:description" content="Trois goûts, une canette et un pack à composer. Site de démonstration."><meta property="og:image" content="https://novatechdigital.fr/boisson/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/boisson/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/e/soleil-p.webp" fetchpriority="high" media="(orientation:portrait)">
-<link rel="preload" as="image" href="img/e/soleil-l.webp" fetchpriority="high" media="(orientation:landscape)">
-<link rel="stylesheet" href="../commun/intro.css">
 <meta name="theme-color" content="#1a0a05">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,20 +93,8 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
-<script id="entree">
-{
-// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+<script src="../commun/gestes.js"></script>
 
-const PT=innerWidth<innerHeight;
-INTRO({fond:'#1a0a05',police:'italic 400 90px "Instrument Serif"',lq:['data:image/webp;base64,UklGRpIDAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggpAEAABAIAJ0BKhIAIAA+0VSjS6gkoyGwCAEAGglsAJ0yhH4w2fM88A5/Bi7NwGLO5z/p/fzCMXQpj/SQwwZiX9bTWnyYa64wCvN2mAAA/eI2LkJ6bBXz5eSznEsd0zIg8hNxjBUPZ4PDbrabfYbEBTfLaeA1ivUjpzQWKCmE6nMLev70s6cJSc4UT+YXkZhfm5ICrq6QYq84LRpS29Xlq1Ds8Wkpe6uuRtLkncrBxW+xtb+z9goq/DKe/WZzUjdOj4t4xxr/3tkaW8r6AMpSwRjF4MvBVLe25+h35mkFggvuCDfTb+M41x216FlEH2GefTefiaGzG+wt9l+vTNaZ4T9tRgRQM7LinHfEb5nkxI8pzzq1F1pzKebTfvsWV0OKPmz0kHuevKq20XBe9fAaQJW/7i33eaZkFXAUaTkWDfQAgA3sn5h6p/uaIN+wAyPOBX6L1rxDGQ/nPYXRgMKC0SGqEj3xY2jqPF/HORwRPi5xPfmvkPpBnR+sBqh6CedyWTQUG/TivAGz4NJz8pPGk57HwewEA8sRArTQT+S/UW4PgXwhzxgAAA==','data:image/webp;base64,UklGRjoDAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggTAEAALAGAJ0BKiAAFAA+0VqmTigko6IoCqkAGglsAJ0yhHSGgDlgxnbEALY2WEThjykXVbFkM3hbE9NYeLSSkmcQAP72jjn7Ry3/vw7V371ig2oPsyws5mYgfeFpDnNoEyod9f2ODdp6Rl8lxAiuxT9yeeI1wIcYZ/j8tniBpN57oiBszNa7z1c+61dSq0S+0NSd1dfYPp4R3pBgFrCd2ReY09OhcIYhMMiPJdWzueKsqjMFj/svXtphqIUqUZQiAnNFeTRZEnHmkx64qk397VX5i+AKSX+FbLPOWnHKvvXo3EyK5OFtz9J63FsyJ2K+YThO6wwIIlvrMgVI9ypcR0Io/Ene5WxZk0o7ohPUL9KBZfQ+2JP+fpEhzMn9g4xIhgOaZFLbFaM2VUIkK69OezmFjig6QL04DEWVK4EVsew+T0z4hn1Zvm7nlDX7DgAA'],attend:1,tape:({N,Sc})=>{Sc.animate([{transform:'none'},{transform:'scale(1.02) rotate(-.6deg)'},{transform:'scale(.995) rotate(.4deg)'},{transform:'none'}],{duration:480,easing:'ease-out'})},sortie(){window.CHUTE=performance.now()+120},
-plans:[{i:'soleil',d:2.5,c:[1.16,1.02,3,0,2,0],dec:1,sz:1.05,txt:['Le soleil','d\'une orange,']},
-{i:'nuit',d:2.3,c:[1.02,1.15,-3,1],t:'volet',a:-10,tr:.9,dec:1,sz:1.06,txt:['la nuit','d\'une framboise,']},
-{i:'frais',d:2.3,c:[1.15,1.02,3,-1],t:'volet',a:170,tr:.9,dec:1,sz:1.05,txt:['le croquant','d\'une poire,']},
-{i:'ferme',d:1.7,c:[1.3,1.14],t:'zoom',tr:.9,x:[.5,.6],y:[.3,.4],txt:['et puis…']},
-{i:'clac',d:2.2,c:[1.14,1.3],t:'fondu',tr:.16,txt:['clac.']}]});
-}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
 <section id="film" aria-label="Découvrir ORVANE">
@@ -305,6 +290,6 @@ window.OR.scene={R,T,S1,K1,CAN,canette,lampes,env};
 window.E3P=1;if(window.CHUTE==null&&!window.INTRO?.v)window.CHUTE=performance.now();
 }catch(e){console.warn('3D indisponible',e);document.documentElement.classList.add('plat');delete window.RENDU;window.E3P=1}
 </script>
-<noscript><style>#ent{display:none}</style></noscript>
+
 </body>
 </html>

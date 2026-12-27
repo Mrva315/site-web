@@ -8,9 +8,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%220%22%20fill%3D%22%231f2a44%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ED%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Delorme &amp; Vasseur, architectes à Nantes"><meta property="og:description" content="Architectes à Nantes. Maisons neuves, extensions et rénovations, dessinées à la main et suivies sur le chantier."><meta property="og:image" content="https://novatechdigital.fr/architecte/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/architecte/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/e/plan-p.webp" fetchpriority="high" media="(orientation:portrait)">
-<link rel="preload" as="image" href="img/e/plan-l.webp" fetchpriority="high" media="(orientation:landscape)">
-<link rel="stylesheet" href="../commun/intro.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/soir-800.webp" media="(max-width:860px)" fetchpriority="high">
@@ -176,20 +173,8 @@ header a.ret{background:none}/* Gestes : réglages du site */
 </style>
 </head>
 <body>
-<script src="../commun/gestes.js"></script><script src="../commun/intro.js"></script>
-<script id="entree">
-{
-// Entrée filmée : de vraies photos, puis le site. Bouger regarde autour, maintenir ralentit, toucher réagit
+<script src="../commun/gestes.js"></script>
 
-const PT=innerWidth<innerHeight;
-INTRO({fond:'#15171a',police:'500 90px Jost',lq:['data:image/webp;base64,UklGRhYDAABXRUJQVlA4WAoAAAAgAAAAEQAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggKAEAALAGAJ0BKhIAIAA+0VSiS6gkoyGwCAEAGglAF2LMB/gF6AeoGkpZh3eg28WJbs0jhybn2jPsWuU3hNHM920OAP7slUhYDCcWqu/E24T2Pe3ysSqZO56btZzNZolcchJ+6EzKtPuoP+XfF0RfZ27FZ7JeIXir4Dk0SeLDPLyDuYJF0xR7e27pklj4HtmoUoxE897qnpu0e+bqaaStXPvX2dcwzRapUg7r4XotlaO02bdc3Jub0gerlC5OOLJmJix7x5LZXybECpNep622r3NlXOr0mGd+Fdy01vP0Zd+h8JSYemTt+ssEyCvqJOZemAPja0+xdfuFqsyakVINsT2v8GhNog8l1S9ObY1vm7mKT5oIv41+X/eh/sJAzg8SZIp7uAPZWdv8FAAA','data:image/webp;base64,UklGRhgDAABXRUJQVlA4WAoAAAAgAAAAHwAAEwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggKgEAAHAGAJ0BKiAAFAA+0VSiS6gkoyGwCAEAGglAGRcOC4AiYN4ALmhujTBvGSjj9HB9h4FASiNSHl/qV8RTYAD+8Xxh7H2Z460kXVQ3dNQH4JH4c1/ZEt94TUuja3d5ugWWKsaQD3xaOK1Ld8ZjQ/vjzZFftNnXgNVzsP29v9xQat+Fn2SpyMAm2AyluKQwDSnXLW+yELMfEPi01bdZ3e3FxreCKB+GTp0wjyoT+qZWfz+EYt5fbRv1O8SQxyTPtfcSoZbpcK+BTEW9AoRO07uuIhdpVuaoXTkJaa5PsGfmWcducoUHxTCh+v4Lt5yr1GTZ3qK8xme2Pp+GhUoKmKFMgqwoA3wnNf9Quv4qW6yWNR5Cbw7myV+VDLQ/LDEZQCIQ+Ip++0x1MYvgAAA='],tape:({N,E})=>{const g=E('i','i-lu',N);g.animate([{opacity:0},{opacity:.5,offset:.25},{opacity:0}],{duration:1600,easing:'ease-out'}).onfinish=()=>g.remove()},
-plans:[{i:'plan',d:2.7,c:[1.12,1,-2,1,2,0],txt:['Tout part','d\'un trait.'],svg:PT?'<svg viewBox="0 0 100 180" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width=".55"><path d="M8 118H92"/><path d="M18 118V74"/><path d="M18 74H82"/><path d="M82 74V118"/><path d="M12 74L60 58L90 74"/><path d="M26 118V90H48V118"/><path d="M56 84H76V104H56Z"/><path d="M66 84V104"/></g></svg>':'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width=".3"><path d="M70 74H156"/><path d="M80 74V34"/><path d="M80 34H146"/><path d="M146 34V74"/><path d="M74 34L118 18L152 34"/><path d="M88 74V48H106V74"/><path d="M114 44H138V62H114Z"/><path d="M126 44V62"/></g></svg>'},
-{i:'facade',d:2.4,c:[1.16,1.02,0,0,3,-1],t:'lames',n:[4,7],tr:1.1,txt:['Le trait','devient un mur.']},
-{i:'sejour',d:2.4,c:[1,1.14,3,-3],t:'zoom',x:[.55,.3],y:[.55,.62],txt:['La lumière entre']},
-{i:'terrasse',d:2.2,c:[1.12,1.04,-4,4],t:'lames',n:[3,5],tr:1,txt:['et traverse','la maison.']},
-{i:'soir',d:2.8,c:[1.18,1,0,0,-2,0],t:'fondu',tr:1.1,txt:['Le soir,','elle reste.']}]});
-}
-</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Delorme &amp; Vasseur</b><a href="#proj">Projets</a><a href="#methode">Méthode</a><a class="h" href="#services">Missions</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a><i id="bar"></i></header>
 
 <main>
