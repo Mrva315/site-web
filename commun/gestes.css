@@ -78,3 +78,16 @@
 
 /* Téléphone couché : la pastille devient une flèche et laisse la place aux textes */
 @media(max-height:700px) and (orientation:landscape){.g-ret{left:auto;right:max(12px,env(safe-area-inset-right));width:44px;padding:0;justify-content:center}.g-ret span{position:absolute;opacity:0}}
+
+/* Petite flèche de retour vers la présentation, à gauche du nom, dans le style des boutons de l'en-tête */
+.g-tete>a.ret.ret:not(.g-g){display:grid!important;place-items:center;position:static!important;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:0!important;padding:0!important;border:0;border-radius:var(--g-ray)!important;background:var(--g-doux)!important;box-shadow:none!important;color:inherit;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.g-tete>a.ret.ret:active{transform:scale(.95)}
+.g-tete>a.ret.ret svg{width:20px;height:20px;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.g-tete>a.ret.ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.g-tete>a.ret.ret+b{border:0!important;padding-left:0!important;margin-left:calc(14px - var(--g-ec,0px))!important}
+@media(hover:hover){.g-tete>a.ret.ret:hover svg{transform:translateX(-3px)}}
+@media(max-width:600px){.g-tete>a.ret.ret+b{margin-left:calc(10px - var(--g-ec,0px))!important}}
+@media(prefers-reduced-motion:reduce){.g-tete>a.ret.ret,.g-tete>a.ret.ret svg{transition:none}}
+.g-tete>.g-out,.g-out>button{flex:none}
+@media(max-width:600px){.g-tete:has(>a.ret){gap:8px!important}}
+.g-tete>b.g-deux.g-deux{white-space:normal;font-size:16px;line-height:1.1}
