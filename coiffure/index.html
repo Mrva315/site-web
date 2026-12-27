@@ -15,8 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/longueurs-e.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/longueurs-d.webp" media="(min-width:861px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/degrade-e.webp" media="(max-width:860px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/degrade-d.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/boucles-d.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap"></noscript><script>var S,T,ongP,va,n=0,apresOnglet;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
@@ -118,7 +117,7 @@ footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}fo
 .hor .hx p{margin-top:14px;max-width:40ch}.hor .etat{display:flex;align-items:center;gap:12px;font-weight:700}.etat::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#c2452f}.etat.ouv::before{background:#1f9d55}
 .sem .j{transition:transform .8s var(--e,cubic-bezier(.2,.8,.2,1)) calc(var(--i)*70ms),opacity .5s calc(var(--i)*70ms)}.sem.att .j{opacity:0;transform:translateY(40px)}
 @media(max-width:860px){.hor .in{grid-template-columns:minmax(0,1fr)}}
-.hor{background:var(--p)}.sem .j{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:18px;align-items:center;padding:15px 0;padding:13px 24px;border-radius:30px;background:#ffffff80;margin-bottom:8px}.sem span{white-space:nowrap;font-variant-numeric:tabular-nums}.sem i{height:1px;background:#1b121540}.sem .auj{background:var(--k);color:#fff}.sem .auj i{background:#fff6}.sem .fer{background:none}
+.hor{background:var(--p)}.sem .j{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:18px;align-items:center;padding:15px 0;padding:13px 24px;border-radius:30px;background:#ffffff80;margin-bottom:8px}.sem span{white-space:nowrap;font-variant-numeric:tabular-nums}.sem i{height:1px;background:#1b121540}.sem .auj{background:var(--k);color:#fff}.sem .auj i{background:#fff6}.sem .fer:not(.auj){background:none}
 /* Retour vers la présentation */
 header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
 header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
@@ -148,7 +147,7 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 @media(max-width:480px){.row{gap:0 12px}.row .f{font-size:23px}#sel .k{width:calc(50% - 6px)}}
 /*f3*/#film{--f3b:radial-gradient(75% 70% at 55% 42%,#fbdcd8,#f2b3ba 80%);--f3e:#1b1215;--f3w:#c8202f;--f3t:26vw;--f3tt:26vw;--f3bas:215px;--f3h:560vh}
 #film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
-#film .g-msg{margin:0;min-height:1.3em;font-size:15px}
+#fcoul{max-width:100%}#film .g-msg{margin:0;min-height:1.3em;font-size:15px}
 @media(min-width:861px){#film .f3k{bottom:76px}#film .f3t{top:40%;width:30vw}}/*/f3*/
 /*film*/:root{--i-f:500 48px/1.1 Kalnia,serif;--i-ls:-.035em;--i-s:clamp(36px,5.2vw,86px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}.i-t.enc{color:#241c22}/*finfilm*/
 </style>
@@ -168,7 +167,7 @@ plans:[{i:'salon',d:2,c:[1.18,1.04,-3,2],ou:'ht cl enc',txt:['Asseyez-vous.']},
 {i:'boucles',d:2.6,c:[1.16,1.02,0,0,2,0],t:'volet',a:76,tr:1.05,txt:['vos boucles,','votre style.']}]});
 }
 </script>
-<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Maison Aubry</b><a href="#prestations">Prestations</a><a class="h" href="#visite">La coupe</a><a class="h" href="#salon">Le salon</a><a href="#horaires">Horaires</a></header>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Maison Aubry</b><a href="#prestations">Prestations</a><a class="h" href="#visite">La coupe</a><a class="h" href="#salon">Le salon</a><a href="#horaires">Horaires</a></header>
 <main>
 <section class="hero" id="roue" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Les styles du salon">
  <div id="mg" aria-hidden="true"></div><div id="tour"></div>
@@ -249,9 +248,9 @@ par(document.querySelector('.hero'));
 // Horaires de la semaine, jour en cours et ouverture en direct
 {
 const J=[null, null, [9.5, 19.5], [9.5, 19.5], [9.5, 19.5], [9.5, 19.5], [9.5, 19.5]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
-const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris',hourCycle:'h23'})),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
 if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
-E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=d==j&&ferie(n)?null:J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
 }
 </script>

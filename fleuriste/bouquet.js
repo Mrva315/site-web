@@ -19,7 +19,7 @@ const v=new T.Vector3,q=new T.Quaternion,q1=new T.Quaternion,eu1=new T.Euler,qb=
 const tx=document.querySelectorAll('.gt'),hd=document.querySelector('#gs header');let choisi=-1,ch=0,to=.3;
 // Les fleurs éparpillées : chacune a sa case, jamais coupée par le bord, jamais sur le texte
 const cases=(W,H,s)=>{const ha=(hd?.offsetHeight||64)+4,z=s?{x:6,y:ha+Math.min(W*.13,56),w:W-12,h:tx[0].offsetTop-ha-Math.min(W*.13,56)-6}:{x:W*.43,y:ha,w:W*.57-14,h:H-ha-14},r=s?(z.h>330?[3,2,3,2]:z.h>220?[3,2,3]:[4,3]):[4,3,4,3],L=[],n=Math.max(...r),cw=z.w/n,chh=z.h/r.length,R=Math.min(cw,chh*1.12)*.5;r.forEach((k,j)=>{for(let i=0;i<k;i++)L.push([z.x+cw*(i+.5+(n-k)/2),z.y+chh*(j+.5)])});return{L,R}};let CA=null,cle='';
-return{tape(x,y){if(e.p<.6)return;let b=1e9,k=-1;TE.forEach((m,i)=>{if(!m.montre)return;v.copy(m.position).project(cam);const d=Math.hypot((v.x*.5+.5)*e.W-x,(.5-v.y*.5)*e.H-y)+v.z*4000;if(Math.hypot((v.x*.5+.5)*e.W-x,(.5-v.y*.5)*e.H-y)<e.H*.075&&d<b){b=d;k=i}});if(k>=0){choisi=k;ch=1;window.BQT.dit(TE[k].f)}},
+return{tape(x,y){if(e.p<.6)return;let b=1e9,k=-1;TE.forEach((m,i)=>{if(!m.montre)return;v.copy(m.position).project(cam);const d=Math.hypot((v.x*.5+.5)*e.W-x,(.5-v.y*.5)*e.H-y)+v.z*4000;if(Math.hypot((v.x*.5+.5)*e.W-x,(.5-v.y*.5)*e.H-y)<Math.max(24,RG[m.f]*m.scale.x/e.px(1)*.9)&&d<b){b=d;k=i}});if(k>=0){choisi=k;ch=1;window.BQT.dit(TE[k].f)}},
 maj(e,dt){type(true);const{W,H,p}=e,s=!(e.pc||W>H),T0=e.ent;const k0c=W+'x'+H+tx[0].offsetTop+'/'+tx[1].offsetTop;if(k0c!=cle){cle=k0c;CA=cases(W,H,s)}
 const ha=(hd?.offsetHeight||64),bas=s?tx[1].offsetTop:H-8,Ra=Math.min(s?W*.47:W*.235,(bas-ha)*.485),u=e.px(Ra)/1.8;
 // Le bouquet se tourne dans tous les sens, puis se redresse tout seul

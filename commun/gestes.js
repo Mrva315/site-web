@@ -68,7 +68,7 @@ const barre=(b,{travail,msg,ok='C\'est noté',demo=true,avant})=>{b=Q(b);const t
 const dit=h=>b.innerHTML=`<span class="g-la">${h}</span><i class="g-pr"></i>`;dit(t0);
 b.addEventListener('click',async()=>{if(oc)return;if(avant&&!avant())return;oc=true;b.style.minWidth=b.offsetWidth+'px';b.style.setProperty('--g-br',getComputedStyle(b).borderRadius);b.setAttribute('aria-busy',true);m.textContent='';b.classList.add('oc');const p=b.querySelector('.g-pr'),a=demo?p.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,easing:'ease-in-out',fill:'forwards'}):p.animate([{transform:'translateX(-30%) scaleX(.3)'},{transform:'translateX(100%) scaleX(.3)'}],{duration:1100,iterations:1/0,easing:'ease-in-out'});
 let r,ko=false;try{const w=Promise.resolve(travail());r=(await Promise.all([w,new Promise(z=>setTimeout(z,demo?900:500))]))[0]}catch(x){ko=true;r=x?.message||x}
-a.cancel();b.classList.remove('oc');b.removeAttribute('aria-busy');dit(ko?'Réessayer':`<svg class="g-co" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5 9-11"/></svg>${ok}`);if(r instanceof Node)m.replaceChildren(r);else m.textContent=r||'';oc=!ko&&!demo;if(!ko&&demo)setTimeout(()=>{if(!oc)dit(t0)},3200)});
+a.cancel();b.classList.remove('oc');b.style.minWidth='';b.removeAttribute('aria-busy');dit(ko?'Réessayer':`<svg class="g-co" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5 9-11"/></svg>${ok}`);if(r instanceof Node)m.replaceChildren(r);else m.textContent=r||'';oc=!ko&&!demo;if(!ko&&demo)setTimeout(()=>{if(!oc)dit(t0)},3200)});
 b.neuf=()=>{oc=false;dit(t0);m.textContent=''};return b};
 
 // 7. Menu et 8. Recherche, rangés dans l'en-tête

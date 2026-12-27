@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .cta:focus-visible{outline-color:#fff}.pan button:focus-visible{outline-color:var(--d)}
 .band{padding:clamp(76px,9vw,140px) var(--g);position:relative}
 .in{max-width:1728px;margin:auto}
-.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--r);color:var(--d);font-weight:600;text-decoration:none;transition:background .3s,transform .4s var(--e)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;background:var(--r);color:var(--d);font-weight:600;text-decoration:none;transition:background .3s,transform .4s var(--e)}
 .cta:hover{background:#fff;transform:translateY(-2px)}
 
 header{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--g);color:#fff}
@@ -180,6 +180,9 @@ body{background:var(--ny)}.pg,#carte,#lieu,.hor,.cui{background:none;color:#fff}
 @media(max-width:860px){.sans3d .sec3{left:9%;top:16%;width:82%}#sg .t{width:auto;right:var(--g)}#ig{grid-template-columns:repeat(5,52px);gap:7px 9px}#ig button{height:52px}#sg #im{min-height:3em;margin-top:12px}#sg .t+.t p{margin:8px 0 12px}#sg .la{font-size:15.5px}}@media(min-width:861px) and (max-height:720px){#sg .t+.t>h2+p{display:none}#ig{margin-top:14px}}@media(max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){#sg{min-height:100svh}#sg .t{width:46vw;right:auto;bottom:14px}#sg .t h1{font-size:28px}#sg .t+.t>h2+p,#sg .t>h1+p{display:none}#sg .t .cta{margin-top:12px}#ig{grid-template-columns:repeat(5,44px);margin-top:10px}#ig button{height:44px}#sg #im{font-size:15.5px;margin-top:8px}}/*/a3*/
 #sg .mot{transition:opacity .4s}#sg .mot.pale{opacity:0}
 /*film*/:root{--i-f:italic 500 48px/1.12 "Playfair Display",serif;--i-ls:-.02em;--i-br:0;--i-s:clamp(40px,5.8vw,96px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}.i-plus .va{position:absolute!important;left:28%;bottom:8%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffff30,#fff0);animation:vapeur 5s linear infinite;will-change:transform,opacity}.i-plus .v2{left:44%;animation-delay:-1.7s}.i-plus .v3{left:36%;animation-delay:-3.3s}@keyframes vapeur{0%{transform:translate(0,20%) scale(.5);opacity:0}30%{opacity:1}100%{transform:translate(-14%,-130%) scale(1.7);opacity:0}}.i-t.enc{color:#241c22}/*finfilm*/
+/* Sans 3D : le nom remplace la vignette, et rien n'invite à choisir un plat absent */
+.sans3d #ig{display:flex;flex-wrap:wrap;gap:6px}.sans3d #ig button{width:auto;height:32px;padding:0 11px;border-radius:16px;font-size:14.5px;color:var(--d)}.sans3d #ig button::after{content:attr(aria-label)}.sans3d #ig img,#film.plat .f3t:nth-of-type(3){display:none}
+@media(max-width:600px){.cui .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){footer .in{grid-template-columns:1fr;gap:26px}}
 </style>
 </head>
@@ -197,7 +200,7 @@ plans:[{i:'chef',d:2.3,c:[1.18,1.03,0,0,-3,1],txt:['Les lampes','s\'allument.'],
 {i:'table',d:3,c:[1.02,1.15,1,-1,0,1],t:'zoom',x:[.5,.5],y:[.45,.5],ou:'ht',txt:['et c\'est servi.'],plus:VAP}]});
 }
 </script>
-<header id="hd"><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>La Table de Marceau</b><a href="#film">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#horaires">Horaires</a></header>
+<header id="hd"><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>La Table de Marceau</b><a href="#film">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#horaires">Horaires</a></header>
 
 <main>
 <section id="lev" aria-label="Une assiette, ingrédient par ingrédient"><div id="sg"><b class="mot" aria-hidden="true">Marceau</b><canvas id="c3" role="img" aria-label="Une assiette en trois dimensions, ingrédient par ingrédient. Tournez-la avec le doigt ou la souris."></canvas><img class="sec3" src="img/platp1.webp" alt="" loading="lazy"><div id="las" aria-hidden="true"></div>
@@ -267,11 +270,11 @@ const fit=(e,w,h=1e9)=>{e.style.fontSize='100px';const s=Math.min(w/e.offsetWidt
 const I=[['Saumon rôti','Doré côté peau, encore rosé au cœur. Il se défait en grandes lamelles.'],['Œuf mollet','Blanc ferme, jaune coulant. Il fait la sauce à lui tout seul.'],['Tomate cerise','Coupée en deux, juteuse et un peu acide. Elle réveille le poisson.'],['Concombre','En rondelles fines, avec sa peau. Le croquant et la fraîcheur.'],['Maïs doux','Des grains tendres et sucrés, qui éclatent sous la dent.'],['Chou rouge','Émincé très fin, cru. Il apporte la mâche et la couleur.'],['Jeunes pousses','Des feuilles tendres, à peine assaisonnées au dernier moment.'],['Fèves','Pelées une à une, vert vif. Leur goût est doux, presque beurré.'],['Avocat','En éventail, bien mûr. Il donne du fondant à l\'assiette.'],['Radis','Tranché très fin, il pique un peu et croque beaucoup.']],on=new Set([0,1,2,3,4,5,6,7]);
 $('las').innerHTML=I.map((n,i)=>`<span class="la" data-i="${i}">${n[0]}</span>`).join('');
 $('ig').innerHTML=I.map((n,i)=>`<button id="ig${i}" aria-label="${n[0]}" title="${n[0]}"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></button>`).join('');
-const dit=i=>{$('im').innerHTML=`<b>${I[i][0]}.</b> ${I[i][1]}`},etat=()=>I.forEach((_,i)=>$('ig'+i).setAttribute('aria-pressed',on.has(i)));I.forEach((n,i)=>$('ig'+i).onclick=()=>{if(on.has(i)){on.delete(i);$('im').textContent=on.size?n[0]+' : retiré de l\'assiette.':'Assiette vide : touchez un ingrédient pour commencer.'}else{on.add(i);dit(i)}etat()});etat();dit(0);window.ASS={on,dit,b:null};
+const dit=i=>{$('im').innerHTML=`<b>${I[i][0]}.</b> ${I[i][1]}`},etat=()=>I.forEach((_,i)=>$('ig'+i).setAttribute('aria-pressed',on.has(i)));I.forEach((n,i)=>$('ig'+i).onclick=()=>{if(on.has(i)){on.delete(i);$('im').textContent=on.size?'Retiré de l\'assiette : '+n[0].toLowerCase()+'.':'Assiette vide : touchez un ingrédient pour commencer.'}else{on.add(i);dit(i)}etat()});etat();dit(0);window.ASS={on,dit,b:null};
 let R=0,B=0,F=0,TT=[0,0];const mt=$('sg').querySelector('.mot'),TX=$('sg').querySelectorAll('.t');
 const paint=p=>{const W=$('sg').offsetWidth,H=$('sg').offsetHeight,s=W<861&&W<H;if(R!=W+H*1e4){R=W+H*1e4;TT=[...TX].map(t=>t.offsetTop);const f=fit(mt,W*.9,s?1e9:Math.min(H*.5,(Math.min(...TT)-84)/.66)),y0=s?H*.1:76-f*.16;mt.style.top=y0+'px';B=y0+f*.88;F=f}
  const k=sm(p,.5,.7),T0=TT[0]+(TT[1]-TT[0])*k,h0=B-F*(s?.18+.3*k:.18),d=s?Math.min(W*.9,T0-h0-6):Math.min(W*.44,H*.74);ASS.b={x:s?W*.5:W*.69,y:s?h0+(T0-h0)/2:H*.58,d};
- const v=$('vap');if(v&&window.E3P&&!window.A3){v.style.cssText=`left:${ASS.b.x-d/2}px;top:${ASS.b.y-d/2}px;width:${d}px;height:${d}px;opacity:${sm(p,.72,.9).toFixed(2)}`;v.classList.toggle('on',p>.7)}TX[0].classList.toggle('on',p<.56);TX[1].classList.toggle('on',p>=.56);mt.classList.toggle('pale',!s&&H<760&&p>=.5)};
+ const v=$('vap');if(v&&window.E3P&&!window.A3){v.style.cssText=`left:${ASS.b.x-d/2}px;top:${ASS.b.y-d/2}px;width:${d}px;height:${d}px;opacity:${sm(p,.72,.9).toFixed(2)}`;v.classList.toggle('on',p>.7)}TX[0].classList.toggle('on',p<.56);TX[1].classList.toggle('on',p>=.56);mt.classList.toggle('pale',!s&&p>=.5&&TT[1]<parseFloat(mt.style.top)+F*.95)};
 $('sg').insertAdjacentHTML('beforeend','<div id="vap" aria-hidden="true"><i></i><i></i><i></i></div>');const VP=$('vap');pol(()=>{R=0});pin($('lev'),$('sg'),paint);par($('sg'));
 
 // Assiette à partager : quatre quarts, quatre vrais plats
@@ -279,17 +282,17 @@ const K=['Saumon croustillant','Jardin complet','Saumon et haricots verts','Sala
 const im=i=>`<img src="img/platp${i+1}.webp" alt="" draggable="false">`;
 $('pt').innerHTML=Q.map(q=>`<button id="q${q}" style="--p:${arc(q)}">${im(q)}</button>`).join('');$('pl').innerHTML=Q.map(q=>`<button id="r${q}"></button>`).join('');
 const lab=q=>{$('r'+q).innerHTML=`${im(Q[q])}<span><span class="f">${K[Q[q]]}</span><br><small>${WH[q]}</small></span><small>Changer</small>`;$('q'+q).setAttribute('aria-label',`${WH[q]} : ${K[Q[q]]}. Changer`)};
-const chg=(q,n,dl=0)=>{if(n==Q[q])return;Q[q]=n;lab(q);const b=$('q'+q);b.insertAdjacentHTML('beforeend',im(n));const e=b.lastChild;while(b.children.length>2)b.firstChild.remove();if(!calm)e.animate([{transform:'rotate(-100deg) scale(1.25)',clipPath:'circle(0%)'},{transform:'none',clipPath:'circle(75%)'}],{duration:900,delay:dl,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
-Q.forEach((_,q)=>{lab(q);$('q'+q).onclick=$('r'+q).onclick=()=>chg(q,(Q[q]+1)%4)});$('mel').onclick=()=>{let m;do m=[0,1,2,3].sort(()=>Math.random()-.5);while(m.filter((v,q)=>v==Q[q]).length>1);m.forEach((v,q)=>chg(q,v,q*90))};lirePart=()=>[0,1,2,3].map(i=>[Q.filter(v=>v==i).length,K[i]]).filter(v=>v[0]).map(v=>`${v[0]} part${v[0]>1?'s':''} de « ${v[1]} »`).join(', ');viderPart=()=>[0,1,2,3].forEach(q=>chg(q,q,q*90));
+const chg=(q,n,dl=0)=>{if(n==Q[q])return;Q[q]=n;lab(q);const ms=document.querySelector('.kb .g-msg');if(ms)ms.textContent='';const b=$('q'+q);b.insertAdjacentHTML('beforeend',im(n));const e=b.lastChild;while(b.children.length>2)b.firstChild.remove();if(!calm)e.animate([{transform:'rotate(-100deg) scale(1.25)',clipPath:'circle(0%)'},{transform:'none',clipPath:'circle(75%)'}],{duration:900,delay:dl,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
+Q.forEach((_,q)=>{lab(q);$('q'+q).onclick=$('r'+q).onclick=()=>chg(q,(Q[q]+1)%4)});$('mel').onclick=()=>{let m;do m=[0,1,2,3].sort(()=>Math.random()-.5);while(m.filter((v,q)=>v==Q[q]).length>1);m.forEach((v,q)=>chg(q,v,q*90))};lirePart=()=>[0,1,2,3].map(i=>[Q.filter(v=>v==i).length,K[i]]).filter(v=>v[0]).map(v=>`${v[0]} part${v[0]>1?'s':''} de « ${v[1]} »`).join(', ');viderPart=()=>[0,1,2,3].forEach(q=>chg(q,q,q*90));
 }
 </script>
 <script id="horaire">
 // Horaires de la semaine, jour en cours et ouverture en direct
 {
 const J=[[19, 23], null, [19, 23], [19, 23], [19, 23], [19, 23], [19, 23]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
-const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris',hourCycle:'h23'})),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
 if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
-E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=d==j&&ferie(n)?null:J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
 }
 </script>

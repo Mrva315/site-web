@@ -22,7 +22,7 @@ const f=ext(s=>{man(s);s.bezierCurveTo(.03,.05,.1,.06,.1,.2);for(const x of[.1,.
 // La vapeur
 const NV=tel?14:26,tv=toile(128,128,x=>{const d=x.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'#ffffff');d.addColorStop(1,'#ffffff00');x.fillStyle=d;x.fillRect(0,0,128,128)}),VA=Array.from({length:NV},(_,i)=>{const s=new T.Sprite(new T.SpriteMaterial({map:tv,color:0xffe6da,transparent:true,opacity:0,depthWrite:false,rotation:al(i)*6}));scene.add(s);return s});
 let mq=-1,k=0,tour0=0,chg=-1,main=0;const NOM=['Saumon croustillant','Jardin complet','Saumon et haricots verts','Salade de la nuit'];
-const dit=i=>{const d=document.getElementById('fdit');if(d&&window.PLD)d.textContent=PLD[i]};dit(0);const ong=G.onglets({cible:'#fplat',nom:'Le plat du soir',liste:NOM.map(t=>({t})),change:i=>{dit(i);chg=calm?-1:0;main=i;if(calm)k=i}});
+const dit=i=>{const d=document.getElementById('fdit');if(d&&window.PLD)d.textContent=PLD[i]};dit(0);const ong=G.onglets({cible:'#fplat',nom:'Le plat du soir',liste:NOM.map(t=>({t})),change:i=>{dit(i);chg=calm?-1:chg<0?0:chg<.44?chg:.38*(1-cl((chg-.5)/.5));main=i;if(calm)k=i}});
 return{tape(){if(e.p>.84)ong.va((main+1)%4,1);else e.vx+=9},maj(e,dt){const p=e.p,pc=e.pc,a=calm?1:ou(cl(e.t/1.3));let q=p<.36?0:p<.5?1:p<.64?2:3;
 // La cloche se soulève, redescend, et le plat a changé
 let lev=pas(p,[[.14,0],[.28,1],[.33,1],[.365,0],[.42,1],[.47,1],[.505,0],[.56,1],[.61,1],[.645,0],[.72,1]]);if(p>.84){if(chg>=0){chg+=dt/1.5;lev=chg<.4?1-sm(chg,0,.38):sm(chg,.5,1);if(chg>.44)k=main;if(chg>=1)chg=-1}q=k}else{chg=-1;if(p<.7)k=main=3;q=q}

@@ -13,8 +13,7 @@
 <link rel="stylesheet" href="../commun/intro.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/villa-e.webp" media="(max-width:860px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/villa-d.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/villa-d.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap"></noscript><script>var B,els,liste,ongT,apresListe,SEUL=false,FAV;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
@@ -118,7 +117,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff66;padding-top:20px;fo
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* Nom complet sur une ligne : au téléphone, un seul lien reste */
 header b{white-space:nowrap}
-@media(max-width:480px){header b{font-size:22px}header a{display:none}header a:last-of-type{display:inline-flex!important}}
+@media(max-width:480px){header b{font-size:22px}header a{display:none}header a:last-of-type{display:inline-flex!important}}@media(max-width:389px){header b{font-size:5.2vw}}
 /* Le nom derrière le toit, puis on avance jusqu'à la baie */
 .ciel{position:absolute;inset:0;background:linear-gradient(#1e5fae,#3f88d8 45%,#6fabe6)}
 .shot .mt{position:absolute;left:50%;top:0;font:400 100px/1 Marcellus,Optima,serif;letter-spacing:-.04em;white-space:nowrap;color:#fff;will-change:transform}
@@ -134,7 +133,7 @@ footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}fo
 .hor .hx p{margin-top:14px;max-width:40ch}.hor .etat{display:flex;align-items:center;gap:12px;font-weight:700}.etat::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#c2452f}.etat.ouv::before{background:#1f9d55}
 .sem .j{transition:transform .8s var(--e,cubic-bezier(.2,.8,.2,1)) calc(var(--i)*70ms),opacity .5s calc(var(--i)*70ms)}.sem.att .j{opacity:0;transform:translateY(40px)}
 @media(max-width:860px){.hor .in{grid-template-columns:minmax(0,1fr)}}
-.hor{background:var(--soft)}.hor .in{grid-template-columns:minmax(0,1fr)!important}.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.sem .j{display:flex;flex-direction:column;gap:34px;justify-content:space-between;background:#fff;border-radius:18px;padding:22px 18px;min-height:150px}.sem i{display:none}@media(max-width:860px){.sem{grid-template-columns:minmax(0,1fr);gap:8px}.sem .j{flex-direction:row;justify-content:space-between;align-items:center;min-height:0!important;padding:14px 18px;aspect-ratio:auto!important}}.sem .auj{background:var(--blue);color:#fff}.sem .fer{opacity:.55}
+.hor{background:var(--soft)}.hor .in{grid-template-columns:minmax(0,1fr)!important}.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.sem .j{display:flex;flex-direction:column;gap:34px;justify-content:space-between;background:#fff;border-radius:18px;padding:22px 18px;min-height:150px}.sem i{display:none}@media(max-width:860px){.sem{grid-template-columns:minmax(0,1fr);gap:8px}.sem .j{flex-direction:row;justify-content:space-between;align-items:center;min-height:0!important;padding:14px 18px;aspect-ratio:auto!important}}.sem .auj{background:var(--blue);color:#fff}.sem .fer{opacity:.55}.sem .auj.fer{opacity:1}
 /* Retour vers la présentation */
 header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
 header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
@@ -147,7 +146,7 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 .rien{grid-column:1/-1;padding:40px 0}.fb:not([hidden]){display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:44px;padding:24px 26px;border-radius:20px;background:var(--soft)}.fb b{font:400 26px Marcellus,serif;margin-right:auto}.fb .g-msg{order:9;flex-basis:100%;margin:0}#seg{max-width:100%}
 .cap,.stage .ttl{bottom:clamp(74px,9vh,96px)}
 @media(max-width:860px){.dr{flex-direction:row;align-items:flex-end;justify-content:space-between;width:100%}#mp{width:118px;order:2}.cap{bottom:72px!important}.stage .ttl{bottom:74px}}@media(max-width:560px){#dots button{width:38px}}
-/*f3*/#film{--f3b:linear-gradient(#f7f9fb,#dfe5ec);--f3e:#0f1b2d;--f3w:#1f4bff;--f3t:35vw;--f3tt:42vw;--f3bas:128px;--f3h:600vh}#film .ph{color:#fff;text-shadow:0 1px 3px #0009,0 2px 22px #000c}
+/*f3*/#fpiece{max-width:100%}#film{--f3b:linear-gradient(#f7f9fb,#dfe5ec);--f3e:#0f1b2d;--f3w:#1f4bff;--f3t:35vw;--f3tt:42vw;--f3bas:128px;--f3h:600vh}#film .ph{color:#fff;text-shadow:0 1px 3px #0009,0 2px 22px #000c}
 #film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
 @media(min-width:861px){#film .f3k{bottom:92px}#film .f3t.mi{top:40%;width:26vw}}
 #film .f3m{font-family:Marcellus,Georgia,serif;font-weight:400}#film .f3s::after{transition:background .3s}@media(max-width:860px){#film{--f3v:#eaeff4}}#film:has(.ph.on) .f3s::after{background:linear-gradient(transparent,#0b1424d9)}#film:has(.f3t:nth-of-type(3).on) .f3s::after{height:34%}/*/f3*/
@@ -190,7 +189,7 @@ plans:[{i:'blanche',d:2.2,c:[1.02,1.2,0,-2,2,0],ou:'ht',txt:['Quelque part,','au
 {i:'villa',d:2.5,c:[1.2,1,0,0,2,0],t:'zoom',x:[.5,.42],y:[.4,.42],ou:'ht',txt:['Bienvenue','chez vous.']}]});
 }
 </script>
-<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#visite">Visiter</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#visite">Visiter</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
 
 <main>
 <section id="tour" aria-label="Visite d'une villa">
@@ -288,9 +287,9 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({type}));hot?.ready?.(d=>{if(t
 // Horaires de la semaine, jour en cours et ouverture en direct
 {
 const J=[null, [9.5, 19], [9.5, 19], [9.5, 19], [9.5, 19], [9.5, 19], [9.5, 19]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
-const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris',hourCycle:'h23'})),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
 if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
-E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=d==j&&ferie(n)?null:J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
 }
 </script>
@@ -309,9 +308,9 @@ addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEven
 const $=i=>document.getElementById(i);
 const peint=()=>{const n=FAV.v.length;$('fb').hidden=!n;$('fn').textContent=n>1?`${n} biens gardés`:'1 bien gardé';document.querySelectorAll('.co').forEach(b=>b.setAttribute('aria-pressed',FAV.v.includes(b.dataset.i)))};
 const iv=G.inter({cible:'#sf',texte:'Seulement mes favoris',change:v=>{SEUL=v;liste(1)}});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.co');if(!b)return;const i=b.dataset.i;FAV.v=FAV.v.includes(i)?FAV.v.filter(x=>x!=i):[...FAV.v,i];peint();if(SEUL)liste(1)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.co');if(!b)return;const i=b.dataset.i;FAV.v=FAV.v.includes(i)?FAV.v.filter(x=>x!=i):[...FAV.v,i];$('fb').querySelector('.g-msg').textContent='';peint();if(SEUL)liste(1)});
 G.barre('#dp',{travail:()=>`Démonstration : rien n'a été envoyé. L'agence vous enverrait les plans de : ${B.filter(b=>FAV.v.includes(b.i)).map(b=>b.n).join(', ')}.`});
-G.tenir({cible:'#fv',texte:'Retirer tous mes favoris',fait:()=>{FAV.v=[];SEUL=false;iv.met(false);liste(1);peint();$('biens').scrollIntoView({behavior:G.calm?'auto':'smooth'})}});
+G.tenir({cible:'#fv',texte:'Retirer tous mes favoris',fait:()=>{FAV.v=[];$('fb').querySelector('.g-msg').textContent='';SEUL=false;iv.met(false);liste(1);peint();$('biens').scrollIntoView({behavior:G.calm?'auto':'smooth'})}});
 apresListe=()=>{peint();relire()};const relire=G.incline('#grid .im')||(()=>{});apresListe();
 G.tete({texte:'Ville, type ou pièces',exemple:'Marseille',chercher:()=>B.map(b=>({t:b.n,s:`${b.v}, ${b.c} pièces, ${b.s} m²`,m:b.t+' '+b.x+' '+b.d,fait:()=>{SEUL=false;iv.met(false);ongT.va(0,1);liste(0)},el:()=>els.get(b)}))});
 }

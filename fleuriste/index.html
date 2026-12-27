@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Les Fleurs de Margaux, fleuriste</title>
-<meta name="description" content="Les Fleurs de Margaux, fleuriste : bouquets de saison et livraison. Site de démonstration.">
-<meta name="claude:search" content="Site vitrine d'un fleuriste fictif. Au défilement, une fleur découpée dans la photo s'ouvre et tourne pour révéler chaque saison. On choisit un bouquet, sa taille et le jour de livraison, et un calendrier montre les fleurs du mois. Vert d'eau, framboise et blanc. Florist, flower shop, landing page.">
+<meta name="description" content="Les Fleurs de Margaux, fleuriste : bouquets de saison à composer et à venir chercher. Site de démonstration.">
+<meta name="claude:search" content="Site vitrine d'un fleuriste fictif. Au défilement, une fleur découpée dans la photo s'ouvre et tourne pour révéler chaque saison. On choisit un bouquet et sa taille, et un calendrier montre les fleurs du mois. Vert d'eau, framboise et blanc. Florist, flower shop, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23c2185b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EM%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Les Fleurs de Margaux, fleuriste à Rennes"><meta property="og:description" content="Fleuriste à Rennes. Bouquets de saison, fleurs de quatre producteurs du coin. Composez votre bouquet et passez le chercher."><meta property="og:image" content="https://mrva315.github.io/site-web/fleuriste/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/fleuriste/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
@@ -66,7 +66,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 /* Composer */
 #bq{background:var(--m)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:40px}
-.cards button{border:0;background:none;padding:0;text-align:left}
+.cards button{align-self:start;border:0;background:none;padding:0;text-align:left}
 .cards span.i{display:block;height:clamp(250px,32vw,440px);border-radius:28px;overflow:hidden;transition:border-radius .8s var(--e)}
 .cards button:hover span.i{border-radius:28px 50% 28px 50%}
 .cards button[aria-pressed=true] span.i{border-radius:50% 50% 28px 28px;box-shadow:0 0 0 5px var(--f)}
@@ -121,7 +121,7 @@ h1{max-width:8.2em}
 /* Nom complet sur une ligne : au téléphone, un seul lien reste */
 header b{white-space:nowrap}
 @media(max-width:570px){header{gap:12px}header b{font-size:20px;margin-right:auto}header a{display:none}header a[href="#bq"]{display:inline-flex!important}}
-@media(max-width:359px){header b{font-size:17px}}
+@media(max-width:389px){header b{font-size:4.8vw}#frose button{padding:0 14px}}@media(max-width:359px){header b{font-size:4.5vw}}
 /* Petits téléphones : la feuille sombre ne passe plus sous le lien */
 @media(max-width:480px) and (max-height:720px){.ph img{object-position:17% 50%}}
 /* Les fleurs volent, puis se rassemblent en bouquet */
@@ -161,6 +161,8 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 .vol{position:absolute;left:0;top:0;width:clamp(90px,11vw,170px);height:auto;pointer-events:none;will-change:transform}.v2{width:clamp(48px,5.4vw,84px);filter:blur(2px);opacity:.8}.v6{width:clamp(130px,17vw,270px);filter:drop-shadow(0 18px 18px #0003)}
 .com{grid-template-columns:auto auto minmax(0,1fr)}#carte{align-self:end}#msg{grid-column:1/-1;min-height:0}.com .pre{grid-column:1/-1}.pre{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.pre .g-msg{flex-basis:100%}
 @media(max-width:860px){.stage .q{place-items:start}.stage .q h2{margin-top:84px;font-size:36px}.stage .cap{width:auto;right:var(--g);top:auto;bottom:74px;translate:none}.stage .cap .c{font-size:clamp(52px,15vw,96px)}.stage .cap p{font-size:17px;margin-top:10px;min-height:3.1em}#os{margin-top:14px}#os button{padding:0 14px;font-size:16px}.com{grid-template-columns:minmax(0,1fr)}.v6{width:104px}.gt{bottom:70px}}
+/* Téléphone couché : le texte à gauche, la fleur à droite, comme sur ordinateur */
+@media(max-width:860px) and (orientation:landscape){.stage .cap{right:auto;width:40vw;top:50%;bottom:auto;translate:0 -50%}.stage .cap .c{font-size:min(8vw,64px)}}
 /*f3*/#film{--f3b:radial-gradient(70% 70% at 55% 42%,#2b6356,#10302f 80%);--f3e:#fff;--f3w:#ffb39a;--f3t:28vw;--f3tt:27vw;--f3bas:128px;--f3v:#10302f;--f3h:560vh}
 #film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
 @media(min-width:861px){#film .f3k{bottom:92px}#film .f3t{top:40%;width:27vw}}
@@ -185,7 +187,7 @@ plans:[{i:'cosmos',d:2.2,c:[1.02,1.16,0,-1,3,-2],ou:'ht',txt:['Elles poussent','
 {i:'roses',d:3,c:[1.2,1.03,0,0,2,0],t:'zoom',tr:1.1,x:[.5,.5],y:[.35,.45],txt:['et elles repartent','avec vous.']}]});
 }
 </script>
-<section id="gat" aria-label="Un bouquet se compose"><div id="gs"><header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a class="h" href="#cal">Calendrier</a><a class="h" href="#horaires">Horaires</a></header><b class="mot" aria-hidden="true">Margaux</b><canvas id="c3" role="img" aria-label="Des fleurs en trois dimensions se rassemblent en bouquet. Tournez-le avec le doigt ou la souris."></canvas><img class="sec3" src="img/bouquet.webp" alt="" loading="lazy">
+<section id="gat" aria-label="Un bouquet se compose"><div id="gs"><header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a class="h" href="#cal">Calendrier</a><a class="h" href="#horaires">Horaires</a></header><b class="mot" aria-hidden="true">Margaux</b><canvas id="c3" role="img" aria-label="Des fleurs en trois dimensions se rassemblent en bouquet. Tournez-le avec le doigt ou la souris."></canvas><img class="sec3" src="img/bouquet.webp" alt="" loading="lazy">
  <div class="gt on"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, composés devant vous.</p><a class="cta" href="#bq">Choisir un bouquet</a></div>
  <div class="gt"><h2>Composez le vôtre</h2><p>Touchez une fleur pour l'ajouter ou la retirer. Glissez pour tourner le bouquet.</p><div id="ch" role="group" aria-label="Fleurs du bouquet"></div><p id="fm" role="status"></p><div class="pre"><a class="cta" href="#bq">Voir les bouquets</a><span id="vb"></span></div></div>
 </div></section>
@@ -217,7 +219,7 @@ const seg=[[0,.2],[.28,.46],[.53,.71],[.78,.95]],N=[6,8,12,7];let cur=0,at=-1;
 const CLE=['printemps','ete','automne','hiver'];let ici=false;const teinte=()=>{const r=document.documentElement;ici?r.dataset.saison=CLE[Math.max(0,at)]:delete r.dataset.saison};new IntersectionObserver(l=>{ici=l.at(-1).isIntersecting;teinte()},{rootMargin:'-50% 0px -50% 0px'}).observe($('sais'));const name=i=>{if(i==at)return;setTimeout(()=>{teinte();ongS.va(at,2)});const first=at<0;at=i;const put=()=>{$('c1').textContent=S[at][1];$('c2').textContent=S[at][2];$('cap').classList.remove('sw')};if(first||calm)put();else{$('cap').classList.add('sw');setTimeout(put,280)}};
 // Fleurs découpées sur trois plans : lointain flou, milieu, tout près
 const VOL=[['rosevif',8,20,.2],['gerbera',44,78,.2],['dahlia',92,30,.2],['peche',60,8,.2],['rose',30,92,.4],['tournesol',96,74,.4],['rose2',48,30,.4],['dahlia',88,102,.6],['peche',2,60,.6]],VE=VOL.map(([f,x,y,v])=>{const e=document.createElement('img');e.src=`img/${f}-d.webp`;e.alt='';e.className='vol v'+v*10;e.loading='lazy';$('stage').insertBefore(e,v==.6?$('cap'):$('stage').firstChild);return[e,x,y,v]});
-const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,t=W<861,D=t?Math.min(W*.58,H*.31):Math.min(W*.32,H*.47),cx=t?W*.5:W*.7,cy=t?H*.4:H*.51;let r=0;
+const paint=p=>{const W=$('stage').offsetWidth,H=$('stage').offsetHeight,t=W<861&&W<H,bas=$('cap').offsetTop,D=t?Math.min(W*.58,H*.31,(bas-20)/2):Math.min(W*.32,H*.47,W*.7-$('cap').offsetLeft-$('os').firstChild.offsetWidth-16),cx=t?W*.5:W*.7,cy=t?Math.min(H*.4,bas-8-D):H*.51;let r=0;
 seg.forEach(([a,b],i)=>{const q=io(cl((p-a)/(b-a))),f=F[i],n=seg[i+1]?io(cl((p-seg[i+1][0])/(seg[i+1][1]-seg[i+1][0]))):0,base=i?0:D*.42,Z=base+q*(D-base);
 f.style.visibility=Z>1&&n<1?'visible':'hidden';f.style.clipPath=`path("${flower(cx,cy,Z,q*2.2+p*2.4+i,N[i],.3-.12*q)}")`;f.firstChild.style.transform=`scale(${(1.3-.3*q+n*.2).toFixed(4)}) rotate(${((1-q)*-8).toFixed(2)}deg)`;if(q>.4)r=i});
 VE.forEach(([e,x,y,v],i)=>{const h=H*1.5,Y=(((y/100*H-p*(t?3:4)*H*v)%h)+h)%h-H*.25;e.style.transform=`translate(${(x/100*W).toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-50%) rotate(${(p*(i%2?140:-140)+i*40).toFixed(1)}deg)`;const g=t?(Y/H-.6)/.08:x<48?1-Math.abs(Y/H-.5)/.2+.4:0;e.style.opacity=(v==.2?.8:1)*(1-cl(g*(t?1:2.5)))});
@@ -225,8 +227,8 @@ const k=cl(p*22-.4);$('cap').style.opacity=k.toFixed(2);$('cap').style.visibilit
 versSaison=i=>{const s=$('sais'),v=[.24,.5,.75,.98][i];scrollTo({top:s.offsetTop+(s.offsetHeight-$('stage').offsetHeight)*v,behavior:calm?'auto':'smooth'})};
 const ongS=G.onglets({cible:'#os',nom:'Saisons',liste:S.map(s=>({t:s[1]})),change:i=>versSaison(i)});
 const goal=()=>{const t=$('sais');return cl((scrollY-t.offsetTop)/(t.offsetHeight-$('stage').offsetHeight))};
-cur=goal();paint(cur);addEventListener('resize',()=>paint(cur));
-if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{let run=false;const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)<=.00005){run=false;return}cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur);requestAnimationFrame(tick)},go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
+cur=goal();paint(cur);addEventListener('resize',()=>paint(calm?cur=goal():cur));
+if(calm)addEventListener('scroll',()=>paint(goal()),{passive:true});else{let run=false;const tick=()=>{const g=goal(),d=g-cur;if(Math.abs(d)<=.00005){run=false;ongS.va(at,2);return}cur=Math.abs(d)<.0004?g:cur+d*.14;paint(cur);requestAnimationFrame(tick)},go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
 
 // Bouquets
 B=[['pivoines','Le Champêtre','Tons crème et pêche, feuillage souple','42%'],['bouquet','Le Vif','Rouge et orange, tiges hautes','48%'],['renoncules','Le Gourmand','Fleurs rondes, rose et vanille','35%'],['roses','Le Classique','Roses de jardin, très parfumées','35%'],['tournesols','Le Plein soleil','Tournesols, rien d\'autre','50%'],['coeur','Le Déclaré','Roses, œillets et touches de jaune','35%']];
@@ -263,9 +265,9 @@ F.forEach((_,i)=>$('f'+i).onclick=()=>{if(on.has(i)){on.delete(i);$('fm').textCo
 // Horaires de la semaine, jour en cours et ouverture en direct
 {
 const J=[[9, 13], null, [9, 19.5], [9, 19.5], [9, 19.5], [9, 19.5], [9, 19.5]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
-const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris',hourCycle:'h23'})),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
 if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
-E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=d==j&&ferie(n)?null:J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
 }
 </script>

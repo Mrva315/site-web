@@ -155,7 +155,7 @@ plans:[{i:'noir',d:2.3,c:[1.18,1.03,0,0,-3,1],ou:'ht',txt:['Fermez les yeux.']},
 {i:'salle',d:2.6,c:[1.3,1,0,0,-3,0],t:'zoom',x:[.5,.5],y:[.35,.4],ou:'ht',txt:['Massilia Barber']}]});
 }
 </script>
-<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>Massilia Barber</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#horaires">Horaires</a></header>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Massilia Barber</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#horaires">Horaires</a></header>
 <main>
 <section class="hero"><div class="t"><h1>Coupe nette, barbe droite</h1><p>Barber shop à Marseille. Dégradés, ciseaux et rasage au coupe‑chou.</p><div class="kb"><a class="cta" href="#contact">Passer au shop</a><span id="ens"></span></div></div><div class="poles" id="poles" aria-hidden="true"></div></section>
 
@@ -184,7 +184,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const R='var(--r)',W='#fff',B='#0e1f63',P=[['coupe','#','chapeau',R,'fauteuil',W],['salle',R,'noir',W,'degrade','#'],['chapeau',W,'tondeuse',R,'produits','#']],O={salle:'50% 60%',coupe:'50% 40%',chapeau:'60% 40%',noir:'60% 40%'};
 const an=P.map((p,i)=>{const d=document.createElement('div');d.className='pole';const set=p.map(t=>t=='#'||t==R||t==W?`<div style="--h:64px;--c:${t=='#'?B:t}"></div>`:`<div style="--h:${[300,270,285][i]}px;--c:#111"><img src="img/${t}-800.webp" alt="" style="--o:${O[t]||'50% 50%'}"></div>`).join('');d.innerHTML=`<div class="str">${set.repeat(3)}</div>`;$('poles').append(d);const s=d.firstChild;return calm?null:s.animate([{transform:'none'},{transform:'translateY(-33.3333%)'}],{duration:[26000,19000,23000][i],iterations:Infinity,direction:i==1?'reverse':'normal'})});
 // Tout s'arrête quand les enseignes sortent de l'écran
-if(!calm){let l=scrollY,v=0,on=false,run=false;const tick=()=>{if(!on){run=false;return}const d=Math.abs(scrollY-l);l=scrollY;v+=(Math.min(d*.14,9)-v)*.1;an.forEach(a=>a.playbackRate=1+v);requestAnimationFrame(tick)};
+if(!calm){let l=scrollY,v=0,al=1,on=false,run=false;const tick=()=>{if(!on){run=false;return}const d=Math.abs(scrollY-l);l=scrollY;v+=(Math.min(d*.14,9)-v)*.1;al+=(($('poles').classList.contains('et')?0:1)-al)*.08;if(al<.002)al=0;an.forEach(a=>a.playbackRate=(1+v)*al);requestAnimationFrame(tick)};
 new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;an.forEach(a=>on?a.play():a.pause());if(on&&!run){run=true;l=scrollY;requestAnimationFrame(tick)}}).observe($('poles'));
 const b=document.querySelector('.str2');new IntersectionObserver(e=>b.style.animationPlayState=e.at(-1).isIntersecting?'':'paused').observe(b)}
 
@@ -228,9 +228,9 @@ pin($('cor'),$('cs'),paint);
 // Horaires de la semaine, jour en cours et ouverture en direct
 {
 const J=[null, null, [10, 20], [10, 20], [10, 20], [10, 20], [9, 19]],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],h=v=>`${v|0} h${v%1?' '+Math.round(v%1*60):''}`,ferie=d=>/^(1-0|25-11|1-4)$/.test(d.getDate()+'-'+d.getMonth());
-const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
+const S=document.getElementById('sem'),E=document.getElementById('etat');let vu='';const maj=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris',hourCycle:'h23'})),j=n.getDay(),m=n.getHours()+n.getMinutes()/60,o=ferie(n)?null:J[j];let t;
 if(o&&m>=o[0]&&m<o[1])t=`Ouvert, jusqu'à ${h(o[1])}`;else if(o&&m<o[0])t=`Fermé, ouvre aujourd'hui à ${h(o[0])}`;else for(let i=1;i<9;i++){const d=new Date(n);d.setDate(d.getDate()+i);const p=J[d.getDay()];if(p&&!ferie(d)){t=`Fermé, ouvre ${i==1?'demain':NJ[d.getDay()].toLowerCase()} à ${h(p[0])}`;break}}
-E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
+E.classList.toggle('ouv',t[0]=='O');if(t+j==vu)return;vu=t+j;E.textContent=t;S.innerHTML=[1,2,3,4,5,6,0].map((d,i)=>{const p=d==j&&ferie(n)?null:J[d];return`<div class="j${d==j?' auj':''}${p?'':' fer'}" style="--i:${i};--de:${p?(p[0]/24*100).toFixed(1):0}%;--z:${p?((p[1]-p[0])/24*100).toFixed(1):0}%"><b>${NJ[d]}</b><i></i><span>${p?`${h(p[0])} – ${h(p[1])}`:'Fermé'}</span></div>`}).join('')};maj();setInterval(maj,30000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){S.classList.add('att');new IntersectionObserver((l,o)=>{if(l.at(-1).isIntersecting){S.classList.remove('att');o.disconnect()}},{threshold:.25}).observe(S)}
 }
 </script>
@@ -248,7 +248,7 @@ addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEven
 {
 const $=i=>document.getElementById(i),FA=['Cheveux','Cheveux','Barbe','Barbe','Les deux'],TA=['Tout','Cheveux','Barbe','Les deux'];
 const ong=G.onglets({cible:'#fa',nom:'Prestations',liste:TA.map(t=>({t})),panneau:'#lst',change:i=>{let p=-1;L.forEach((_,k)=>{const v=!i||FA[k]==TA[i];$('l'+k).hidden=!v;if(v&&p<0)p=k});voir8(p)}});
-G.inter({cible:'#ens',texte:'Enseignes allumées',on:true,change:v=>{$('poles').classList.toggle('et',!v);$('poles').getAnimations({subtree:true}).forEach(a=>a.updatePlaybackRate(v?1:0));document.querySelector('.str2').classList.toggle('et',!v)}});
+G.inter({cible:'#ens',texte:'Enseignes allumées',on:true,change:v=>{$('poles').classList.toggle('et',!v);document.querySelector('.str2').classList.toggle('et',!v)}});
 G.tenir({cible:'#re',texte:'Remettre la mousse',fait:()=>mousse()});
 G.barre('#env',{travail:()=>`Démonstration : rien n'a été envoyé. Au shop, on saurait que vous venez pour « ${document.querySelector('#lst [aria-expanded=true] .x').textContent} ».`});
 G.incline('.vis',{force:.5});G.incline('.lieu>div',{force:.6});

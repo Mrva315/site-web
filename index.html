@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>MSK Website, création de sites vitrines</title>
+<title>Novatech Digital, création de sites vitrines</title>
 <meta name="description" content="Création de sites vitrines pour les professionnels et les particuliers. Découvrez dix exemples et composez votre devis.">
-<meta name="claude:search" content="MSK Website, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner dix sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile, boisson en 3D. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Fond clair dont la teinte change avec chaque site. Portfolio, web design.">
+<meta name="claude:search" content="Novatech Digital, portfolio de création de sites internet. Un écran panoramique en trois dimensions fait tourner dix sites : architecte, immobilier, restaurant, coiffure, sport, fleuriste, bijoux, barbier, automobile, boisson en 3D. Chaque site a sa scène en couleur, sur ordinateur et téléphone, avec un lien. Fond clair dont la teinte change avec chaque site. Portfolio, web design.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23111214%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EM%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="website"><meta property="og:title" content="MSK Website, création de sites vitrines"><meta property="og:description" content="Le site qui vous ressemble. Dix exemples à visiter et un devis à composer."><meta property="og:image" content="https://mrva315.github.io/site-web/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Novatech Digital, création de sites vitrines"><meta property="og:description" content="Le site qui vous ressemble. Dix exemples à visiter et un devis à composer."><meta property="og:image" content="https://mrva315.github.io/site-web/img/partage.jpg"><meta property="og:url" content="https://mrva315.github.io/site-web/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="barber/img/e/coupe-p.webp" fetchpriority="high" media="(orientation:portrait)">
 <link rel="preload" as="image" href="barber/img/e/coupe-l.webp" fetchpriority="high" media="(orientation:landscape)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap"></noscript>
 <link rel="stylesheet" href="commun/gestes.css">
 <style>
-@property --t{syntax:"<color>";inherits:true;initial-value:#e9e9e4}
-:root{transition:--t .9s ease;color-scheme:light;--t:#e9e9e4;--hb:var(--t);--hi:#111214;--k:#111214;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
+/* La teinte change d'un coup, seuls les fonds visibles font le fondu : la page entière n'est pas recalculée à chaque image */
+@property --inc{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{color-scheme:light;--t:#e9e9e4;--hb:var(--t);--hi:#111214;--k:#111214;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
 body{margin:0;background:#fff;color:var(--k);font:18px/1.55 "Mona Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -32,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta:hover{padding:0 42px;background:#fff;color:var(--k)}
 
 header{position:sticky;top:0;z-index:30;height:var(--hd);background:var(--hb);color:var(--hi);transition:background .5s,color .4s;display:flex;align-items:center;gap:26px;padding:0 var(--g)}
-header.hu{transition:color .4s}
+header.hu{transition:background .9s ease,color .4s}
 header .w{font-size:22px;font-stretch:125%;margin-right:auto}
 header a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
@@ -83,7 +84,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .o:has(.sport),.o:has(.sport)+.tel,.o:has(.boisson),.o:has(.boisson)+.tel{border-color:#45484e}
 
 /* L'écran panoramique */
-.hero{--w:min(47vw,74svh);background:var(--t);height:calc(100svh - var(--hd));min-height:620px;max-height:1050px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:clip}
+.hero{--w:min(47vw,74svh);background:var(--t);transition:background .9s ease;height:calc(100svh - var(--hd));min-height:620px;max-height:1050px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:clip}
 .hero .t{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;padding:clamp(24px,4.6vh,50px) var(--g) 0}
 .hero h1{max-width:17.5em}.hero .t p{max-width:25ch;flex:0 0 auto;text-wrap:balance}.hero .t .qs{max-width:36ch;margin-top:12px;font-size:clamp(18px,1.7vw,23px);line-height:1.35;font-weight:600;text-wrap:balance}
 .sc{position:relative;perspective:calc(var(--w)*2.1);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -92,7 +93,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .ring a{position:absolute;width:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)*-.3125);color:inherit;text-decoration:none;border-radius:10px;overflow:hidden;-webkit-user-drag:none}
 .ring img{pointer-events:none}
 .now{display:flex;justify-content:center;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:0 var(--g) clamp(20px,3.6vh,36px)}
-.now .w{font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-stretch:125%;min-width:9em;text-align:right}
+.now .w{font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-stretch:125%;min-width:6.3em;text-align:right}
 .now .w,.fin li a{font:var(--f);font-stretch:var(--fs,100%);letter-spacing:0}.now .w{font-size:calc(clamp(30px,3.1vw,42px)*var(--tz,1));line-height:1.15}.fin li a{font-size:calc(21px*var(--tz,1))}
 
 /* Ce que je fais */
@@ -116,7 +117,7 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 .tel{position:absolute;right:0;bottom:-7%;width:16%;aspect-ratio:9/18.5;border:clamp(4px,.55vw,7px) solid #0b0d10;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;background:var(--b);container-type:inline-size;transform:translate3d(calc(var(--ry,0deg)/1deg*-2.4px),calc(var(--rx,0deg)/1deg*2.4px),0)}
 .tel img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
-.fin{position:relative;z-index:2;background:var(--t);padding:clamp(80px,10vw,150px) var(--g) 40px}
+.fin{position:relative;z-index:2;background:var(--t);transition:background .9s ease;padding:clamp(80px,10vw,150px) var(--g) 40px}
 .fin .in{max-width:1300px;margin:auto}
 .fin h2{font-size:clamp(46px,9.2vw,140px);line-height:.92;margin-bottom:26px}.fin p{max-width:44ch;margin-bottom:28px}
 .ct{display:flex;flex-wrap:wrap;gap:12px}
@@ -168,14 +169,14 @@ html:has(dialog[open]){overflow:hidden}
 .rc{background:var(--dt);transition:background .5s;padding:34px 30px 28px;display:flex;flex-direction:column;overflow-y:auto}
 .rc .n{font:850 34px/1.12 "Mona Sans",Arial,sans-serif;font-stretch:110%;line-height:1.12;overflow-wrap:anywhere;margin:2px 44px 18px 0}
 .rc dl{margin:0 0 20px;font-size:16px;line-height:1.4}.rc dl div{border-top:2px solid var(--k);padding:10px 0 12px}.rc dt{font-weight:750}.rc dd{margin:0;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.rc .cta{border:0;justify-content:center;width:100%;margin-top:10px}.rc .cta:hover{padding:0 28px}.rc .cta:disabled{opacity:.7;cursor:default}.rc .s{font-size:14px;line-height:1.45;margin-top:10px}.rc #re{font-size:16px;font-weight:700}#re:empty{display:none}#re a{color:inherit}#devis [hidden]{display:none}#devis .er{color:#b3200e;font-size:16px;font-weight:700;margin:6px 0 4px}#devis input[aria-invalid=true]{border-color:#b3200e}
+#rs{min-width:0!important}.rc .cta{border:0;justify-content:center;width:100%;margin-top:10px}.rc .cta:hover{padding:0 28px}.rc .cta:disabled{opacity:.7;cursor:default}.rc .s{font-size:14px;line-height:1.45;margin-top:10px}.rc #re{font-size:16px;font-weight:700}#re:empty{display:none}#re a{color:inherit}#devis [hidden]{display:none}#devis .er{color:#b3200e;font-size:16px;font-weight:700;margin:6px 0 4px}#devis input[aria-invalid=true]{border-color:#b3200e}
 .rc .m{font-size:15px;line-height:1.45;margin-top:auto}
 #dx{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--k);color:#fff;font-size:24px;line-height:1}
 @media(max-width:860px){#devis .q::before{content:"";position:sticky;top:0;z-index:1;display:block;height:68px;margin:-26px -16px -42px;background:linear-gradient(#fff 85%,#fff0)}#devis h2{position:relative;z-index:1}#devis{width:100vw;height:100dvh;border-radius:0}#devis form{display:block;overflow-y:auto}#devis .q,.rc{overflow:visible}#devis .q{padding:26px 16px 30px}#devis h2{font-size:30px;margin-right:54px}.rc{padding:28px 16px 32px}.rc .n{margin-right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* Gestes : réglages du portfolio */
 :root{--g-acc:#111214;--g-encre:#111214;--g-doux:color-mix(in srgb,currentColor 10%,transparent)}
-.now{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px 26px;font-size:16px}.now .g-ong button{padding:0 15px}.now .ici{display:flex;align-items:center;gap:8px 26px}#aut{justify-self:end}
+.now{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:14px 26px;font-size:16px}.now .g-ong button{padding:0 15px}.now .ici{display:flex;align-items:center;gap:8px 26px}#aut{justify-self:end}
 .hero{overflow:hidden;overflow:clip}.ring a{transition:none}
 .halo{position:absolute;left:50%;top:calc(50% + var(--w)*.34);width:calc(var(--w)*1.5);height:calc(var(--w)*.2);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--ha,#111),transparent);opacity:.3;transition:--ha .9s;pointer-events:none}
 @property --ha{syntax:"<color>";inherits:true;initial-value:#d8d8d4}
@@ -190,7 +191,7 @@ html:has(dialog[open]){overflow:hidden}
 .fais .w.ph{background:url(img/v/i-salon.webp) 50% 42%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
 .fais .w.te{display:grid;place-items:center;text-align:center;white-space:normal;border:4px solid var(--k);overflow:hidden;line-height:1.05;letter-spacing:0}
 #vid{margin-top:14px}#vid .g-ten{font-size:15px}.rc .cta{--g-barre:#fff}
-@media(max-width:1180px) and (min-width:861px){.now{grid-template-columns:auto auto}.now .ici{grid-column:1/-1;grid-row:1;justify-self:center}.hero{min-height:600px}}
+@media(max-width:1280px) and (min-width:861px){.now{grid-template-columns:auto auto}.now .ici{grid-column:1/-1;grid-row:1;justify-self:center}.hero{min-height:600px}}
 @media(max-width:860px){.now{grid-template-columns:minmax(0,1fr);justify-items:center}.now .ici{grid-row:1;flex-direction:column}#cat{max-width:100%}#aut{justify-self:center}}
 @media(prefers-reduced-motion:reduce){.halo{transition:none}}
 
@@ -199,7 +200,7 @@ html:has(dialog[open]){overflow:hidden}
 <body>
 <script src="commun/gestes.js"></script>
 
-<header><span class="w">MSK Website</span><a href="#haut">Les sites</a><a href="#fais">Ce que je fais</a><a href="#sites">Dix exemples</a><a href="#contact">Contact et devis</a></header>
+<header><span class="w">Novatech Digital</span><a href="#haut">Les sites</a><a href="#fais">Ce que je fais</a><a href="#sites">Dix exemples</a><a href="#contact">Contact et devis</a></header>
 <main>
 <section class="hero" id="haut"><div class="t"><div><h1>Le site qui vous ressemble</h1><p class="qs">Création de sites vitrines pour les professionnels et les particuliers.</p></div><p>J'en ai fait dix pour vous montrer. Entrez dans celui qui vous plaît.</p></div><div class="sc" id="sc" aria-hidden="true"><i class="halo"></i><div class="ring" id="ring"></div><i class="cbar" id="cbar"></i></div><div class="now"><div id="cat"></div><div class="ici"><span class="w" id="nw" aria-hidden="true"></span><a class="cta" id="na" href="#sites">Ouvrir le site</a></div><div id="aut"></div></div></section>
 
@@ -257,7 +258,7 @@ $('sites').innerHTML=S.map(s=>`<section class="sce" style="${vars(s)}"><h3>${s[1
 $('li').innerHTML=S.map(s=>`<li><a style="${vars(s)}" href="${U[s[0]]}">${s[1]}</a></li>`).join('');
 
 // Les mots géants prennent la largeur voulue
-const caler=()=>document.querySelectorAll('.cov .m').forEach(m=>{if(m.closest('.zoom'))return;const W=m.closest('.cov').offsetWidth;m.style.fontSize='20cqw';const f=20*m.dataset.w/100*W/m.offsetWidth;m.style.fontSize=f.toFixed(2)+'cqw';const y=parseFloat(m.style.getPropertyValue('--rf'));if(y)m.style.top=(y-.66*f).toFixed(1)+'cqw'});
+const caler=()=>{const L=[...document.querySelectorAll('.cov .m')].filter(m=>!m.closest('.zoom'));L.forEach(m=>m.style.fontSize='20cqw');const T=L.map(m=>20*m.dataset.w/100*m.closest('.cov').offsetWidth/m.offsetWidth);L.forEach((m,i)=>{m.style.fontSize=T[i].toFixed(2)+'cqw';const y=parseFloat(m.style.getPropertyValue('--rf'));if(y)m.style.top=(y-.66*T[i]).toFixed(1)+'cqw'})};
 
 // Dix écrans posés en cercle autour du visiteur
 const TEINTE=['#e9e9e4','#dbe5ff','#ffd9d0','#fbd3da','#ffd2cc','#c9eedb','#cdb4ec','#d3ddfb','#ffdcc2','#ffd9c2'],root=document.documentElement.style;
@@ -271,7 +272,8 @@ let hk=-2;const paint=()=>{R.style.transform=`translateZ(${r}px) rotateY(${rot}d
 const place=k=>{const i=S.findIndex(s=>s[0]==k);if(i<0)return;if(!F.includes(i))ong.va(0,0),filtre(0);rot=-F.indexOf(i)*A;vel=0;hold=performance.now()+4000};
 const filtre=c=>{const av=P.map(p=>p.style.transform),vi=P.map(p=>p.style.visibility!='hidden');F=P.map((_,i)=>i).filter(i=>!c||CAT[S[i][0]]==c-1);rot=0;vel=0;sens=1;size();if(!calm)P.forEach((p,i)=>{if(F.includes(i))p.animate([{transform:av[i],opacity:vi[i]?1:0},{transform:p.style.transform,opacity:1}],{duration:600,easing:'cubic-bezier(.65,0,.35,1)'})});[...$('li').children].forEach((l,i)=>l.hidden=!F.includes(i));hold=performance.now()+1500};
 const LC=['Tous','Commerces','Services',...(S.some(s=>s[0]=='boisson')?['Produit']:[])],ong=G.onglets({cible:'#cat',nom:'Type de site',liste:LC.map(t=>({t})),change:filtre});
-G.inter({cible:'#aut',texte:'Rotation automatique',on:auto.v,change:v=>{auto.v=v;hold=v?0:performance.now()}});
+// En mouvement réduit rien ne tourne : pas d'interrupteur sans effet
+if(!calm)G.inter({cible:'#aut',texte:'Rotation automatique',on:auto.v,change:v=>{auto.v=v;hold=v?0:performance.now()}});
 size();const retour=()=>{const k=memo('msk-site');if(k){place(k);memo('msk-site',null);paint();return true}};const revient=retour();
 // Arrivée : la barre de chargement devient l'écran central, puis l'anneau se déploie
 if(!calm&&!location.hash&&!revient&&!memo('msk-hero')){memo('msk-hero',1);const c=$('cbar'),im=[...P[0].querySelectorAll('img')],t0=performance.now();let n=0,fait=false;P.forEach(p=>p.style.opacity=0);hold=1/0;const film=document.documentElement.classList.contains('i-on');if(!film)c.style.opacity=1;
@@ -287,7 +289,7 @@ const sc9=[...document.querySelectorAll('.sce')],fin=$('contact'),fa=$('fais');c
 if(!calm){const L=sc9.map(e=>({e,c:e.querySelector('.cov'),p:0,q:0,y:0,t:0})),lire=()=>{let y=$('sites').getBoundingClientRect().top+scrollY;L.forEach((o,i)=>{o.y=y;y+=o.e.offsetHeight+(parseFloat(getComputedStyle(o.e).marginBottom)||0)});L.H=L[1].y-L[0].y;L.c=L.H>L[0].e.offsetHeight+9};lire();addEventListener('resize',lire);addEventListener('load',lire);
 let marche=false,vu=false;let av=0;const pas=t=>{const f=1-Math.exp(-Math.min(60,t-av||16)/110);av=t;if(!vu){marche=false;return}const h=innerHeight,hd=66;L.forEach(o=>{const a=o.y-(L.c?hd+h*.06:h*.5),b=L.c?o.y-hd+L.H-h*.92:o.y+h*.12;o.q=Math.min(1,Math.max(0,(scrollY-a)/(b-a)));if(Math.abs(o.q-o.p)>.0004){o.p+=(o.q-o.p)*f;o.c.style.setProperty('--q',o.p.toFixed(4))}
 if(scrollY>o.y-h*.6&&scrollY<o.y+L.H&&/coiffure|bijoux|automobile|boisson/.test(o.c.className)){if(!o.t)o.t=t+900;else if(t>o.t){o.t=t+2300;suivant(o.c)}}});requestAnimationFrame(pas)};
-L.forEach(o=>{if(!/bijoux/.test(o.c.className))return;new IntersectionObserver(l=>o.c.style.setProperty('--fl',l.at(-1).isIntersecting?'running':'paused')).observe(o.c)});
+L.forEach(o=>{if(!/bijoux|boisson/.test(o.c.className))return;new IntersectionObserver(l=>o.c.style.setProperty('--fl',l.at(-1).isIntersecting?'running':'paused')).observe(o.c)});
 const suivant=c=>{if(![...c.querySelectorAll('.sl:first-child img')].every(i=>i.complete&&i.naturalWidth))return;const l=[...c.querySelectorAll('.sl')],n=l[0],v=l.at(-1),k=c.classList;if(n==v)return;v.after(n);const e='cubic-bezier(.6,0,.15,1)';if(k.contains('bijoux')){n.animate([{clipPath:'circle(0% at 74% 55%)'},{clipPath:'circle(105% at 74% 55%)'}],{duration:900,easing:e});n.querySelector('.a1').animate([{transform:'scale(.7) rotate(-14deg)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.7,.1,1)'})}else n.animate(k.contains('coiffure')?[{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,125% 0,105% 100%,-20% 100%)'}]:[{clipPath:'polygon(130% 0,130% 0,100% 100%,100% 100%)'},{clipPath:'polygon(0 0,130% 0,100% 100%,-30% 100%)'}],{duration:900,easing:e})};
 new IntersectionObserver(l=>{vu=l.at(-1).isIntersecting;if(vu&&!marche){marche=true;lire();requestAnimationFrame(pas)}}).observe($('sites'))}
 // Devis. TARIFS : prix en euros de chaque choix, 0 = compris. Un choix absent d'ici cache le montant
@@ -306,17 +308,19 @@ const ch=Q.flatMap(([n])=>v.getAll(n)).filter(x=>x!='Rien ne presse'),ok=ch.leng
 $('rm').textContent=ok?`Estimation : ${tot.toLocaleString('fr-FR')} €`:'Les détails vous seront envoyés par mail.';
 const c=x=>x=='À votre nom'?'Au nom du client':x=='J\'en ai déjà une'?'Le client en a déjà une':x;
 don={Nom:$('dn').value.trim(),email:$('de').value.trim(),'Téléphone':$('dt').value.trim()||'Non donné',Projet:k<0?'Non précisé':me,'Idée':id||'Non précisée',...Object.fromEntries(L.map(([t,x])=>[t,c(x)])),'Couleurs et préférences':co||'Non précisées',...(ok?{Estimation:tot+' €'}:{})}};
+const manque=()=>{const n=!$('dne').hidden,e=!$('dee').hidden;$('re').textContent=n&&e?'Il manque votre nom et votre adresse mail.':n?'Il manque votre nom.':e?'Il manque une adresse mail complète.':''};
 let envoye=false;const ouvrir=()=>{calc();if(envoye){envoye=false;$('rs').neuf()}dlg.showModal()};
 document.querySelectorAll('[data-devis]').forEach(b=>b.addEventListener('click',ouvrir));
-df.addEventListener('input',calc);for(const i of['dn','de'])$(i).addEventListener('input',()=>{if($(i).value.trim()&&$(i).checkValidity()){$(i).setAttribute('aria-invalid',false);$(i+'e').hidden=true;if($('dne').hidden&&$('dee').hidden&&!$('rs').classList.contains('oc'))$('re').textContent=''}});df.addEventListener('submit',e=>{e.preventDefault();$('rs').click()});
-G.barre('#rs',{demo:false,ok:'Envoyé',msg:'#re',avant(){if($('dz').value||envoye)return false;calc();const m=$('re');
+df.addEventListener('input',calc);for(const i of['dn','de'])$(i).addEventListener('input',()=>{if($(i).value.trim()&&$(i).checkValidity()){$(i).setAttribute('aria-invalid',false);$(i+'e').hidden=true;if(!$('rs').classList.contains('oc'))manque()}});df.addEventListener('submit',e=>e.preventDefault());
+df.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.isComposing&&['dn','de','dt'].includes(e.target.id)){e.preventDefault();$('rs').click()}});
+G.barre('#rs',{demo:false,ok:'Envoyé',msg:'#re',avant(){if($('dz').value||envoye)return false;calc();
 const ko=['dn','de'].filter(i=>{const x=!$(i).value.trim()||!$(i).checkValidity();$(i).setAttribute('aria-invalid',x);$(i+'e').hidden=!x;return x});
-if(ko.length){m.textContent=ko.length>1?'Il manque votre nom et votre adresse mail.':ko[0]=='dn'?'Il manque votre nom.':'Il manque une adresse mail complète.';$(ko[0]).focus({preventScroll:true});$(ko[0]).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return false}return true},
+if(ko.length){manque();$(ko[0]).focus({preventScroll:true});$(ko[0]).scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return false}return true},
 async travail(){try{const q=await fetch('https://formsubmit.co/ajax/contactmskwebsite@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...don,_subject:'Demande de devis, '+don.Nom,_template:'table',_captcha:'false'}),signal:AbortSignal.timeout(20000)}),j=await q.json();if(!q.ok||String(j.success)!='true')throw /activat/i.test(j.message)?1:0;envoye=true;return'Merci, votre demande est bien partie.'}
 catch(x){const s=document.createElement('span'),a=document.createElement('a');a.href='mailto:contactmskwebsite@gmail.com';a.textContent='contactmskwebsite@gmail.com';s.append(x===1?"La boîte de réception n'est pas encore confirmée. En attendant, écrivez à ":"L'envoi n'a pas marché. Réessayez, ou écrivez à ",a);throw s}}});
 $('dx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
-let wake=()=>{};new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;if(on)wake()}).observe(sc);
-sc.addEventListener('pointerdown',e=>{down=e.clientX;moved=0;vel=0});
+let wake=()=>{};new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;R.style.setProperty('--fl',on?'running':'paused');if(on)wake()}).observe(sc);
+sc.addEventListener('pointerdown',e=>{if(e.button)return;down=e.clientX;moved=0;vel=0});
 addEventListener('pointermove',e=>{if(down==null)return;const d=(e.clientX-down)/w*A*.9;down=e.clientX;moved+=Math.abs(d);rot+=d;vel=d;paint()});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(down!=null){down=null;hold=performance.now()+2600}});
 sc.addEventListener('click',e=>{if(moved>1.5)e.preventDefault()},true);sc.addEventListener('dragstart',e=>e.preventDefault());
@@ -335,7 +339,7 @@ $('pts').append(...S.map((s,i)=>{const b=document.createElement('button');b.type
 const MOTS={architecte:'maison plan moderne épuré gris jaune blanc',immobilier:'agence villa appartement visite bleu blanc élégant',restaurant:'cuisine table assiette rouge bordeaux chaleureux sombre',coiffure:'salon cheveux coupe rose doux violet orange',sport:'salle musculation fitness rouge noir énergique',fleuriste:'fleurs bouquet vert rose nature frais',bijoux:'bijouterie joaillerie pierre violet mauve or luxe élégant',barbier:'barber barbe rasage bleu rouge rétro',automobile:'voiture garage concessionnaire orange bleu vert jaune dynamique',boisson:'produit canette marque 3d orange framboise vert boutique'};
 G.tete({texte:'Métier, ambiance, couleur',exemple:'rose',chercher:()=>S.map((s,i)=>({t:s[1],s:s[2].replace('&amp;','&'),m:MOTS[s[0]],fait:()=>vaScene(i)}))});
 $('pts').classList.toggle('vu',hk>=0);
-G.tenir({cible:'#vid',texte:'Vider le devis',fait:()=>{df.reset();$('rs').neuf();calc()}});
+G.tenir({cible:'#vid',texte:'Vider le devis',fait:()=>{if($('rs').classList.contains('oc'))return;df.reset();envoye=false;for(const i of['dn','de']){$(i).removeAttribute('aria-invalid');$(i+'e').hidden=true}$('rs').neuf();calc()}});
 const parHash=()=>{if(location.hash=='#devis'&&!dlg.open)ouvrir()};parHash();addEventListener('hashchange',parHash);dlg.addEventListener('close',()=>{if(location.hash=='#devis')history.replaceState(null,'',location.pathname)});
 // « Ce que je fais » : chaque ligne montre ce qu'elle annonce
 if(!calm){const POL=[['"Playfair Display"','500','italic'],['Anton','400','normal'],['Kalnia','400','normal']];const DEMO={style:e=>{POL.forEach((f,i)=>setTimeout(()=>{e.style.fontFamily=f[0];e.style.fontWeight=f[1];e.style.fontStyle=f[2];e.style.letterSpacing='0'},i*480));setTimeout(()=>e.style.fontFamily=e.style.fontWeight=e.style.fontStyle=e.style.letterSpacing='',1480)},
@@ -343,7 +347,7 @@ mouv:e=>{const t=e.textContent;e.replaceChildren(...[...t].map((c,i)=>{const s=d
 photo:e=>{e.classList.add('ph');e.animate([{backgroundPosition:'50% 20%'},{backgroundPosition:'50% 70%'}],{duration:1900});setTimeout(()=>e.classList.remove('ph'),1900)},
 tele:e=>{const W=e.offsetWidth,h=e.offsetHeight,f=parseFloat(getComputedStyle(e).fontSize),l=e.parentNode;l.style.height=l.offsetHeight+'px';e.classList.add('te');const g={width:W+'px',height:h+'px',fontSize:f+'px',borderRadius:'0px',borderColor:'transparent'},p={width:'92px',height:'112px',fontSize:'15px',borderRadius:'18px',borderColor:'#111214'};e.animate([g,{...p,offset:.3},{...p,offset:.7},g],{duration:2100,easing:'cubic-bezier(.65,0,.35,1)'}).onfinish=()=>{e.classList.remove('te');l.style.height=''}}};
 document.querySelectorAll('.fais li').forEach(l=>{let oc=false;const j=()=>{if(oc)return;oc=true;DEMO[l.dataset.d](l.querySelector('.w'));setTimeout(()=>oc=false,2300)};l.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&j());l.addEventListener('focus',()=>l.matches(':focus-visible')&&j());if(matchMedia('(hover:none)').matches)new IntersectionObserver(x=>x.at(-1).isIntersecting&&j(),{rootMargin:'-46% 0px -46% 0px'}).observe(l)})}
-let ls=scrollY;if(!calm){let run=false;const tick=t=>{const ds=Math.max(-60,Math.min(60,scrollY-ls));ls=scrollY;if(on&&down==null){vel*=.94;rot+=vel-ds*.04;const mi=-(F.length-1)*A;if(Math.abs(vel)<.05){if(t<hold||!auto.v||F.length<2){const g=Math.round(rot/A)*A;rot+=(g-rot)*.08}else{if(!plein())sens=rot<=mi?-1:rot>=0?1:sens;rot-=.07*sens}}if(!plein())rot+=(Math.min(0,Math.max(mi,rot))-rot)*.2;paint()}if(on){const c=Math.max(-6,Math.min(6,vel*2.4-ds*.12));inc+=(c-inc)*.14;R.style.setProperty('--inc',Math.abs(inc)<.02?'0deg':inc.toFixed(2)+'deg')}if(on)requestAnimationFrame(tick);else run=false};wake=()=>{if(!run){run=true;ls=scrollY;requestAnimationFrame(tick)}};wake();
+let ls=scrollY;if(!calm){let run=false,vi='';const tick=t=>{const ds=Math.max(-60,Math.min(60,scrollY-ls));ls=scrollY;if(on&&down==null){vel*=.94;rot+=vel-ds*.04;const mi=-(F.length-1)*A;if(Math.abs(vel)<.05){if(t<hold||!auto.v||F.length<2){const g=Math.round(rot/A)*A;rot+=(g-rot)*.08}else{if(!plein())sens=rot<=mi?-1:rot>=0?1:sens;rot-=.07*sens}}if(!plein())rot+=(Math.min(0,Math.max(mi,rot))-rot)*.2;paint()}if(on){const c=Math.max(-6,Math.min(6,vel*2.4-ds*.12));inc+=(c-inc)*.14;const v=Math.abs(inc)<.02?'0deg':inc.toFixed(2)+'deg';if(v!=vi)vi=v,P.forEach(p=>p.style.setProperty('--inc',v))}if(on)requestAnimationFrame(tick);else run=false};wake=()=>{if(!run){run=true;ls=scrollY;requestAnimationFrame(tick)}};wake();
 // Les écrans suivent le pointeur
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest?.('.sce');if(s){s.style.setProperty('--ry',((e.clientX/innerWidth-.5)*12).toFixed(2)+'deg');s.style.setProperty('--rx',((.5-e.clientY/innerHeight)*9).toFixed(2)+'deg')}},{passive:true})}
 }

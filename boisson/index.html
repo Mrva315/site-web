@@ -43,7 +43,7 @@ header a{color:inherit;text-decoration:none;display:inline-flex;align-items:cent
 
 /* Le film : une seule scène épinglée, du mot géant jusqu'au fond de la canette */
 #film{position:relative;height:var(--film,710svh)}
-#film>i{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:0}
+#film>i{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:calc(-1*var(--hd))}
 .st{position:sticky;top:0;height:100svh;min-height:540px;overflow:clip;background:radial-gradient(62% 58% at var(--hx,50%) 48%,var(--ha),color-mix(in srgb,var(--ha) 45%,var(--bg)) 42%,var(--bg) 82%)}
 .st canvas,.vue canvas,.fin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .mot{position:absolute;inset:0;display:grid;place-items:center;font:900 calc(min(33.5vw,100svh))/.8 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em;color:var(--acc);white-space:nowrap;will-change:transform,opacity;padding-bottom:4svh}
@@ -78,7 +78,7 @@ header a{color:inherit;text-decoration:none;display:inline-flex;align-items:cent
 .fin .t{position:absolute;z-index:2;inset:calc(var(--hd) + 3svh) var(--g) auto;text-align:center;display:grid;gap:14px;justify-items:center}
 footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;align-items:center}footer b{font:900 54px/.9 "Big Shoulders Display",Impact,sans-serif;color:var(--acc)}footer small{font-size:16px;line-height:1.7}footer small a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 /* Sans 3D : les canettes restent là, en photo */
-.sec{display:none}.plat .sec{display:block;position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-50%);transition:opacity .5s}.plat canvas{display:none}.plat .fin .sec{top:62%;height:56%}.plat .vue{display:none}.plat #pack .in{grid-template-columns:minmax(0,680px)}
+.sec{display:none}.plat .sec{display:block;position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-50%);transition:opacity .5s}.plat .st:has(.ph3.on) .sec{opacity:.2}.plat canvas{display:none}@media(max-width:860px) and (orientation:portrait){.plat .st .sec{top:33%;height:44%}}.plat .fin .sec{top:62%;height:56%}.plat .vue,.plat #ouv{display:none}.plat #pack .in{grid-template-columns:minmax(0,680px)}
 @media(max-width:860px){
  #film{height:var(--film,610svh)}h1,h2{font-size:clamp(44px,13vw,64px)}
  .mot{font-size:35vw;place-items:start center;padding-top:15svh}
@@ -89,7 +89,7 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
  #pack .in{grid-template-columns:minmax(0,1fr)}.vue{height:46svh;margin:0 calc(-1*var(--g))}.cp{gap:18px}
 }
 @media(max-width:860px) and (max-height:700px){.gt .q{font-size:16px}.pl0 .d p{font-size:16px}}
-@media(max-width:400px){.gt .nav{gap:3px}.gt .br{gap:6px}}@media(max-width:360px){.nav button{width:46px;height:46px}.gt .g-int{gap:8px;font-size:15px}}
+@media(max-width:480px){#ta .g-ong button{padding:0 8px}}@media(max-width:400px){.gt .nav{gap:3px}.gt .br{gap:6px}}@media(max-width:360px){.nav button{width:46px;height:46px}.gt .g-int{gap:8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){:root,*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(max-height:500px) and (orientation:landscape){.st,.fin{min-height:0}h1,h2{font-size:38px!important}.mot{font-size:27vw;place-items:start center;padding-top:9svh}.pl0{flex-direction:row;align-items:end;bottom:18px}.pl0 .d{flex:none;width:30vw;margin-right:22px}.pl0 .cta{padding-inline:13px;white-space:nowrap}.pl0 .d p{font-size:15px;line-height:1.4}.gt{inset:var(--hd) var(--g) 12px;align-items:center}.gt>div{width:46vw}.gt h2{min-height:0}.gt .q{font-size:15px}.arc{display:none}.vue{height:92svh}.ph3 h2{font-size:9vw!important}}
 /*film*/:root{--i-f:italic 400 48px/1.05 "Instrument Serif",serif;--i-ls:-.02em;--i-s:clamp(48px,7vw,116px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}/*orvro*/@media(orientation:portrait){.i-ro{background:linear-gradient(transparent 38%,#0c0503e0 84%)}}.i-t.enc{color:#241c22}/*finfilm*/
@@ -110,7 +110,7 @@ plans:[{i:'soleil',d:2.5,c:[1.16,1.02,3,0,2,0],dec:1,sz:1.05,txt:['Le soleil','d
 {i:'clac',d:2.2,c:[1.14,1.3],t:'fondu',tr:.16,txt:['clac.']}]});
 }
 </script>
-<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>MSK Website</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
 <section id="film" aria-label="Découvrir ORVANE">
 <i id="gouts"></i><i id="dedans"></i>
@@ -143,10 +143,12 @@ let gt=-1,ici=0;
 const couleur=g=>{if(g==E.g&&document.documentElement.dataset.g)return;E.g=g;E.tg=performance.now();document.documentElement.dataset.g=g;$('sec').src=`img/canette-${g}.webp`};
 const fiche=i=>{if(i==gt)return;const s=i>gt?1:-1,f=F[i],pr=gt<0;gt=i;$('gn').innerHTML=f.h;$('gq').textContent=f.q;$('gd').innerHTML=`<dt>Dedans</dt><dd>${f.f}</dd><dt>Avec</dt><dd>${f.a}</dd>`;$('gi').textContent=`${i+1} sur 3`;$('gp').disabled=!i;$('gs').disabled=i==2;if(!calm&&!pr)for(const[k,e]of[$('gn'),$('gq'),$('gd')].entries())e.animate([{opacity:0,transform:`translateX(${s*46}px)`},{opacity:1,transform:'none'}],{duration:620,delay:k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})};
 const haut=()=>$('st').offsetHeight,vaGout=i=>{i=cl(i,0,2);scrollTo({top:$('film').offsetTop+(Y0+PA*i)*haut(),behavior:calm?'auto':'smooth'})};E.vaGout=vaGout;
-$('gp').onclick=()=>vaGout(gt-1);$('gs').onclick=()=>vaGout(gt+1);
-addEventListener('keydown',e=>{if(!$('p1').classList.contains('on')||e.target.closest('input,[role=tab]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key=='ArrowRight'&&gt<2){e.preventDefault();vaGout(gt+1)}if(e.key=='ArrowLeft'&&gt>0){e.preventDefault();vaGout(gt-1)}});
+// Deux appuis rapprochés avancent de deux goûts, même si la page défile encore
+let but=0,tb=-1e9;const pas=s=>{const n=performance.now(),i=cl((n-tb<700?but:gt)+s,0,2);but=i;tb=n;vaGout(i)};
+$('gp').onclick=()=>pas(-1);$('gs').onclick=()=>pas(1);
+addEventListener('keydown',e=>{if(!$('p1').classList.contains('on')||e.target.closest('input,[role=tab]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key=='ArrowRight'&&gt<2){e.preventDefault();pas(1)}if(e.key=='ArrowLeft'&&gt>0){e.preventDefault();pas(-1)}});
 // Glisser vers la gauche ou la droite change de goût, sans gêner le défilement vertical
-let tx=0,ty=0;$('st').style.touchAction='pan-y';$('st').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});$('st').addEventListener('touchend',e=>{const t=e.changedTouches[0],a=t.clientX-tx;if($('p1').classList.contains('on')&&Math.abs(a)>46&&Math.abs(a)>1.6*Math.abs(t.clientY-ty))vaGout(gt+(a<0?1:-1))},{passive:true});
+let tx=0,ty=0;$('st').style.touchAction='pan-y';$('st').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});$('st').addEventListener('touchend',e=>{const t=e.changedTouches[0],a=t.clientX-tx;if($('p1').classList.contains('on')&&Math.abs(a)>46&&Math.abs(a)>1.6*Math.abs(t.clientY-ty))pas(a<0?1:-1)},{passive:true});
 const lire=()=>{const r=$('film').getBoundingClientRect(),h=haut(),y=-r.top/h;E.ty=y;const w=cl(Math.round((y-Y0)/PA),0,2),d=cl((y-W1)/D);fiche(w);
  const pk=$('pack').getBoundingClientRect(),dansPack=pk.top<innerHeight*.5;
  couleur(dansPack?(E.pg??0):y<W1?w:d<.45?2:d<.63?1:0);
@@ -159,7 +161,7 @@ addEventListener('scroll',lire,{passive:true});addEventListener('resize',lire);
 let av=0,rot=0;E.y=0;const tour=t=>{requestAnimationFrame(tour);if(document.hidden)return;const dt=Math.min(.05,(t-av)/1000||.016);av=t;if(E.neuf==null){lire();E.y=E.ty;E.neuf=1}
  E.y+=(E.ty-E.y)*(calm?1:1-Math.exp(-dt*9));if(Math.abs(E.ty-E.y)<.0002)E.y=E.ty;E.d=cl((E.y-W1)/D);E.w=cl(Math.round((E.y-Y0)/PA),0,2);
  if(ici){const o=1-sm(E.y,.25,.8);$('mot').style.opacity=o.toFixed(3);$('mot').style.transform=calm?'':`scale(${(1+E.y*.22).toFixed(4)})`;$('mot').style.visibility=o?'visible':'hidden';
-  const c=calm?E.w:(rot+=(E.w-rot)*(1-Math.exp(-dt*6)));$('arc').querySelectorAll('text').forEach((e,i)=>{e.setAttribute('transform',`rotate(${((i-c)*34).toFixed(2)} 1440 1440)`);e.style.opacity=cl(1.15-Math.abs(i-c)*1.1).toFixed(2)});
+  const c=calm?E.w:(rot+=(E.w-rot)*(1-Math.exp(-dt*6)));$('arc').querySelectorAll('text').forEach((e,i)=>{e.setAttribute('transform',`rotate(${((i-c)*34).toFixed(2)} 1440 1440)`);e.style.opacity=cl(1.2-Math.abs(i-c)*1.2).toFixed(2)});
   const p=E.d;$('voi').style.opacity=Math.max(sm(p,.2,.255)*(1-sm(p,.27,.33)),sm(p,.79,.83)*(1-sm(p,.85,.9))).toFixed(3)}
  window.RENDU?.(dt,t)};requestAnimationFrame(tour);
 // Interrupteur : la canette s'ouvre
@@ -167,18 +169,18 @@ G.inter({cible:'#ouv',texte:'Canette ouverte',change:v=>{E.ouvert=v}});
 // Le pack
 const TA=[6,12,24],P=E.pack;const compte=i=>P.v.filter(x=>x==i).length;
 $('li').innerHTML=F.map((f,i)=>`<li id="k${i}" style="--s:${f.c}"><i></i><b>${f.n}</b><div class="pm"><button type="button" data-m="${i}" aria-label="Retirer une canette ${f.n}">−</button><output aria-label="${f.n}, nombre de canettes">0</output><button type="button" data-p="${i}" aria-label="Ajouter une canette ${f.n}">+</button></div></li>`).join('');
-const peint=()=>{const T=E.taille.v,n=P.v.length,m=T-n;F.forEach((_,i)=>{const l=$('k'+i);l.querySelector('output').textContent=compte(i);l.querySelector('[data-m]').disabled=!compte(i);l.querySelector('[data-p]').disabled=!m});$('pr').textContent=E.PX[T]+' €';$('re').textContent=m?`${n} canette${n>1?'s':''} sur ${T}. Il en manque ${m}.`:`Pack complet, ${T} canettes.`;$('cz').style.visibility=m?'':'hidden';$('vi').hidden=!n;E.maj=1};
+const peint=()=>{const T=E.taille.v,n=P.v.length,m=T-n;F.forEach((_,i)=>{const l=$('k'+i);l.querySelector('output').textContent=compte(i);l.querySelector('[data-m]').disabled=!compte(i);l.querySelector('[data-p]').disabled=!m});$('pr').textContent=E.PX[T]+' €';$('re').textContent=m?`${n} canette${n>1?'s':''} sur ${T}. Il en manque ${m}.`:`Pack complet, ${T} canettes.`;$('cz').style.visibility=m?'':'hidden';$('vi').hidden=!n;E.maj=1;const b=$('va');if(b.neuf&&!b.classList.contains('oc'))b.neuf()};
 const met=v=>{P.v=v.slice(0,E.taille.v);peint()};
 $('li').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p,m=b.dataset.m;if(p!=null){if(P.v.length<E.taille.v){E.pg=+p;met([...P.v,+p])}}else{const k=P.v.lastIndexOf(+m);if(k>=0){E.pg=+m;met(P.v.filter((_,i)=>i!=k))}}lire()};
 $('cz').onclick=()=>{const v=[...P.v];while(v.length<E.taille.v){const n=[0,1,2].map(i=>v.filter(x=>x==i).length);v.push(n.indexOf(Math.min(...n)))}met(v)};
 G.onglets({cible:'#ta',nom:'Taille du pack',liste:TA.map(t=>({t:t+' canettes'})),actif:Math.max(0,TA.indexOf(E.taille.v)),panneau:'#pz',change:i=>{E.taille.v=TA[i];met(P.v)}});
-G.barre('#va',{ok:'Pack prêt',avant:()=>{const m=E.taille.v-P.v.length;if(m){$('re').textContent=`Encore ${m} canette${m>1?'s':''} à choisir pour valider.`;if(!calm)$('re').animate([{transform:'translateX(0)'},{transform:'translateX(7px)'},{transform:'translateX(-5px)'},{transform:'none'}],{duration:320});return false}return true},travail:()=>`Démonstration : rien n'a été envoyé et aucun paiement n'est branché. Votre pack de ${E.taille.v} serait à ${E.PX[E.taille.v]} €.`});
+G.barre('#va',{ok:'Pack prêt',avant:()=>{const m=E.taille.v-P.v.length;if(m){$('re').textContent=`Encore ${m} canette${m>1?'s':''} à choisir pour valider.`;if(!calm)$('re').animate([{transform:'translateX(0)'},{transform:'translateX(7px)'},{transform:'translateX(-5px)'},{transform:'none'}],{duration:320});return false}return true},travail:()=>new Promise(r=>setTimeout(r,880)).then(()=>{if(P.v.length<E.taille.v)throw'Le pack a changé, complétez-le pour valider.';return`Démonstration : rien n'a été envoyé et aucun paiement n'est branché. Votre pack de ${E.taille.v} serait à ${E.PX[E.taille.v]} €.`})});
 G.tenir({cible:'#vi',texte:'Vider mon pack',fait:()=>met([])});
 G.tete({texte:'Un goût, un fruit, un accord',exemple:'framboise',chercher:()=>F.map((f,i)=>({t:f.n,s:'Dedans : '+f.f,m:f.a+' '+f.q,fait:()=>vaGout(i),el:()=>null}))});
 if(!(P.v instanceof Array)||P.v.some(x=>!(x in F)))P.v=[];met(P.v);lire();
 }
 </script>
-<script type="module" id="troisd">
+<script type="module" id="troisd" onerror="document.documentElement.classList.add('plat');window.E3P=1">
 import*as T from'./vendor/three.module.min.js';
 const E=window.OR,calm=G.calm,$=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,mi=(a,b,t)=>a+(b-a)*t,al=(i,k=0)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
 const PAL=[['#1a0a05','#c2410c','#ffb347','#fff1e6'],['#16060d','#b3123f','#ff6b8f','#ffe9ef'],['#0b1206','#4a6614','#c6e64b','#f4f8e6']],col=c=>new T.Color(c),PC=PAL.map(p=>p.map(col));
@@ -193,7 +195,7 @@ let PR=Math.min(devicePixelRatio||1,tel?1.6:1.75);
 // Un studio de photo : des boîtes à lumière qui se reflètent sur le métal
 const boite=(x,y,z,w,h,p,s)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(p,p,p),side:2}));m.position.set(x,y,z);m.lookAt(0,s||0,0);return m};
 const st=new T.Scene;st.add(new T.Mesh(new T.SphereGeometry(20,24,12),new T.MeshBasicMaterial({color:0x0b0b0c,side:1})),boite(-5,1,2.4,1.1,9,15),boite(5,.5,1,.7,9,11),boite(2.6,0,6,.35,7,7),boite(0,7,1,7,2.6,8),boite(0,8,-4,9,4,2.4),boite(-1,0,-7,7,7,1.1),boite(0,-6,2,6,3,.8),boite(-1.5,.5,8,3,5,.55));
-const pm=new T.PMREMGenerator(R),env=pm.fromScene(st,.03).texture;
+const reflets=()=>new T.PMREMGenerator(R).fromScene(st,.03).texture,env=reflets();
 
 
 const etiquette=g=>{const W=2048,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),[bg,ha,ac,tx]=PAL[g],d=x.createLinearGradient(0,0,0,H);d.addColorStop(0,bg);d.addColorStop(.55,ha);d.addColorStop(1,bg);x.fillStyle=d;x.fillRect(0,0,W,H);
@@ -255,14 +257,19 @@ const S4=new T.Scene;lampes(S4);S4.environmentIntensity=.2;S4.L[0].intensity=9;S
 
 // Une vue = une scène recopiée dans sa zone de la page
 const vues=[[$('c1'),S1,K1],[$('c2'),S3,K3],[$('c3'),S4,K4]].map(([c,s,k])=>({c,s,k,x:c.getContext('2d'),v:false,w:0,h:0}));
-const mesure=()=>{let W=0,H=0;for(const v of vues){v.w=Math.round(v.c.clientWidth*PR);v.h=Math.round(v.c.clientHeight*PR);if(v.c.width!=v.w||v.c.height!=v.h){v.c.width=v.w;v.c.height=v.h}W=Math.max(W,v.w);H=Math.max(H,v.h)}R.setPixelRatio(1);R.setSize(W,H,false);R.H=H};mesure();new ResizeObserver(mesure).observe($('c1'));new ResizeObserver(mesure).observe($('c2'));
+const mesure=()=>{let W=0,H=0;for(const v of vues){v.w=Math.round(v.c.clientWidth*PR);v.h=Math.round(v.c.clientHeight*PR);if(v.c.width!=v.w||v.c.height!=v.h){v.c.width=v.w;v.c.height=v.h}W=Math.max(W,v.w);H=Math.max(H,v.h)}R.setPixelRatio(1);R.setSize(W,H,false);R.H=H};mesure();
+// Changer la taille d'une image l'efface : on attend l'image suivante, qui la redessine aussitôt
+let aMesurer=false,perdu=false,tp=0;const remesure=new ResizeObserver(()=>aMesurer=true);remesure.observe($('c1'));remesure.observe($('c2'));
+// Le téléphone peut reprendre la carte graphique : on garde la dernière image, puis les photos si elle ne revient pas
+R.domElement.addEventListener('webglcontextlost',()=>{perdu=true;clearTimeout(tp);tp=setTimeout(()=>document.documentElement.classList.add('plat'),2500)});
+R.domElement.addEventListener('webglcontextrestored',()=>{clearTimeout(tp);perdu=false;const e=reflets();for(const s of[S1,S2,S3,S4])s.environment=e;aMesurer=true;document.documentElement.classList.remove('plat')});
 const oeil=new IntersectionObserver(l=>l.forEach(e=>vues.find(v=>v.c==e.target).v=e.isIntersecting),{rootMargin:'60px'});vues.forEach(v=>oeil.observe(v.c));vues[0].v=true;
-const dessine=(v,s=v.s,k=v.k)=>{if(!v.w||!v.h)return;k.aspect=v.w/v.h;k.updateProjectionMatrix();R.setViewport(0,0,v.w,v.h);R.setScissor(0,0,v.w,v.h);R.setScissorTest(true);R.render(s,k);v.x.clearRect(0,0,v.w,v.h);v.x.drawImage(R.domElement,0,R.H-v.h,v.w,v.h,0,0,v.w,v.h)};
+const dessine=(v,s=v.s,k=v.k)=>{if(perdu||!v.w||!v.h)return;k.aspect=v.w/v.h;k.updateProjectionMatrix();R.setViewport(0,0,v.w,v.h);R.setScissor(0,0,v.w,v.h);R.setScissorTest(true);R.render(s,k);if(R.getContext().isContextLost())return;v.x.clearRect(0,0,v.w,v.h);v.x.drawImage(R.domElement,0,R.H-v.h,v.w,v.h,0,0,v.w,v.h)};
 
 let sx=0,sy=0,px=0,py=0;if(!calm&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{sx=e.clientX/innerWidth*2-1;sy=e.clientY/innerHeight*2-1},{passive:true});
-let ov=0,rg=0,rv=0,rt=0,rd=0,tg=-1,lent=0,nb=0,ay=scrollY,pen=0,cou=[0,1,2,3].map(i=>PC[0][i].clone()),tl=0;
+let ov=0,pch=0,rg=0,rv=0,rt=0,rd=0,tg=-1,lent=0,nb=0,ay=scrollY,pen=0,cou=[0,1,2,3].map(i=>PC[0][i].clone()),tl=0;
 const oX=new T.Vector3,oL=new T.Vector3,PM=[[0,0,0],[0,2.7,2.6],[0,1.62,.72],[0,1.2,.27]],PL=[[0,0,0],[0,.95,0],[0,1.12,.2],[0,1.05,.23]];
-let chaud=0;window.RENDU=(dt,t)=>{if(document.documentElement.classList.contains('i-on')&&chaud++>3)return;const g=E.g,p=E.d,v=Math.abs(E.ty-E.y)>.0003;
+let chaud=0;window.RENDU=(dt,t)=>{if(aMesurer&&!perdu){aMesurer=false;mesure()}if(document.documentElement.classList.contains('i-on')&&chaud++>3)return;const g=E.g,p=E.d,v=Math.abs(E.ty-E.y)>.0003;
  // les lumières suivent la page
  const f=calm?1:1-Math.exp(-dt*3.6);for(let i=0;i<4;i++)cou[i].lerp(PC[g][i],f);for(const s of[S1,S2,S3]){s.L[0].color.copy(cou[2]);s.L[1].color.copy(cou[1]).lerp(cou[2],.45)}trou.color.copy(cou[0]).lerp(cou[1],.12);
  px+=(sx-px)*(1-Math.exp(-dt*4));py+=(sy-py)*(1-Math.exp(-dt*4));const dy=scrollY-ay;ay=scrollY;const ci=calm?0:cl(dy*.006,-.105,.105);pen+=(ci-pen)*(1-Math.exp(-dt*(Math.abs(ci)>Math.abs(pen)?9:5)));
@@ -277,9 +284,11 @@ let chaud=0;window.RENDU=(dt,t)=>{if(document.documentElement.classList.contains
    const cn=av?1-sm(p,.02,.12):1-0,cx=(pc?A*.86:0)*ta*(av?cn:0),cy=(pc?mi(.02,-.13,ta):mi(vues[0].c.clientHeight<700?.8:.62,.6,ta))*(av?cn:0);dec.position.set(cx,cy,0);const pti=!pc&&vues[0].c.clientHeight<700?.86:1,ech=pc?1:mi(1,mi(.92,.76,ta)*pti,av?cn:0);dec.scale.setScalar(ech);
    const ch=window.CHUTE==null?(location.hash?1:0):cl((t-CHUTE)/1400),cb=ch>=1?1:1-Math.pow(1-ch,3)*(1-.0)*Math.cos(ch*3.4)*1;const by=calm?0:(1-cb)*6;
    const cible=p>.03||(p>.8)?1:E.ouvert?1:0,co=p>.02&&av?sm(p,.03,.13):cible;ov=calm?co:p>.02?co:ov+(cible-ov)*(1-Math.exp(-dt*5));
+   // Ouverte, la canette se penche vers nous : sinon le couvercle reste hors de vue
+   const pv=E.ouvert&&p<.005&&E.y>.6?.6:0;pch=calm?pv:pch+(pv-pch)*(1-Math.exp(-dt*5));
    CAN.forEach((o,i)=>{const act=p>0?i==(av?2:0):i==w,a=-i*20*Math.PI/180;o.p.rotation.z=a;o.p.position.set(-Math.sin(a)*RA,Math.cos(a)*RA,0);if(p>=.822){o.p.position.set(0,RA,0);o.p.rotation.z=0;roue.rotation.z=0}
     const vis=act||e>.001&&av;o.p.visible=vis;if(!vis)return;if(!act)o.p.position.y-=(1-e)*4.5;if(pc&&av){const h=sm(rv-i,.05,.9);o.p.position.x-=h*2.2;o.p.position.y-=h*5}o.c.ouvre(act?ov:0);const s=calm?0:t/1000;
-    o.c.position.y=(i==0&&av?by:0)+(calm?0:Math.sin(s*.9+i)*.035)*(1-dd);o.c.rotation.set((.13+py*.1)*(1-dd),(act?0:(i-w)*.5)*(1-dd),((act?-.1:0)-pen)*(1-dd));o.c.k.rotation.y=(Math.PI*2*(1-cb)*1.6*(i==0?1:0)+Math.sin(s*.45+i)*.28+px*.45)*(1-dd)+(p>=.822?(1-dd)*-1.2+0:0);
+    o.c.position.y=(i==0&&av?by:0)+(calm?0:Math.sin(s*.9+i)*.035)*(1-dd);o.c.rotation.set((.13+py*.1+(act?pch:0))*(1-dd),(act?0:(i-w)*.5)*(1-dd),((act?-.1:0)-pen)*(1-dd));o.c.k.rotation.y=(Math.PI*2*(1-cb)*1.6*(i==0?1:0)+Math.sin(s*.45+i)*.28+px*.45)*(1-dd)+(p>=.822?(1-dd)*-1.2+0:0);
     const fv=e*(act?1:.0);o.f.forEach((q,j)=>{const u=q.userData,an=u.a+s*.22;q.visible=fv>.01;q.position.set(Math.cos(an)*u.r*(pc?1.15:.86),u.h+Math.sin(s*.7+j)*.06,Math.sin(an)*.75-.1);q.rotation.set(1.2+s*.25+j,j*1.3,s*.2+j);q.scale.setScalar(u.s*fv)})});
    const m=dd*3,a=Math.min(2,Math.floor(m)),q=sm(m-a,0,1),dz=[dep/ech,0,0,0];oX.set(mi(PM[a][0],PM[a+1][0],q),mi(PM[a][1],PM[a+1][1],q),mi(PM[a][2]+(a?0:dep),PM[a+1][2],q));oL.set(0,mi(PL[a][1],PL[a+1][1],q),mi(PL[a][2],PL[a+1][2],q));K1.position.copy(oX);K1.lookAt(oL);K1.fov=28;S1.environmentIntensity=1;dessine(vues[0])}}
  if(vues[1].v){const L=E.pack.v,n=E.taille.v;L.forEach((g,i)=>{const[x,z]=place(i,n);let b=boi[i];if(!b||b.g!=g&&!(b=boi[i]))b=boi[i]={g,x,z,y:calm?0:5+al(i,2),v:0};if(b.g!=g){boi.splice(i,1);b=boi[i];if(!b||b.g!=g)b=boi[i]={g,x,z,y:calm?0:5,v:0}}b.tx=x;b.tz=z});boi.length=L.length;
@@ -289,7 +298,7 @@ let chaud=0;window.RENDU=(dt,t)=>{if(document.documentElement.classList.contains
   const A=vues[1].c.clientWidth/(vues[1].c.clientHeight||1),di=Math.max((cam.w*1.02+cam.h*.55)/A,cam.h*.55+3)/.4617*.9+cam.h*.4;const r=-.42+px*.14+(calm?0:Math.sin(t/3200)*.05);K3.position.set(Math.sin(r)*di*.86,di*.5,Math.cos(r)*di*.86);K3.lookAt(0,-.1,0);dessine(vues[1])}
  if(vues[2].v){const A=vues[2].c.clientWidth/(vues[2].c.clientHeight||1);TR.forEach((c,i)=>{const s=calm?0:t/1000;S4.L[0].color.copy(cou[2]);S4.L[1].color.copy(cou[2]);c.k.rotation.y=Math.sin(s*.4+i*2)*.3+px*.4;c.rotation.z=-pen+(i-1)*-.05;c.position.y=(i==1?.1:0)+(calm?0:Math.sin(s*.8+i*1.7)*.05);c.position.x=(i-1)*(A>.95?1.55:.95);c.position.z=i==1?.5:A>.95?0:-.7;c.ouvre(0)});K4.position.set(px*.35,0,A>.95?9.4:Math.max(9.4,6.6/A));K4.lookAt(0,A>.95?.62:.4,0);dessine(vues[2])}
  // Si l'appareil peine, l'image se simplifie un peu
- if(!calm&&nb++>30){lent=lent*.96+dt*.04;if(nb>110&&lent>.026&&PR>.85){PR=Math.max(.85,PR*.82);nb=0;lent=0;mesure()}}
+ if(!calm&&nb++>30){lent=lent*.96+dt*.04;if(nb>110&&lent>.026&&PR>.85){PR=Math.max(.85,PR*.82);nb=0;lent=0;aMesurer=true}}
 };
 CAN.forEach((o,i)=>o.p.visible=true);R.compile(S1,K1);R.compile(S2,K2);
 window.OR.scene={R,T,S1,K1,CAN,canette,lampes,env};

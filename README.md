@@ -1,4 +1,4 @@
-# MSK Website
+# Novatech Digital
 
 La page d'accueil (`index.html`) présente dix sites de démonstration, un dossier par site :
 

@@ -27,7 +27,7 @@ const roug=new T.MeshPhysicalMaterial({color:0xa80f1c,roughness:.3,clearcoat:1,c
 const L=[[0xf0e6d4,roug],[0xa61420,email],[0x1c3a9e,email]].map(([c,b],i)=>{const G=new T.Group,f=fauteuil(c,b),o=ombre(.85,.75);o.position.y=.004;G.add(o,f);scene.add(G);return{G,f,o,tr:0,cb:0,h:0,inc:0,i}});
 // Le carrelage en damier, qui se fond dans la nuit
 const sol=M(new T.CircleGeometry(7,64),new T.MeshPhysicalMaterial({map:toile(1024,1024,(x,w)=>{const n=20,k=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.fillStyle=(i+j)%2?'#4a5a96':'#111a42';x.fillRect(i*k,j*k,k,k);x.strokeStyle='#0a1130';x.lineWidth=1.5;x.strokeRect(i*k,j*k,k,k)}}),alphaMap:toile(256,256,x=>{const d=x.createRadialGradient(128,128,20,128,128,128);d.addColorStop(0,'#fff');d.addColorStop(.42,'#777');d.addColorStop(.85,'#000');x.fillStyle=d;x.fillRect(0,0,256,256)},{brut:true}),transparent:true,roughness:.22,clearcoat:.7,envMapIntensity:.55}),0,0,0,-Math.PI/2);scene.add(sol);
-let k=1,main=false;const POSE=[[.02,0],[.06,.5],[.12,1]],vis=new T.Vector3,oe=new T.Vector3;
+let k=1,main=false,kx=0;const POSE=[[.02,0],[.06,.5],[.12,1]],vis=new T.Vector3,oe=new T.Vector3;
 const ong=G.onglets({cible:'#fsoin',nom:'Le soin',liste:[{t:'Coupe'},{t:'Barbe'},{t:'Rasage'}],actif:1,change:i=>{k=i;main=true;L[i].tr+=Math.PI*2;L[i].cb=1}});
 S.choix=i=>ong.va(i,1);
 return{tape(r){const p=e.p;if(p<.66){L[1].tr+=Math.PI*2;L[1].cb=1;return}let best=null;L.forEach(l=>{const h=r.intersectObject(l.f,true)[0];if(h&&(!best||h.distance<best.d))best={d:h.distance,l}});if(best){if(best.l.i!=k)ong.va(best.l.i,1);else{best.l.tr+=Math.PI*2;best.l.cb=1}}},
@@ -35,6 +35,6 @@ maj(e,dt){const p=e.p,pc=e.pc,f=sm(p,.62,.82),as=calm?1:ou(cl(p/.17+Math.min(.42
 L.forEach((l,i)=>{const c=i==1,q=suit(dt,3.4);l.G.visible=c||f>.01;l.G.position.x=(i-1)*(pc?1.42:1.12)*(c?1:mi(2.4,1,f));l.G.position.z=c?0:(pc?-.25:-.75);l.o.material.opacity=.75*(c?as:f);
 let h,inc;if(f>.5){[h,inc]=POSE[i];if(!pc&&i!=k)inc*=.4}else{h=c?pas(p,[[.36,.02],[.46,.16],[.6,.1]]):0;inc=c?pas(p,[[.46,0],[.57,1],[.64,.9]]):0}
 l.cb=Math.max(0,l.cb-dt*.75);l.h+=(h+Math.sin(l.cb*Math.PI)*.12-l.h)*(calm?1:suit(dt,7));l.inc+=(inc-l.inc)*(calm?1:suit(dt,5));l.vr=l.vr??0;l.vr+=(l.tr-l.vr)*(calm?1:suit(dt,2.6));
-l.f.pose(l.h,l.inc,c?ecl:0);const base=f>.5||!c?[.55,.15,-.35][i]:0;l.b=l.b??base;l.b+=(base-l.b)*q;l.f.rotation.y=l.vr+l.b+(c&&f<.5?pas(p,[[0,-2.4],[.2,.55],[.36,1.5],[.5,.95],[.62,.75]])*(1-f):0)+(i==k||f<.5&&c?e.ry:e.ry*.0);l.f.position.y=c?(1-ou(cl(e.t/1.1)))*(calm||p>.02?0:2.2):0});
-const pr=sm(p,.2,.3)*(1-sm(p,.38,.46)),D=pc?mi(mi(5.3,3.7,pr),7.3,f):mi(mi(7.2,5.4,pr),7.6,f);const cx=pc?mi(mi(0,-.66,sm(p,.14,.24)),-.82,f):0,X=pc?0:L[k].G.position.x*f*.55;
+const ac=i==k||f<.5&&c?1:0;l.a=l.a??ac;l.a+=(ac-l.a)*(calm?1:suit(dt,5));l.f.pose(l.h,l.inc,c?ecl:0);const base=f>.5||!c?[.55,.15,-.35][i]:0;l.b=l.b??base;l.b+=(base-l.b)*q;l.f.rotation.y=l.vr+l.b+(c?pas(p,[[0,-2.4],[.2,.55],[.36,1.5],[.5,.95],[.62,.75]])*(1-f):0)+e.ry*l.a;l.f.position.y=c?(1-ou(cl(e.t/1.1)))*(calm||p>.02?0:2.2):0});
+const pr=sm(p,.2,.3)*(1-sm(p,.38,.46)),D=pc?mi(mi(5.3,3.7,pr),7.3,f):mi(mi(7.2,5.4,pr),7.6,f);const cx=pc?mi(mi(0,-.66,sm(p,.14,.24)),-.82,f):0,X=pc?0:(kx+=(L[k].G.position.x-kx)*(calm?1:suit(dt,5)))*f*.55;
 oe.set(X+cx+e.mx*.35+mi(0,.35,pr),mi(mi(1.25,1.15,pr),1.75,f)-e.my*.18+e.rx*1.6,D);cam.position.copy(oe);vis.set(X+cx,(pc?mi(mi(.86,.86,pr),.5,f):mi(mi(.42,.42,pr),.1,f)),0);cam.lookAt(vis)}}}});
