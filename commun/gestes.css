@@ -91,3 +91,19 @@
 .g-tete>.g-out,.g-out>button{flex:none}
 @media(max-width:600px){.g-tete:has(>a.ret){gap:8px!important}}
 .g-tete>b.g-deux.g-deux{white-space:normal;font-size:16px;line-height:1.1}
+
+
+/* Fin de démonstration : devis et site suivant */
+.g-fin{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);min-height:400px;background:var(--g-acc);color:var(--g-sur);font-size:18px;line-height:1.4}
+.g-fin .de{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:48px max(5vw,16px)}
+.g-fin .ti{display:block;margin:0;font:var(--f-ti);font-stretch:var(--f-st);font-size:clamp(32px,3.6vw,54px);line-height:1.08;text-wrap:balance;overflow-wrap:normal}
+.g-fin .bo{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:var(--g-ray);background:var(--g-sur);color:var(--g-acc);font-weight:700;text-decoration:none}
+.g-fin .su{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(5vw,16px);overflow:hidden;text-decoration:none}
+.g-fin small{display:block;margin-bottom:10px;font-size:17px}
+.g-fin img{flex:none;align-self:flex-end;width:clamp(120px,17vw,220px);height:auto;border:6px solid #0b0d10;border-radius:26px;margin-bottom:-60px;translate:0 40px;transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.g-fin a:focus-visible{outline:3px solid currentColor;outline-offset:-8px}.g-fin .bo:focus-visible{outline-offset:4px;outline-color:var(--g-sur)}
+@media(hover:hover){.g-fin .su:hover img{translate:0 8px}}
+@media(max-width:700px){.g-fin{grid-template-columns:minmax(0,1fr)}.g-fin .de{padding:52px 20px}.g-fin .su{min-height:270px;padding:0 20px}.g-fin .ti{font-size:33px}}
+@media(prefers-reduced-motion:reduce){.g-fin img{transition:none}}
+/* Téléphone et mail des pieds de page : assez hauts pour le doigt */
+footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}

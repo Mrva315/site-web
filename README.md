@@ -13,6 +13,8 @@ La page d'accueil (`index.html`) présente dix sites de démonstration, un dossi
 - `concessionnaire` : Fontanel Automobiles
 - `boisson` : ORVANE, en 3D
 
+Elle présente aussi les logiciels en ligne (SaaS) : trois outils fictifs à essayer (`commun/saas.js` et `commun/saas.css`), sans envoi ni enregistrement. Le devis s'adapte au choix : site, logiciel ou les deux (`#devis` ou `#devis-logiciel`).
+
 Le dossier `commun` contient les neuf gestes partagés par toutes les pages (interrupteur, maintenir pour confirmer, onglets, menu, recherche…). Chaque site règle ses couleurs et ses formes avec les variables `--g-…`.
 
 `boisson/vendor` contient une copie de Three.js (licence MIT, fournie à côté).
