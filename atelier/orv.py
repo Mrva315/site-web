@@ -191,7 +191,7 @@ def etat(p,por,ouverte=None):
         t=1 if i==0 and not av else cl((y-([.12,1.2,2.0][i]+n*.018))/.34);h=0 if t>=1 else (1-t*t/.36)*3.6 if t<.6 else abs(math.sin((t-.6)/.4*math.pi))*.22*(1-t);o.location=l+Vector((0,0,max(0,h)));o.rotation_euler=(r.x+(1-t)*2.2,r.y+(1-t)*1.4,r.z)
         cache(o,t>0)
     dep=mi(7.5,7.9,ta) if not P_ else mi(9.4,9.9,ta);cx=-1.55*ta if not P_ else 0;cy=.1 if not P_ else mi(-.35,-.72,ta)*(1-0);PM=[(0,cy+.42,dep),(0,2.7,2.6),(0,1.62,.72),(0,1.2,.27)];PL=[(0,cy,0),(0,.95,0),(0,1.12,.2),(0,1.05,.23)];m=dd*3;a=int(min(2,m));q=sm(m-a,0,1);f=lambda L:[mi(x,z_,q) for x,z_ in zip(L[a],L[a+1])];o,l=f(PM),f(PL);k=1-cl(m)
-    if ouverte:o[1]+=1.9;l[1]+=.25
+    if ouverte:o[1]+=.62*dep;l[1]+=.35;o[2]*=.86
     vise_((X+o[0]+cx*k,-o[2],o[1]),(X+l[0]+cx*k,-l[2],l[1]),28);cam.data.clip_start=.01;cam.data.dof.aperture_fstop=mi(3.4,9,sm(dd,.2,.6))*(24/36)*.12
 reglage=reglage
 def _r(w,h,spp):

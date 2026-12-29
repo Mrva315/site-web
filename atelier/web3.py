@@ -17,7 +17,7 @@ for d in('sport','barber','fleuriste','bijoux','soin','restaurant','montre','cla
         for f in glob.glob(f'rl/{d}-{O}-v/*.png'):
             k=os.path.basename(f)[:-4]
             if d=='restaurant' or d=='sport' and k!='vide':continue
-            J.append((f,f'{W}{d}/img/film/{O}/{k}.webp',80))
+            J.append((f,f'{W}{d}/img/film/{O}/{"b" if d=="bijoux" else ""}{k}.webp',80))
 J=[j for j in J if not os.path.exists(j[1]) or os.path.getmtime(j[1])<os.path.getmtime(j[0])]
 if __name__=='__main__':
     print(len(J))
