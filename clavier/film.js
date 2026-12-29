@@ -1,0 +1,4 @@
+// Le clavier s'ouvre en couches, les interrupteurs changent de couleur, puis tout le bureau s'accorde
+import{realite}from'../commun/realite.js';
+const CO=[['Orange',null,['#ff8a4a','#8f2f04','#ffffff','#ffd0b3']],['Bleu','bleu',['#3d62ff','#0b1a66','#ffffff','#b9c8ff']],['Vert','vert',['#3cc24b','#0c4417','#ffffff','#c4f5c9']],['Jaune','jaune',['#ffd84f','#d99c00','#17181b','#17181b']]];
+realite('#film',{n:50,calme:[0,.3,.6,.97],tons:[[0,'#ff7a38','#a83a08','#ffffff','#17181b'],[.14,'#ff7a38','#a83a08','#ffffff','#17181b'],[.2,'#3b3e46','#111215','#ffffff','#ff6a24'],[.4,'#3b3e46','#111215','#ffffff','#ff6a24'],[.47,'#3d62ff','#0b1a66','#ffffff','#ffffff'],[.6,'#2fae3c','#0c4417','#ffffff','#ffffff'],[.7,'#2fae3c','#0c4417','#ffffff','#ffffff'],[.8,'#ff7a38','#8f2f04','#ffffff','#ffd0b3']],fins:['bleu','vert','jaune'],monte(e){G.onglets({cible:'#fcou',nom:'La couleur du bureau',liste:CO.map(c=>({t:c[0]})),change:i=>{e.vise=CO[i][1];e.teinte=CO[i][2]}})}});

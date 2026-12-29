@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Delorme &amp; Vasseur, montres mécaniques"><meta property="og:description" content="Delorme &amp; Vasseur : une montre en trois dimensions qui s'ouvre pièce par pièce, trois cadrans au choix. Site de démonstration."><meta property="og:image" content="https://novatechdigital.fr/montre/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/montre/"><meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
-<link rel="modulepreload" href="../boisson/vendor/three.module.min.js"><link rel="modulepreload" href="../commun/film3d.js">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
 <link rel="stylesheet" href="../commun/gestes.css"><link rel="stylesheet" href="../commun/film3d.css"><link rel="stylesheet" href="../commun/vitrine.css">
 <style>
 :root{color-scheme:light;--fo:#fff;--k:#141413;--fk:#141413;--ft:#fff;--g:max(5vw,18px);--hd:66px;--e:cubic-bezier(.2,.8,.2,1);--po:Jost;--ti:500 1em Jost,Arial,sans-serif;--g-acc:#ffe600;--g-sur:#141413;--g-encre:#141413;--g-fond:#fff;--g-doux:#14141314;--g-ray:0px;--g-pan:0px;--g-pol:Jost,sans-serif}
@@ -30,13 +30,13 @@
 
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Delorme &amp; Vasseur</b><a href="#film">La montre</a><a href="#cadrans">Cadrans</a><a href="#fiche">Fiche</a><a href="#contact">Atelier</a></header>
 <main>
-<section class="f3" id="film" aria-label="Une montre s'ouvre pièce par pièce"><div class="f3s"><b class="f3m" aria-hidden="true">Vasseur</b><canvas role="img" aria-label="Une montre mécanique qui s'ouvre pièce par pièce, puis se referme à l'heure exacte"></canvas>
+<section class="f3" id="film" aria-label="Une montre s'ouvre pièce par pièce"><div class="f3s"><b class="f3m" aria-hidden="true">Vasseur</b><canvas role="img" aria-label="Une montre mécanique qui s'ouvre pièce par pièce, puis se referme"></canvas>
 <div class="f3t bs" data-a="0" data-b=".1"><h1>Regardez dedans</h1><p>Une montre mécanique, dessinée et montée à Nantes.</p></div>
-<div class="f3t bs" data-a=".44" data-b=".64"><h2>Rien n'est caché</h2><p>Du verre au fond, chaque couche a son rôle. Tournez les rouages avec le doigt.</p></div>
-<div class="f3t mi fi" data-a=".86" data-b="1"><h2>Elle vous attend à l'heure</h2><p>Les aiguilles donnent votre heure. Changez le cadran.</p></div>
+<div class="f3t bs" data-a=".44" data-b=".64"><h2>Rien n'est caché</h2><p>Du verre au fond, chaque couche a son rôle. Les rouages, eux, ne s'arrêtent jamais.</p></div>
+<div class="f3t mi fi" data-a=".86" data-b="1"><h2>Et elle se referme</h2><p>Plus rien ne dépasse. Changez le cadran, elle change d'humeur.</p></div>
 <div class="f3k ga"><div id="fcad"></div></div></div></section>
 <section id="relief" aria-label="Le cadran de près"><canvas id="rc" aria-hidden="true"></canvas><div><h2>Un relief qui ne se voit qu'à la lumière</h2></div></section>
-<section class="band" id="cadrans"><div class="in"><h2>Trois cadrans, un seul mouvement</h2><p class="lead">Touchez une montre pour la voir porter ce cadran.</p><div class="trio"><button type="button" data-c="0" style="--v:#ffe600"><span class="f"><img data-montre="0" alt="Montre au cadran jaune"></span><b>Jaune</b><span>Celui qu'on repère de loin.</span></button><button type="button" data-c="1" style="--v:#d8d8d4"><span class="f"><img data-montre="1" alt="Montre au cadran gris"></span><b>Gris</b><span>La couleur du béton au soleil.</span></button><button type="button" data-c="2" style="--v:#33332f"><span class="f"><img data-montre="2" alt="Montre au cadran noir"></span><b>Noir</b><span>Les index prennent toute la place.</span></button></div></div></section>
+<section class="band" id="cadrans"><div class="in"><h2>Trois cadrans, un seul mouvement</h2><p class="lead">Touchez une montre pour la voir porter ce cadran.</p><div class="trio"><button type="button" data-c="0" style="--v:#ffe600"><span class="f"><img src="img/carte-0.webp" loading="lazy" data-montre="0" alt="Montre au cadran jaune"></span><b>Jaune</b><span>Celui qu'on repère de loin.</span></button><button type="button" data-c="1" style="--v:#d8d8d4"><span class="f"><img src="img/carte-1.webp" loading="lazy" data-montre="1" alt="Montre au cadran gris"></span><b>Gris</b><span>La couleur du béton au soleil.</span></button><button type="button" data-c="2" style="--v:#33332f"><span class="f"><img src="img/carte-2.webp" loading="lazy" data-montre="2" alt="Montre au cadran noir"></span><b>Noir</b><span>Les index prennent toute la place.</span></button></div></div></section>
 <section class="band" id="fiche"><div class="in"><h2>Ce qu'il y a dedans</h2><div><dl><div><dt>Mouvement</dt><dd>Mécanique, remontage à la couronne</dd></div><div><dt>Boîte</dt><dd>Acier brossé, lunette striée</dd></div><div><dt>Cadran</dt><dd>Pointes de diamant, index rapportés</dd></div><div><dt>Verre</dt><dd>Bombé, traité contre les reflets</dd></div><div><dt>Bracelet</dt><dd>Cuir noir, couture jaune</dd></div></dl><div class="kb"><button class="cta" id="rdv" style="background:#141413;color:#fff">Venir l'essayer</button></div></div></div></section>
 </main>
 <footer class="band" id="contact"><div class="in"><h2>Passez à l'atelier</h2><div><h3>Atelier</h3><p>8, quai des Tanneurs<br>44000 Nantes</p></div><div><h3>Horaires</h3><p>Du lundi au vendredi<br>de 9 h à 18 h</p></div><small>Site de démonstration : l'atelier, l'adresse et les montres sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small></div></footer>
@@ -56,6 +56,6 @@ G.barre('#rdv',{travail:()=>'C\'est noté. Démonstration : rien n\'est envoyé.
 G.tete({texte:'Un cadran, une pièce',exemple:'jaune',chercher:()=>[...['Jaune','Gris','Noir'].map((t,i)=>({t:'Cadran '+t.toLowerCase(),s:'Voir la montre',m:'couleur montre',fait:()=>voir(i)})),{t:'Mouvement',s:'La fiche',m:'mecanique rouages verre boite bracelet cuir acier',el:'#fiche'},{t:'Atelier',s:'Adresse et horaires',m:'contact nantes',el:'#contact'}]});
 }
 </script>
-<script type="module" src="montre.js"></script>
+<script type="module" src="film.js"></script>
 </body>
 </html>

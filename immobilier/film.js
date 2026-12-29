@@ -1,0 +1,3 @@
+// Le chantier filmé du terrain vide au salon, puis les couleurs qui suivent la lumière du jour
+import{realite,sm}from'../commun/realite.js';
+realite('#film',{n:50,opaque:1,calme:[0,.3,.56,.96],tons:[[0,'#ffffff','#a9c6ff','#0f1b2d','#1f4bff'],[.33,'#cfe0ff','#5f8dff','#0b1424','#0f2fb8'],[.37,'#a9c4ff','#3d68e6','#ffffff','#ffffff'],[.44,'#5b83ff','#132a86','#ffffff','#ffffff'],[.62,'#2a49c4','#0b1430','#ffffff','#ffffff'],[1,'#1a2a55','#0b1430','#ffffff','#ffffff']],zoom:e=>1.012,mot(m,e){m.style.opacity=1-sm(e.p,.05,.13);m.style.transform=`translateY(${(-sm(e.p,0,.13)*6).toFixed(2)}vh)`}});
