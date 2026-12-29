@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap"></noscript><script>var L,voir8,mousse;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
-<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/a00.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/a00.webp" media="(min-aspect-ratio:95/100)">
 <style>
 :root{color-scheme:light;--b:#16308a;--r:#d8232f;--k:#0e1636;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:66px}
 *{box-sizing:border-box;min-width:0}
@@ -143,7 +143,7 @@ header{--g-doux:#ffffff2b}#fa{margin-top:28px;max-width:100%}.lst{margin-top:22p
 
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Massilia Barber</b><a href="#prestations">Prestations</a><a class="h" href="#rasage">Le rasage</a><a class="h" href="#lieu">Le shop</a><a href="#horaires">Horaires</a></header>
 <main>
-<section class="f3" id="film" aria-label="Le fauteuil de barbier"><div class="f3s"><b class="f3m x" aria-hidden="true">Fauteuil</b><canvas role="img" aria-label="Un fauteuil de barbier en cuir et chrome qui s'assemble, puis trois fauteuils côte à côte"></canvas>
+<section class="f3 reel opaque" id="film" aria-label="Le fauteuil de barbier"><div class="f3s"><b class="f3m x" aria-hidden="true">Fauteuil</b><canvas role="img" aria-label="Un fauteuil de barbier en cuir et chrome qui s'assemble, puis trois fauteuils côte à côte"></canvas>
 <article class="f3t tete" data-a="0" data-b=".11"><h1>Coupe nette, barbe droite</h1><p>Barber shop à Marseille. Dégradés, ciseaux et rasage au coupe‑chou.</p><a class="cta" href="#contact">Passer au shop</a></article>
 <div class="f3t" data-a=".2" data-b=".42"><h2>Cuir, chrome, et du temps</h2><p>Capitonné à la main, monté sur vérin. Tournez-le, il ne grince pas.</p></div>
 <div class="f3t" data-a=".45" data-b=".63"><h2>On vous allonge</h2><p>Le dossier descend, les jambes montent. La serviette chaude arrive.</p></div>
@@ -242,6 +242,6 @@ G.tete({texte:'Chercher une prestation',exemple:'barbe',chercher:()=>L.map((l,i)
 }
 </script>
 <script type="module" src="film.js"></script>
-<script type="module" src="couloir.js"></script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#cor'))});import('./couloir.js')</script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@500;600&family=Quattrocento+Sans:wght@400;700&display=swap"></noscript><script>var COL,versPierre,gemCache=0;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
-<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/a00.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/a00.webp" media="(min-aspect-ratio:95/100)">
 <style>
 @property --h{syntax:"<color>";inherits:true;initial-value:#e6d6f1}
 :root{transition:--h .9s;color-scheme:light;--l:#ece4f4;--k:#2b1236;--a:#8b2f83;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1);--hd:68px}
@@ -176,7 +176,7 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Maison Valcourt</b><a href="#collection">Collection</a><a class="h" href="#pierres">Les pierres</a><a class="h" href="#atelier">L'atelier</a><a href="#horaires">Horaires</a></header>
 <main>
-<!--f3--><section class="f3" id="film" aria-label="Une bague"><div class="f3s"><b class="f3m" aria-hidden="true">Éclat</b><canvas role="img" aria-label="Une bague sertie d'une pierre ovale, qui se démonte puis se remonte"></canvas>
+<!--f3--><section class="f3 reel opaque" id="film" aria-label="Une bague"><div class="f3s"><b class="f3m" aria-hidden="true">Éclat</b><canvas role="img" aria-label="Une bague sertie d'une pierre ovale, qui se démonte puis se remonte"></canvas>
 <article class="f3t tete" data-a="0" data-b=".11"><h1>Des bijoux taillés pour attraper la lumière</h1><p>Joaillerie à Paris. Bagues, colliers et pierres montées à la main, en pièces uniques ou en petites séries.</p><a class="cta" href="#collection">Voir la collection</a></article>
 <div class="f3t mi" data-a=".22" data-b=".46"><h2>Cinquante-deux pièces</h2><p>L'anneau, le chaton, quatre griffes, la pierre, et les petits diamants posés un à un.</p></div>
 <div class="f3t fn" data-a=".63" data-b=".78"><h2>Dans la pierre</h2><p>La lumière entre par le dessus et rebondit sur chaque facette.</p></div>
@@ -304,6 +304,6 @@ G.tete({texte:'Une pierre ou un bijou',exemple:'saphir',chercher:()=>[...PI.map(
 }
 </script>
 <script>{const D=[['<b>Améthyste.</b> Un quartz violet, du lilas au pourpre. Elle s\'entretient à l\'eau tiède.','<b>Saphir.</b> Bleu profond. Seul le diamant est plus dur que lui.','<b>Diamant.</b> Du carbone pur, la plus dure des pierres. Il renvoie toutes les couleurs.','<b>Rubis.</b> Le frère rouge du saphir : la même matière, teintée de chrome.'],['<b>Or rose.</b> De l\'or mêlé de cuivre, qui lui donne ce ton chaud.','<b>Or jaune.</b> La couleur classique : or, argent et cuivre.','<b>Or blanc.</b> Allié à un métal blanc, puis rhodié pour plus d\'éclat.']];window.DITB=(k,i)=>{document.getElementById('fd'+(k+1)).innerHTML=D[k][i]};DITB(0,0);DITB(1,0)}</script>
-<script type="module" src="ecrin.js"></script><script type="module" src="film.js"></script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#vit'))});import('./ecrin.js')</script><script type="module" src="film.js"></script>
 </body>
 </html>

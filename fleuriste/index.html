@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap"></noscript><script>var S,B,C,versSaison,avecCarte,viderBouquet;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
-<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/a00.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/a00.webp" media="(min-aspect-ratio:95/100)">
 <style>
 :root{color-scheme:light;--m:#a9d8c0;--k:#10362a;--f:#b81d56;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -169,7 +169,7 @@ header{z-index:30}header .ret{position:fixed;left:var(--g);top:14px;margin:0!imp
 <script src="../commun/gestes.js"></script>
 
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a class="h" href="#cal">Calendrier</a><a class="h" href="#horaires">Horaires</a></header>
-<!--f3--><section class="f3" id="film" aria-label="Une rose s'ouvre,"><div class="f3s"><b class="f3m" aria-hidden="true">Éclore</b><canvas role="img" aria-label="Une rose passe du bouton à la fleur ouverte, pétale par pétale"></canvas>
+<!--f3--><section class="f3 reel opaque" id="film" aria-label="Une rose s'ouvre,"><div class="f3s"><b class="f3m" aria-hidden="true">Éclore</b><canvas role="img" aria-label="Une rose passe du bouton à la fleur ouverte, pétale par pétale"></canvas>
 <article class="f3t tete" data-a="0" data-b=".11"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, composés devant vous.</p><a class="cta" href="#bq">Choisir un bouquet</a></article>
 <div class="f3t mi" data-a=".22" data-b=".46"><h2>Du bouton à la fleur</h2><p>On vous la confie à peine ouverte, pour que vous la voyiez éclore.</p></div>
 <div class="f3t mi" data-a=".55" data-b=".74"><h2>Au cœur des pétales</h2><p>Ils s'enroulent les uns dans les autres, encore couverts de rosée.</p></div>
@@ -276,6 +276,6 @@ G.tete({texte:'Fleur, mois ou couleur',exemple:'tournesol',chercher:()=>[...C.ma
 }
 </script>
 <script type="module" src="film.js"></script>
-<script type="module" src="bouquet.js"></script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#gat'))});import('./bouquet.js')</script>
 </body>
 </html>
