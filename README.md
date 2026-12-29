@@ -15,6 +15,8 @@ La page d'accueil (`index.html`) présente dix sites de démonstration, un dossi
 
 Nouveaux sites, prêts à remplacer `architecte`, `coiffure` et `concessionnaire` : `montre` (Delorme & Vasseur), `soin` (Maison Aubry) et `clavier` (Fontanel). Leur mise en page commune est dans `commun/vitrine.css`.
 
+Cinq sites (`immobilier`, `restaurant`, `montre`, `soin`, `clavier`) ont un film photoréaliste : de vraies images calculées, lues au défilement par `commun/realite.js`. Leur fabrication est dans `atelier`.
+
 Les couleurs qui changent pendant les films 3D se règlent avec `tons` au début de chaque film.
 
 Le dossier `commun` contient les neuf gestes partagés par toutes les pages (interrupteur, maintenir pour confirmer, onglets, menu, recherche…). Chaque site règle ses couleurs et ses formes avec les variables `--g-…`.

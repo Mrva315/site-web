@@ -105,7 +105,7 @@ N=len(d['img'])
 import re as _r
 CK={'bleu':(.012,.05,.63),'vert':(.027,.42,.045),'jaune':(1,.56,.01)}
 def etat(p,por):
-    if p<0:f=d['tous'];special(f);return
+    if p<0:f=dict(d['tous'],cam=d['img'][-1]['cam'],vo=d['img'][-1]['vo'],c=d['img'][-1]['c']);special(f);return
     if p>=2:f=d['poses'][int(round(p))-2];special(f);return
     special(None,p)
 def special(f0,p=0):
