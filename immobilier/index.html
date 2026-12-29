@@ -143,10 +143,7 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 .rien{grid-column:1/-1;padding:40px 0}.fb:not([hidden]){display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:44px;padding:24px 26px;border-radius:20px;background:var(--soft)}.fb b{font:400 26px Marcellus,serif;margin-right:auto}.fb .g-msg{order:9;flex-basis:100%;margin:0}#seg{max-width:100%}
 .cap,.stage .ttl{bottom:clamp(74px,9vh,96px)}
 @media(max-width:860px){.dr{flex-direction:row;align-items:flex-end;justify-content:space-between;width:100%}#mp{width:118px;order:2}.cap{bottom:72px!important}.stage .ttl{bottom:74px}}@media(max-width:560px){#dots button{width:38px}}
-/*f3*/#fpiece{max-width:100%}#film{--f3b:linear-gradient(#f7f9fb,#dfe5ec);--f3e:#0f1b2d;--f3w:#1f4bff;--f3t:35vw;--f3tt:42vw;--f3bas:128px;--f3h:600vh}#film .ph{color:#fff;text-shadow:0 1px 3px #0009,0 2px 22px #000c}
-#film .f3k{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#film .f3t:nth-of-type(3).on~.f3k{opacity:1;visibility:visible;transition-delay:0s}
-@media(min-width:861px){#film .f3k{bottom:92px}#film .f3t.mi{top:40%;width:26vw}}
-#film .f3m{font-family:Marcellus,Georgia,serif;font-weight:400}#film .f3s::after{transition:background .3s}@media(max-width:860px){#film{--f3v:#eaeff4}}#film:has(.ph.on) .f3s::after{background:linear-gradient(transparent,#0b1424d9)}#film:has(.f3t:nth-of-type(3).on) .f3s::after{height:34%}/*/f3*/
+/*f3*/#film{--f3b:#a9c6ff;--f3e:#0f1b2d;--f3w:#1f4bff;--f3t:19vw;--f3tt:21vw;--f3bas:40px;--f3h:720vh}#film .f3m{font-family:Marcellus,Georgia,serif;font-weight:400;place-items:start center;padding-top:17svh}#film .f3t{width:min(24em,46vw);bottom:9svh}#film h2 em{font-style:italic;color:var(--f3w)}@media(max-width:860px){#film .f3t.f3t{width:auto;bottom:9svh}}/*/f3*/
 /*film*/:root{--i-f:400 48px/1.08 Marcellus,serif;--i-ls:-.02em;--i-br:10px;--i-s:clamp(38px,5.6vw,92px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}.i-la{position:absolute!important;z-index:70;width:90vmin;height:90vmin;translate:-50% -50%;border-radius:50%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(closest-side,#fff6dc,#fff6dc00)}.i-t.enc{color:#241c22}/*finfilm*/
 /*visite*/
 #visite{position:relative;height:calc(100svh - var(--hd));min-height:560px;background:#0f1b2d;color:#fff;overflow:clip;--so:0;--or:0}
@@ -176,6 +173,11 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Montrevel Immobilier</b><a href="#biens">Biens</a><a href="#visite">Visiter</a><a href="#vendre">Vendre</a><a class="h" href="#contact">Contact</a><a href="#horaires">Horaires</a></header>
 
 <main>
+<!--f3--><section class="f3" id="film" aria-label="Un immeuble se construit, puis on entre dans l'appartement"><div class="f3s"><b class="f3m" aria-hidden="true">Montrevel</b><canvas role="img" aria-label="Un terrain vide, un immeuble qui monte étage par étage, puis une baie vitrée qui s'ouvre sur un salon"></canvas><img class="f3p" src="img/sejour-800.webp" srcset="img/sejour-800.webp 800w,img/sejour.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+<div class="f3t" data-a=".12" data-b=".3"><h2>D'un terrain vide, <em>une adresse</em></h2><p>On la suit dès le premier coup de crayon.</p></div>
+<div class="f3t" data-a=".37" data-b=".52"><h2>Au sixième, <em>la lumière</em></h2><p>Chaque appartement a sa pièce dehors, tournée vers le large.</p></div>
+<div class="f3t" data-a=".6" data-b=".72"><h2>La baie <em>s'ouvre</em></h2><p>Une main sur la poignée, et la ville devient silencieuse.</p></div>
+<div class="f3t" data-a=".86" data-b="1"><h2>Vous êtes <em>chez vous</em></h2><p>Le reste se décide sur place.</p></div></div></section><!--/f3-->
 <section id="tour" aria-label="Visite d'une villa">
  <div class="stage" id="stage">
   <div class="ttl"><h1>Entrez, la visite commence ici</h1><p>Villas, maisons et appartements entre Marseille et Nice, choisis et visités par notre équipe. Faites défiler pour passer la porte.</p><a class="cta" href="#biens">Voir les biens</a></div>
@@ -183,11 +185,6 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
  </div>
 </section>
 
-<!--f3--><section class="f3" id="film" aria-label="La clé et la porte, en trois dimensions"><div class="f3s"><b class="f3m" aria-hidden="true">Clés</b><canvas role="img" aria-label="Une clé en laiton entre dans la serrure d'une porte bleue, qui s'ouvre sur un salon"></canvas>
-<div class="f3t mi" data-a=".29" data-b=".5"><h2>Un tour de clé</h2><p>On vous accompagne de la première visite jusqu'à ce moment-là.</p></div>
-<div class="f3t ph" data-a=".7" data-b=".81"><h2>Vous êtes chez vous</h2><p>La lumière, l'espace, le silence : le reste se décide en entrant.</p></div>
-<div class="f3t mi" data-a=".89" data-b="1"><h2>Poussez la porte</h2><p>Choisissez une pièce : la porte se referme, puis s'ouvre dessus.</p></div>
-<div class="f3k ga"><div id="fpiece"></div></div></div></section><!--/f3-->
 <!--visite--><section id="visite" aria-label="Visite pièce par pièce"><div id="vz"></div><div class="vt"><h2>Pièce par pièce</h2><p>Glissez pour regarder autour. Touchez un point pour vous approcher, une flèche pour changer de pièce.</p></div><div id="vfi" role="status"></div><div class="vb"><div id="vpi"></div><label class="vl"><span class="g-lu">Heure de la journée</span><input type="range" id="vlu" min="0" max="100" value="0"><output id="vhe">8 h</output></label></div></section><!--/visite-->
 <section class="band" id="biens"><div class="in">
  <h2>Nos biens en ce moment</h2>
@@ -300,6 +297,6 @@ G.tete({texte:'Ville, type ou pièces',exemple:'Marseille',chercher:()=>B.map(b=
 }
 </script>
 <script src="visite.js"></script>
-<script type="module" src="porte.js"></script>
+<script type="module" src="immeuble.js"></script>
 </body>
 </html>

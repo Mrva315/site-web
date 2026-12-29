@@ -95,3 +95,9 @@
 /* Les grands titres se dévoilent de bas en haut en entrant dans l'écran (sans calcul en JavaScript) */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){main .band .in h2:not([class]){animation:g-ti linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}}
 @keyframes g-ti{from{clip-path:inset(0 -1em 45% -.3em);transform:translateY(.5em)}to{clip-path:inset(-.3em -1em -.3em -.3em);transform:none}}
+
+/* Une lueur à la couleur du site traverse les sections pendant qu'on défile */
+main .band{position:relative;isolation:isolate;overflow:clip}
+main .band::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-10%;height:70%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--g-acc) 20%,transparent),transparent)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){main .band::before{animation:g-lue linear both;animation-timeline:view()}}}
+@keyframes g-lue{from{transform:translate3d(32%,-20%,0)}to{transform:translate3d(-32%,70%,0)}}

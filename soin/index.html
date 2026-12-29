@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maison Aubry, soins</title>
+<meta name="description" content="Maison Aubry : cinq soins, cinq couleurs, une routine à composer. Site de démonstration.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c4596a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23f2b3ba%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%231b1215%22%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Maison Aubry, soins"><meta property="og:description" content="Maison Aubry : cinq soins, cinq couleurs, une routine à composer. Site de démonstration."><meta property="og:image" content="https://novatechdigital.fr/soin/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/soin/"><meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500&family=Figtree:wght@400;600;700&display=swap">
+<link rel="modulepreload" href="../boisson/vendor/three.module.min.js"><link rel="modulepreload" href="../commun/film3d.js">
+<link rel="stylesheet" href="../commun/gestes.css"><link rel="stylesheet" href="../commun/film3d.css"><link rel="stylesheet" href="../commun/vitrine.css">
+<style>
+:root{color-scheme:light;--fo:#fff;--k:#1b1215;--fk:#1b1215;--ft:#fff;--g:max(5vw,18px);--hd:66px;--e:cubic-bezier(.2,.8,.2,1);--po:Figtree;--ti:400 1em Kalnia,Georgia,serif;--tl:-.015em;--g-acc:#c8202f;--g-sur:#fff;--g-encre:#1b1215;--g-fond:#fff;--g-doux:#1b12151a;--g-ray:24px;--g-pan:26px;--g-pol:Figtree,sans-serif}
+#piste{position:relative}#film{--f3b:#c4596a;--f3e:#2a0a10;--f3w:#c8202f;--f3h:760vh;--f3t:18vw;--f3tt:33vw;--f3bas:140px}@media(max-width:860px){#film .f3t.f3t.f3t{bottom:140px}}
+#film .f3m{place-items:start end;padding:calc(var(--hd) + 3vh) 5vw 0 0}@media(max-width:860px){#film .f3m{place-items:start center;padding:12svh 0 0}}
+#film .f3k .g-ong{background:color-mix(in srgb,var(--f3e) 14%,transparent);color:var(--f3e);--g-acc:var(--f3e);--g-sur:var(--f3v)}@media(min-width:861px){#film .f3k{bottom:13%}#film .f3t{top:44%;width:30vw}}@media(max-width:860px){#film .f3k .g-ong button{padding:0 14px}}
+#chute{position:absolute;left:0;top:0;z-index:12;pointer-events:none;visibility:hidden;will-change:transform;max-width:none}
+#cinq{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:46px}#cinq li{display:flex;flex-direction:column;align-items:flex-start}#cinq .f{width:100%;border-radius:26px;background:linear-gradient(var(--v),color-mix(in srgb,var(--v) 62%,#fff))}#cinq img{width:100%;aspect-ratio:44/56;object-fit:contain;transition:translate .6s var(--e),rotate .6s var(--e)}#cinq li:hover img{translate:0 -8px;rotate:2deg}#cinq b{margin-top:14px;font:400 26px/1.2 Kalnia,Georgia,serif}#cinq span{flex:1;font-size:16px;line-height:1.4}
+.aj{min-height:46px;margin-top:12px;padding:0 20px;border:2px solid #1b1215;border-radius:99px;background:none;font-weight:600;transition:background .2s,color .2s}.aj[aria-pressed=true]{background:#1b1215;color:#fff}
+#routine{background:#f2b3ba;--g-acc:#c8202f}#routine .in{display:grid;grid-template-columns:1fr 1.2fr;gap:36px 7vw;align-items:start}#lr{counter-reset:r}#lr li{counter-increment:r;display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;padding:16px 0;border-top:2px solid #1b1215}#lr li::before{content:counter(r);font:400 26px Kalnia,Georgia,serif}#lr b{font:400 26px/1.2 Kalnia,Georgia,serif}#lr .v{grid-template-columns:1fr}#lr .v::before{content:none}
+@media(max-width:860px){#cinq{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}#cinq li:last-child{grid-column:1/-1}#cinq li:last-child img{aspect-ratio:7/6}#routine .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<script src="../commun/gestes.js"></script>
+
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Maison Aubry</b><a href="#film">Les soins</a><a href="#gamme">La gamme</a><a href="#routine">Ma routine</a><a href="#contact">Contact</a></header>
+<main>
+<div id="piste"><section class="f3" id="film" aria-label="Cinq soins, cinq couleurs"><div class="f3s"><b class="f3m" aria-hidden="true">Rose</b><canvas role="img" aria-label="Cinq flacons qui défilent, chacun avec sa couleur"></canvas>
+<div class="f3t mi" data-a="0.000" data-b="0.145"><h1>Une crème qui sent le jardin</h1><p>Pétales de rose et beurre de karité. Elle pénètre vite, on peut toucher son téléphone tout de suite.</p></div>
+<div class="f3t mi" data-a="0.225" data-b="0.370"><h2>Un baume qui fond</h2><p>Une noisette au creux de la main, sur les longueurs encore humides.</p></div>
+<div class="f3t mi" data-a="0.450" data-b="0.595"><h2>Un lait qui calme</h2><p>Lavande et amande douce, le soir, quand la journée a été longue.</p></div>
+<div class="f3t mi" data-a="0.675" data-b="0.820"><h2>Une huile de matin pressé</h2><p>Trois gouttes, du menton vers le front. La peau garde un reflet.</p></div>
+<div class="f3t mi" data-a="0.900" data-b="1.000"><h2>Un shampoing sans bruit</h2><p>Il mousse peu, il lave bien. On le sent encore sur l'oreiller.</p></div>
+<div class="f3k ga"><div id="fsoins"></div></div></div></section>
+<section class="band" id="gamme"><div class="in"><h2>Cinq soins, et c'est tout</h2><p class="lead">On n'en fera pas quarante. Prenez ceux qui vous servent.</p><ul id="cinq"><li style="--v:#f7c3ca"><div class="f"><img data-soin="0" alt="Rose, crème pour les mains"></div><b>Rose</b><span>Crème pour les mains</span><button type="button" class="aj" data-i="0" aria-pressed="false">Ajouter</button></li><li style="--v:#f6c25a"><div class="f"><img data-soin="1" alt="Miel, baume pour les pointes"></div><b>Miel</b><span>Baume pour les pointes</span><button type="button" class="aj" data-i="1" aria-pressed="false">Ajouter</button></li><li style="--v:#cdbfe8"><div class="f"><img data-soin="2" alt="Lilas, lait pour le corps"></div><b>Lilas</b><span>Lait pour le corps</span><button type="button" class="aj" data-i="2" aria-pressed="false">Ajouter</button></li><li style="--v:#d8303f"><div class="f"><img data-soin="3" alt="Cerise, huile pour le visage"></div><b>Cerise</b><span>Huile pour le visage</span><button type="button" class="aj" data-i="3" aria-pressed="false">Ajouter</button></li><li style="--v:#5a4688"><div class="f"><img data-soin="4" alt="Nuit, shampoing doux"></div><b>Nuit</b><span>Shampoing doux</span><button type="button" class="aj" data-i="4" aria-pressed="false">Ajouter</button></li></ul></div></section><img id="chute" alt="" aria-hidden="true"></div>
+<section class="band" id="routine"><div class="in"><div><h2>Votre routine</h2><p class="lead">Ajoutez un soin, il trouve sa place dans la journée.</p></div><div><ul id="lr" aria-live="polite"></ul><div class="kb"><button class="cta" id="env">Garder ma routine</button><div id="vid"></div></div></div></div></section>
+</main>
+<footer class="band" id="contact"><div class="in"><h2>Une question de peau ?</h2><div><h3>Nous écrire</h3><p><a href="mailto:bonjour@maison-aubry.example">bonjour@maison-aubry.example</a></p></div><div><h3>Boutique</h3><p>14, rue des Écheveaux<br>59000 Lille</p></div><small>Site de démonstration : la marque et les produits sont fictifs.<br><a class="ret2" href="../index.html">Revenir au site de présentation</a></small></div></footer>
+
+<script>
+{
+window.SOINS=[{nom:"Rose",quoi:"Crème pour les mains",mot:"Rose",tons:["#f7c3ca", "#c4596a", "#2a0a10", "#c8202f"]},{nom:"Miel",quoi:"Baume pour les pointes",mot:"Miel",tons:["#f6c25a", "#a8580e", "#2b1204", "#fff3d6"]},{nom:"Lilas",quoi:"Lait pour le corps",mot:"Lilas",tons:["#cdbfe8", "#6b4bb0", "#ffffff", "#f3ecff"]},{nom:"Cerise",quoi:"Huile pour le visage",mot:"Cerise",tons:["#d8303f", "#560810", "#ffffff", "#ffb7bd"]},{nom:"Nuit",quoi:"Shampoing doux",mot:"Nuit",tons:["#5a4688", "#1b1215", "#ffffff", "#f2b3ba"]}];
+const $=q=>document.querySelector(q),calm=G.calm,P=SOINS,f=$('#film');
+window.allerSoin=i=>scrollTo({top:f.offsetTop+(f.offsetHeight-innerHeight)*((window.SOIN_P?.(i)??.05+i*.225)+.01),behavior:calm?'auto':'smooth'});
+// Ma routine : du matin au soir
+const M=['Le matin, avant de sortir','Après la douche','Le soir, avant de dormir','Le matin, sur peau propre','Sous la douche'],O=[4,3,0,1,2],r=G.garde('routine',[]),B=[...document.querySelectorAll('.aj')];
+const peint=()=>{B.forEach((b,i)=>{const o=r.v.includes(i);b.setAttribute('aria-pressed',o);b.textContent=o?'Ajouté':'Ajouter';b.setAttribute('aria-label',P[i].nom+(o?', retirer de ma routine':', ajouter à ma routine'))});$('#lr').replaceChildren(...(r.v.length?O.filter(i=>r.v.includes(i)).map(i=>{const l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=P[i].nom;s.textContent=M[i];l.append(b,s);return l}):[Object.assign(document.createElement('li'),{className:'v',textContent:'Rien pour l\'instant. Touchez « Ajouter » sous un soin.'})]));$('#env').disabled=!r.v.length;$('#env').style.opacity=r.v.length?1:.5};
+B.forEach((b,i)=>b.onclick=()=>{r.v=r.v.includes(i)?r.v.filter(x=>x!=i):[...r.v,i];peint()});peint();
+G.barre('#env',{travail:()=>'C\'est noté. Démonstration : rien n\'est envoyé.'});G.tenir({cible:'#vid',texte:'Tout retirer',fait:()=>{r.v=[];peint()}});
+// Le dernier flacon quitte la scène et tombe dans sa fiche
+const ch=$('#chute'),ca=$('[data-soin="4"]'),pi=$('#piste');let att=false;
+const tombe=()=>{att=false;if(calm||!ca.src||!f.classList.contains('pret'))return;if(ch.src!=ca.src)ch.src=ca.src;const H=innerHeight,W=innerWidth,p0=pi.getBoundingClientRect().top,fin=f.offsetHeight-H,q=ca.getBoundingClientRect(),cy=q.top-p0+q.height/2,but=Math.max(fin+120,cy-H*.56),v=Math.min(1,Math.max(0,(-p0-fin)/(but-fin)));window.CHUTE_V=v;if(v<=0||v>=1){ch.style.visibility='hidden';ca.style.visibility='';return}
+const pc=W/H>.95,vis=2*Math.tan(.2269)*(pc?8.6:14.2),h0=3.69/vis*H,x0=W*(pc?.5+1.55/(vis*W/H):.5),y0=fin+H*(pc?.5+.02:.5-1.13/vis),h1=Math.min(q.height,q.width*56/44),k=v*v*(3-2*v),b=1-(1-v)**2,h=h0+(h1-h0)*k,w=h*44/56,x=x0+(q.left+q.width/2-x0)*k,y=y0+(cy-y0)*b;
+ch.style.visibility='visible';ca.style.visibility='hidden';ch.style.width=w+'px';ch.style.height=h+'px';ch.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) rotate(${(Math.sin(v*Math.PI)*-16).toFixed(2)}deg)`};
+addEventListener('scroll',()=>{if(!att){att=true;requestAnimationFrame(tombe)}},{passive:true});addEventListener('resize',tombe);
+G.tete({texte:'Un soin, une envie',exemple:'miel',chercher:()=>P.map((s,i)=>({t:s.nom,s:s.quoi,m:'soin creme huile shampoing baume lait '+M[i],fait:()=>allerSoin(i),el:()=>null}))});
+}
+</script>
+<script type="module" src="flacons.js"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 import{T,film,cl,sm,mi,al,ou,pas,suit,tel,calm,tour,tube,M,toile,V2}from'../commun/film3d.js';
 import{PIE,TE,decor,eauDe,metal,petitDe,faireBague}from'./pierre.js';
-film('#film',{fov:26,expo:1.12,fondStudio:0x8d838f,calme:[.12,.34,.7,.95],studio:[[-4,3,3,2,5,11],[4,2,3,1.2,6,9],[0,7,1,6,2,11],[1.5,-1,7,.5,5,5],[-3,-3,5,2,2,3,0xffd9f4],[3,-4,-3,4,2,2,0xd9e0ff],[0,2,-7,9,3,3],[-6,-1,-2,2,5,4,0xfff0dd],[0,-7,0,5,5,1.4]],
+film('#film',{halo:.9,tons:[[0,'#ffffff','#d9c0ec','#2b1236','#8b2f83'],[.16,'#ffffff','#d9c0ec','#2b1236','#8b2f83'],[.27,'#fff0e8','#e6a98c','#2b1236','#8b2f83'],[.44,'#fff0e8','#e6a98c','#2b1236','#8b2f83'],[.55,'#7b3a9c','#1c0a26','#ffffff','#ffffff'],[.79,'#7b3a9c','#1c0a26','#ffffff','#ffffff'],[.88,'#ffffff','#d9c0ec','#2b1236','#8b2f83']],arc:[[.34,'une pierre, quatre griffes, un anneau']],fov:26,expo:1.12,fondStudio:0x8d838f,calme:[.12,.34,.7,.95],studio:[[-4,3,3,2,5,11],[4,2,3,1.2,6,9],[0,7,1,6,2,11],[1.5,-1,7,.5,5,5],[-3,-3,5,2,2,3,0xffd9f4],[3,-4,-3,4,2,2,0xd9e0ff],[0,2,-7,9,3,3],[-6,-1,-2,2,5,4,0xfff0dd],[0,-7,0,5,5,1.4]],
 monte({scene,cam,lum,e,S,R,sts}){
 lum(-3,4,4,1.6);lum(4,2,-2,1.6,0xffe4f8);
 const eau=eauDe(decor(R),PIE.am[0]),or=metal(),petit=petitDe(),{B,jonc,pave,grif,posePave,CH,G0,GM,by}=faireBague(or,petit,eau);scene.add(B);
 // Poussières de lumière dans la pierre
 const vis=new T.Vector3,cam0=new T.Vector3,inv=new T.Matrix4,cib=new T.Color(...PIE.am[0]),mc=new T.Color(TE.rose);let cb=0,tr=0,vr=0;
-const LP=['am','sa','di','ru'];G.onglets({cible:'#fpierre',nom:'La pierre',liste:[{t:'Améthyste'},{t:'Saphir'},{t:'Diamant'},{t:'Rubis'}],change:i=>{window.DITB?.(0,i);cib.setRGB(...PIE[LP[i]][0]);tr+=Math.PI*2}});
+const LP=['am','sa','di','ru'];G.onglets({cible:'#fpierre',nom:'La pierre',liste:[{t:'Améthyste'},{t:'Saphir'},{t:'Diamant'},{t:'Rubis'}],change:i=>{window.DITB?.(0,i);e.teinte=[['#ffffff','#d9c0ec'],['#ffffff','#8fa9ea'],['#ffffff','#b9c9d8'],['#ffffff','#ea8f9c']][i].concat('#2b1236','#8b2f83');cib.setRGB(...PIE[LP[i]][0]);tr+=Math.PI*2}});
 G.onglets({cible:'#fmetal',nom:'Le métal',liste:[{t:'Or rose'},{t:'Or jaune'},{t:'Or blanc'}],change:i=>{window.DITB?.(1,i);mc.setHex([TE.rose,TE.jaune,TE.blanc][i])}});
 const FO=[new T.Color('#f3ecf8'),new T.Color('#2b1236')];
 return{tape(){tr+=Math.PI*2},maj(e,dt){const p=e.p,pc=e.pc,q=suit(dt,4);eau.uniforms.co.value.lerp(cib,calm?1:q);or.color.lerp(mc,calm?1:q);vr+=(tr-vr)*(calm?1:suit(dt,2.4));

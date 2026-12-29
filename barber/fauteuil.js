@@ -1,5 +1,5 @@
 import{T,film,cl,sm,mi,al,ou,pas,suit,tel,calm,tour,boite,tube,M,toile,ombre}from'../commun/film3d.js';
-film('#film',{zoomTel:0.8,zoomPc:1,fov:27,expo:1.15,calme:[.14,.36,.56,.95],studio:[[-5,2,3,1.6,8,13],[5,1.5,2,1.2,8,11],[0,8,0,8,3,9],[2,1,7,.6,6,5],[-2,2,7,2,3,2],[0,3,-7,9,3,1.6],[0,-6,1,8,4,.5]],
+film('#film',{halo:1.8,tons:[[0,'#3458cf','#0e1636','#ffffff','#d8232f'],[.18,'#3458cf','#0e1636','#ffffff','#d8232f'],[.27,'#e23a45','#6b0a12','#ffffff','#ffffff'],[.42,'#e23a45','#6b0a12','#ffffff','#ffffff'],[.5,'#ffffff','#9fb0dc','#0e1636','#0e1636'],[.63,'#ffffff','#9fb0dc','#0e1636','#0e1636'],[.76,'#3458cf','#0e1636','#ffffff','#d8232f']],arc:[[.34,'cuir rouge, chrome et boutons'],[.56,'la serviette chaude arrive']],zoomTel:0.8,zoomPc:1,fov:27,expo:1.15,calme:[.14,.36,.56,.95],studio:[[-5,2,3,1.6,8,13],[5,1.5,2,1.2,8,11],[0,8,0,8,3,9],[2,1,7,.6,6,5],[-2,2,7,2,3,2],[0,3,-7,9,3,1.6],[0,-6,1,8,4,.5]],
 monte({scene,cam,lum,e,S}){
 lum(-3,4,3,1.7);lum(4,3,-3,2.4,0xaebfff);lum(3,1,4,.7,0xffd9d0);
 // Matières : cuir capitonné, chrome, émail
@@ -28,7 +28,7 @@ const L=[[0xf0e6d4,roug],[0xa61420,email],[0x1c3a9e,email]].map(([c,b],i)=>{cons
 // Le carrelage en damier, qui se fond dans la nuit
 const sol=M(new T.CircleGeometry(7,64),new T.MeshPhysicalMaterial({map:toile(1024,1024,(x,w)=>{const n=20,k=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.fillStyle=(i+j)%2?'#4a5a96':'#111a42';x.fillRect(i*k,j*k,k,k);x.strokeStyle='#0a1130';x.lineWidth=1.5;x.strokeRect(i*k,j*k,k,k)}}),alphaMap:toile(256,256,x=>{const d=x.createRadialGradient(128,128,20,128,128,128);d.addColorStop(0,'#fff');d.addColorStop(.42,'#777');d.addColorStop(.85,'#000');x.fillStyle=d;x.fillRect(0,0,256,256)},{brut:true}),transparent:true,roughness:.22,clearcoat:.7,envMapIntensity:.55}),0,0,0,-Math.PI/2);scene.add(sol);
 let k=1,main=false,kx=0;const POSE=[[.02,0],[.06,.5],[.12,1]],vis=new T.Vector3,oe=new T.Vector3;
-const ong=G.onglets({cible:'#fsoin',nom:'Le soin',liste:[{t:'Coupe'},{t:'Barbe'},{t:'Rasage'}],actif:1,change:i=>{k=i;main=true;L[i].tr+=Math.PI*2;L[i].cb=1}});
+const ong=G.onglets({cible:'#fsoin',nom:'Le soin',liste:[{t:'Coupe'},{t:'Barbe'},{t:'Rasage'}],actif:1,change:i=>{k=i;main=true;e.teinte=[['#ffffff','#9fb0dc','#0e1636','#0e1636'],['#3458cf','#0e1636','#ffffff','#d8232f'],['#e23a45','#6b0a12','#ffffff','#ffffff']][i];L[i].tr+=Math.PI*2;L[i].cb=1}});
 S.choix=i=>ong.va(i,1);
 return{tape(r){const p=e.p;if(p<.66){L[1].tr+=Math.PI*2;L[1].cb=1;return}let best=null;L.forEach(l=>{const h=r.intersectObject(l.f,true)[0];if(h&&(!best||h.distance<best.d))best={d:h.distance,l}});if(best){if(best.l.i!=k)ong.va(best.l.i,1);else{best.l.tr+=Math.PI*2;best.l.cb=1}}},
 maj(e,dt){const p=e.p,pc=e.pc,f=sm(p,.62,.82),as=calm?1:ou(cl(p/.17+Math.min(.42,e.t*.3))),ecl=1-as;
