@@ -277,6 +277,6 @@ G.tete({texte:'Fleur, mois ou couleur',exemple:'tournesol',chercher:()=>[...C.ma
 }
 </script>
 <script type="module" src="film.js"></script>
-<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#gat'))});import('./bouquet.js')</script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#gat'))});if((await fetch('img/bouquet/pret.txt')).ok)import('./bouquet.js');else{document.querySelector('#gs').classList.add('sans3d');window.E3P=1}</script>
 </body>
 </html>

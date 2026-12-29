@@ -243,6 +243,6 @@ G.tete({texte:'Chercher une prestation',exemple:'barbe',chercher:()=>L.map((l,i)
 }
 </script>
 <script type="module" src="film.js"></script>
-<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#cor'))});import('./couloir.js')</script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#cor'))});if((await fetch('img/couloir/pret.txt')).ok)import('./couloir.js');else{document.querySelector('#cs').classList.add('sans3d');window.E3P=1}</script>
 </body>
 </html>

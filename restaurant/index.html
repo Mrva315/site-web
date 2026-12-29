@@ -312,6 +312,6 @@ addEventListener('scroll',defil,{passive:true});defil();x=X;y=Y;pose();new Inter
 const nuit=()=>document.documentElement.classList.toggle('nuit',$('carte').getBoundingClientRect().top<innerHeight*.6);addEventListener('scroll',nuit,{passive:true});nuit();
 }
 </script>
-<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#lev'))});import('./assiette.js')</script><script type="module" src="film.js"></script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#lev'))});if((await fetch('img/assiette/pret.txt')).ok)import('./assiette.js');else{document.querySelector('#sg').classList.add('sans3d');window.E3P=1}</script><script type="module" src="film.js"></script>
 </body>
 </html>

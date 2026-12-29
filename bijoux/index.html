@@ -305,6 +305,6 @@ G.tete({texte:'Une pierre ou un bijou',exemple:'saphir',chercher:()=>[...PI.map(
 }
 </script>
 <script>{const D=[['<b>Améthyste.</b> Un quartz violet, du lilas au pourpre. Elle s\'entretient à l\'eau tiède.','<b>Saphir.</b> Bleu profond. Seul le diamant est plus dur que lui.','<b>Diamant.</b> Du carbone pur, la plus dure des pierres. Il renvoie toutes les couleurs.','<b>Rubis.</b> Le frère rouge du saphir : la même matière, teintée de chrome.'],['<b>Or rose.</b> De l\'or mêlé de cuivre, qui lui donne ce ton chaud.','<b>Or jaune.</b> La couleur classique : or, argent et cuivre.','<b>Or blanc.</b> Allié à un métal blanc, puis rhodié pour plus d\'éclat.']];window.DITB=(k,i)=>{document.getElementById('fd'+(k+1)).innerHTML=D[k][i]};DITB(0,0);DITB(1,0)}</script>
-<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#vit'))});import('./ecrin.js')</script><script type="module" src="film.js"></script>
+<script type="module">/* chargé à l'approche */await new Promise(r=>{const i=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){i.disconnect();r()}},{rootMargin:'120% 0px'});i.observe(document.querySelector('#vit'))});if((await fetch('img/tour/pret.txt')).ok)import('./ecrin.js');else{document.querySelector('#vit').classList.add('sans3d');window.E3P=1}</script><script type="module" src="film.js"></script>
 </body>
 </html>

@@ -172,7 +172,7 @@ G.tete({texte:'Un goût, un fruit, un accord',exemple:'framboise',chercher:()=>F
 if(!(P.v instanceof Array)||P.v.some(x=>!(x in F)))P.v=[];met(P.v);lire();
 }
 </script>
-<script type="module" src="pack.js"></script>
+<script type="module">if((await fetch('img/pack/pret.txt')).ok)import('./pack.js');else{document.documentElement.classList.add('plat');window.E3P=1}</script>
 
 </body>
 </html>
