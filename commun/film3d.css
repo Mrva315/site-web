@@ -22,3 +22,9 @@
 
 @media(max-height:500px) and (orientation:landscape){.f3 .f3t{max-width:33vw}.f3 .f3k{max-width:50vw}}
 .f3k .g-ong{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+/* Les titres se dévoilent de bas en haut, le texte suit */
+.f3t h2{clip-path:inset(0 -1em 100% -1em);transform:translateY(.5em);transition:clip-path .3s,transform .3s}.f3t p{transform:translateY(12px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.f3t.on h2{clip-path:inset(-.25em -1em -.3em -1em);transform:none;transition:clip-path .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.f3t.on p{transform:none;transition-delay:.08s}
+.f3.plat .f3t h2{clip-path:none;transform:none}.f3.plat .f3t p{transform:none}
+@media(prefers-reduced-motion:reduce){.f3t h2,.f3t p{clip-path:none!important;transform:none!important;transition:none!important}}

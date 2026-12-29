@@ -8,8 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23111214%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EM%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Novatech Digital, création de sites vitrines"><meta property="og:description" content="Le site qui vous ressemble. Dix exemples à visiter et un devis à composer."><meta property="og:image" content="https://novatechdigital.fr/img/partage.jpg"><meta property="og:url" content="https://novatechdigital.fr/"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="barber/img/e/coupe-p.webp" fetchpriority="high" media="(orientation:portrait)">
-<link rel="preload" as="image" href="barber/img/e/coupe-l.webp" fetchpriority="high" media="(orientation:landscape)">
+<link rel="preload" as="image" href="img/v/a-soir.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap"></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Marcellus&family=Playfair+Display:ital,wght@1,500&family=Big+Shoulders+Display:wght@900&family=Kalnia:wght@400&family=Anton&family=Gabriela&family=Cormorant+Upright:wght@500&family=Oleo+Script:wght@700&family=Saira:ital,wdth,wght@1,125,700&display=swap"></noscript>
@@ -142,6 +141,8 @@ header a:hover{text-decoration:underline;text-decoration-thickness:3px;text-unde
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  .dev{animation:mo var(--e) both;animation-timeline:view();animation-range:entry 0% entry 110%}
 }}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.sce h3,.sce .x{animation:ti linear both;animation-timeline:view();animation-range:entry 25% entry 95%}.sce .x{animation-name:tx}}}
+@keyframes ti{from{clip-path:inset(0 -1em 100% 0);transform:translateY(.45em)}to{clip-path:inset(-.3em -1em -.3em -.3em);transform:none}}@keyframes tx{from{transform:translateY(40px)}}
 @keyframes mo{from{transform:translateY(22%)}}
 /* Écran trop bas pour une scène entière : les scènes défilent au lieu de se recouvrir */
 @media(max-height:570px),(max-height:625px) and (max-width:860px){.sce,.sce:not(:last-child){position:relative;top:0;margin-bottom:0}#sites::after{content:none}}
@@ -235,7 +236,7 @@ const S=[
 ['boisson','Boisson','ORVANE','Le soir a un goût','split','#1a0a05','#fff1e6','#ffb347','#1a0a05','900 1em "Big Shoulders Display"','--tz:1.18;--z:5.6cqw;--ls:0','On fait tourner la canette, puis on plonge dedans.']];
 const vars=s=>`--b:${s[5]};--i:${s[6]};--a:${s[7]};--ai:${s[8]};--f:${s[9].replace(/"/g,"'")};${s[10]}`;
 // Aperçus animés. seul = première image uniquement (carrousel)
-const V=n=>`img/v/${n}.webp`,im=(n,c,st='')=>`<img class="${c}" src="${V(n)}" alt="" decoding="async"${st?` style="${st}"`:''}>`,mot=(t,w,st='')=>`<b class="m" data-w="${w}" style="${st}">${t}</b>`;
+let TOT=false;const V=n=>`img/v/${n}.webp`,im=(n,c,st='')=>`<img class="${c}"${TOT?'':' loading="lazy"'} src="${V(n)}" alt="" decoding="async"${st?` style="${st}"`:''}>`,mot=(t,w,st='')=>`<b class="m" data-w="${w}" style="${st}">${t}</b>`;
 const PL=[['tomate2',1.4,60.2,15.8,20.7,''],['salade1',57.4,0.8,21.5,23.3,''],['oeuf2',6.3,22.2,19.4,21.6,''],['oeuf1',19.2,11.2,21.6,21.6,'Œuf mollet'],['tomate1',8.0,39.4,13.6,18.5,'Tomate'],['feves',31.8,3.4,29.2,16.2,''],['saumon4',25.3,47,19.5,23.8,''],['concombre',70.1,60.2,24.8,21.6,'Concombre'],['saumon2',25,25,23.8,26,''],['saumon3',52.1,52.1,26,27,''],['salade2',57.8,76.2,34.7,22.7,''],['saumon1',38.7,15,30.4,28.2,'Saumon rôti'],['mais',65,27.6,28.1,34.7,'Maïs doux'],['chou',13.8,69.2,45.9,26.6,'Chou rouge']];
 const FL=['dahlia','peche','rose','rosevif','gerbera','rose2','tournesol'];
 const CO=[['boucles','Boucles','#f2b3ba','#c8202f'],['couleur','Couleur','#cdbfe8','#4a2c8c','70%'],['longueurs','Longueurs','#f3cd8c','#8a3f12']],BI=[['amethyste','Améthyste','#e6d6f1','#8b2f83'],['bracelet','Or rose','#f7d3bf','#b9562b'],['pendentif','Diamant','#cbd9e6','#2f5478']],AU=[['orange','Orange','#ff6a24','50% 62%',.6667,.47],['bleu','Bleu','#1c3fd0','55% 60%',1.5,.44],['vert','Vert','#2fae3c','50% 45%',.6667,.345],['jaune','Jaune','#ffc61a','50% 60%',.8,.43]];
@@ -262,7 +263,7 @@ const caler=()=>{const L=[...document.querySelectorAll('.cov .m')].filter(m=>!m.
 
 // Dix écrans posés en cercle autour du visiteur
 const TEINTE=['#e9e9e4','#dbe5ff','#ffd9d0','#fbd3da','#ffd2cc','#c9eedb','#cdb4ec','#d3ddfb','#ffdcc2','#ffd9c2'],root=document.documentElement.style;
-const N=S.length,A=360/N,R=$('ring'),sc=$('sc');R.innerHTML=S.map((s,i)=>`<a href="${U[s[0]]}" tabindex="-1" draggable="false">${cov(s,1)}</a>`).join('');
+const N=S.length,A=360/N,R=$('ring'),sc=$('sc');TOT=true;R.innerHTML=S.map((s,i)=>`<a href="${U[s[0]]}" tabindex="-1" draggable="false">${cov(s,1)}</a>`).join('');
 const CAT={architecte:1,immobilier:1,restaurant:0,coiffure:1,sport:1,fleuriste:0,bijoux:0,barbier:1,automobile:0,boisson:2},memo=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 const P=[...R.children];let F=P.map((_,i)=>i),w=0,r=0,rot=0,vel=0,down=null,moved=0,cur=-1,on=true,hold=0,sens=1,inc=0;const auto=G.garde('tourne',true),plein=()=>F.length==N;
 const base=(i,a=F.indexOf(i)*A)=>`rotateY(${a.toFixed(3)}deg) translateZ(${(-r).toFixed(1)}px) rotateZ(var(--inc,0deg))`;

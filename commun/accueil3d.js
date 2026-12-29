@@ -4,13 +4,13 @@ export*from'./film3d.js';
 // Une lumière qui projette des ombres douces sur la scène
 export const ombrer=(R,l,t=3,n=tel?1024:2048)=>{R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;l.castShadow=true;l.shadow.mapSize.set(n,n);const c=l.shadow.camera;c.left=c.bottom=-t;c.right=c.top=t;c.near=.5;c.far=30;l.shadow.bias=-.0006;l.shadow.normalBias=.02;l.shadow.radius=3;return l};
 export const accueil=async o=>{if(document.getElementById('ouv'))await new Promise(r=>G.apres(r));const C=document.querySelector(o.cv),Ho=document.querySelector(o.hote),Se=document.querySelector(o.section||o.hote);let R;
-try{R=new T.WebGLRenderer({canvas:C,antialias:!tel||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=o.expo||1.05;R.setClearColor(0,0);
+try{R=new T.WebGLRenderer({canvas:C,antialias:!tel||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=o.expo||1.05;R.setClearColor(0,0);
 const scene=new T.Scene,cam=new T.PerspectiveCamera(o.fov||26,1,.05,90);let sts=null;if(!o.sansEntree){sts=studio(R,o.studio||STUDIO,o.fondStudio??0x6a6a70);scene.environment=new T.PMREMGenerator(R).fromScene(sts,.03).texture}
 const lum=(x,y,z,i,c=0xffffff)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l);return l};
 const e={p:0,t:0,dt:0,rx:0,ry:0,vx:0,vy:0,mx:0,my:0,W:1,H:1,pc:true,ent:null,tient:false,D:o.dist||10};
 // Un point de l'écran, en pixels, vers le monde 3D
 const demi=Math.tan(cam.fov*Math.PI/360);e.monde=(x,y,z=0)=>{const h=demi*(e.D-z);return new T.Vector3((x/e.W*2-1)*h*e.W/e.H,(1-y/e.H*2)*h,z)};e.px=n=>n/e.H*2*demi*e.D;
-let PR=Math.min(devicePixelRatio||1,tel?1.7:1.75);const mesure=()=>{const N=document.getElementById('ent');const w=C.clientWidth||innerWidth,h=C.clientHeight||innerHeight;if(!w||!h)return;e.W=w;e.H=h;e.pc=w>860;R.setPixelRatio(PR);R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0,e.D);cam.updateProjectionMatrix();s?.taille?.(e)};
+let tl='',PR=Math.min(devicePixelRatio||1,tel?1.7:1.75);const mesure=()=>{const N=document.getElementById('ent');const w=C.clientWidth||innerWidth,h=C.clientHeight||innerHeight;if(!w||!h)return;e.W=w;e.H=h;e.pc=w>860;const nt=w+'/'+h+'/'+PR;if(nt!=tl){tl=nt;R.setPixelRatio(PR);R.setSize(w,h,false)}cam.aspect=w/h;cam.position.set(0,0,e.D);cam.updateProjectionMatrix();s?.taille?.(e)};
 let s=null;const N=document.getElementById('ent');if(N&&!calm&&!o.sansEntree&&window.ENTT!=null){N.append(C);C.classList.add('en');e.ent=Math.max(0,window.ENTT||0)}mesure();s=await o.monte({scene,cam,R,sts,lum,e,C});mesure();
 const range=()=>{if(C.parentNode!=Ho){Ho.prepend(C);C.classList.remove('en');C.style.opacity=''}e.ent=null;mesure()};addEventListener('entree',range);if(!document.getElementById('ent'))range();
 new ResizeObserver(mesure).observe(C);
