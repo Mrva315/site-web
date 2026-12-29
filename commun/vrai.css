@@ -1,0 +1,13 @@
+/* Vraies photos animées par le défilement, avec le nom de chaque détail */
+.vr{position:relative;background:#111;color:#fff}.vs{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.vp{position:absolute;inset:0;margin:0;overflow:hidden;background:#111;will-change:clip-path}.vz{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.vz img{width:100%;height:100%;max-width:none;display:block;object-fit:cover}
+.vn{position:absolute;left:0;top:0;pointer-events:none}.vn i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff5,0 1px 8px #0008;transform:scale(0);transition:transform .35s}
+.vn::before{content:'';position:absolute;left:0;bottom:7px;width:2px;height:58px;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s .1s}
+.vn b{position:absolute;left:0;bottom:64px;padding:11px 18px;border-radius:99px;background:#fff;color:#111;font-size:18px;font-weight:700;line-height:1.2;white-space:nowrap;transform:translate(-50%,10px);opacity:0;transition:opacity .3s .15s,transform .35s .15s}
+.vn.on i,.vn.on::before{transform:none}.vn.on b{opacity:1;transform:translate(-50%,0)}
+.vs::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0b0b0ccc,transparent 62%);opacity:0;transition:opacity .4s}.vs:has(.vt.on)::after{opacity:1}
+.vt{position:absolute;z-index:3;left:var(--g);bottom:9svh;width:min(30em,44vw);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.vt.on{opacity:1;visibility:visible}.vt h1,.vt h2{color:#fff;margin:0 0 12px;max-width:9em}.vt p{margin:0;font-size:18px;line-height:1.5;color:#fff}.vt .cta{margin-top:22px}
+@media(max-width:860px){.vt{width:auto;right:var(--g)}.vs::after{background:linear-gradient(transparent 34%,#0b0b0ce6 86%)}.vn b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.vn *,.vn::before,.vt{transition:none}}
+.vn.bas::before{bottom:auto;top:7px;transform-origin:50% 0}.vn.bas b{bottom:auto;top:64px}
+.f3 .vn,.st .vn{z-index:4}.vn.ga b{left:-22px;transform:translate(0,10px)}.vn.dr b{left:auto;right:-22px;transform:translate(0,10px)}.vn.ga.on b,.vn.dr.on b{transform:none}

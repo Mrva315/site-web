@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap"></noscript><script>var CARTE,lirePart,viderPart;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
-<link rel="stylesheet" href="../commun/film3d.css">
-<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/a00.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/a00.webp" media="(min-aspect-ratio:95/100)">
+<link rel="stylesheet" href="../commun/film3d.css"><link rel="stylesheet" href="../commun/vrai.css">
+<link rel="modulepreload" href="../commun/realite.js">
 <style>
 :root{color-scheme:light;--v:#691329;--d:#2e0913;--r:#ffc4b8;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -186,8 +186,9 @@ body{background:var(--ny)}.pg,#carte,#lieu,.hor,.cui{background:none;color:#fff}
 <header id="hd"><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>La Table de Marceau</b><a href="#film">Assiettes</a><a class="h" href="#carte">Carte</a><a class="h" href="#lieu">Le lieu</a><a href="#horaires">Horaires</a></header>
 
 <main>
+<section class="vr" id="vrai" aria-label="Photos et détails"><div class="vs"><div class="vt on"><h1>Une cuisine de marché, servie tard</h1><p>Restaurant à Bordeaux. Une carte courte qui suit les saisons, une cave de vignerons, une terrasse au bord de l'eau.</p><a class="cta" href="#carte">Voir la carte</a></div></div></section>
+<script>window.VRAI=[{"f":"platp1","w":870,"h":870,"alt":"Saumon rôti, légumes et œufs dans un bol","d":[[0.52,0.4,"Saumon rôti"],[0.28,0.22,"Œuf mollet"],[0.84,0.42,"Maïs doux"],[0.4,0.84,"Chou rouge"]]},{"f":"ribs","w":1000,"h":668,"alt":"Travers de porc et accompagnements","d":[[0.62,0.66,"Travers laqué"],[0.24,0.38,"Sauce maison"],[0.24,0.62,"Tomates fraîches"]]},{"f":"chef","w":1600,"h":2463,"alt":"Un chef dresse une assiette sous les lampes","d":[[0.17,0.4,"Lampe chauffante"],[0.42,0.68,"Dressage à la pince"],[0.55,0.88,"Assiette du soir"]]}]</script><script type="module" src="../commun/vrai.js"></script>
 <!--f3--><section class="f3 reel opaque" id="film" aria-label="La pizza du four"><div class="f3s"><b class="f3m f" aria-hidden="true">Braise</b><canvas role="img" aria-label="Une pizza dont les garnitures s'envolent en étirant des fils de fromage"></canvas>
-<article class="f3t tete" data-a="0" data-b=".11"><h1>Une cuisine de marché, servie tard</h1><p>Restaurant à Bordeaux. Une carte courte qui suit les saisons, une cave de vignerons, une terrasse au bord de l'eau.</p><a class="cta" href="#carte">Voir la carte</a></article>
 <div class="f3t mi" data-a=".17" data-b=".4"><h2>Le fromage file</h2><p>Elle sort du four, on la pose devant vous, et personne ne parle.</p></div>
 <div class="f3t mi" data-a=".5" data-b=".7"><h2>Une pâte patiente</h2><p>Elle lève longtemps, elle cuit vite. Le bord gonfle et se tache.</p></div>
 <div class="f3t mi" data-a=".83" data-b="1"><h2>À vous de garnir</h2><p id="fdit" role="status"></p></div>
