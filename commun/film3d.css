@@ -42,8 +42,8 @@ html.f3-ton header .g-out>button,html.f3-ton header>a.ret.ret:not(.g-g){backgrou
 .f3.opaque .f3m{z-index:2}.f3.opaque canvas,.f3.opaque canvas:active{cursor:default}
 
 /* Films en décor réel : le texte repose sur une ombre de la couleur du lieu */
-.f3.lieu .f3s::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--f3v,#111) 4%,transparent 58%);opacity:.78}
-.f3 .tete .cta{pointer-events:auto;margin-top:22px}.f3 .tete h1{margin:0 0 14px;color:inherit;max-width:9em}.f3 .tete.tete{bottom:auto;top:50%;translate:0 -50%;width:min(30em,42vw)}
+.f3.reel .f3s::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--f3v,#111) 4%,transparent 58%);opacity:.78}
+.f3 .tete .cta{pointer-events:auto;margin-top:22px}.f3 .tete h1{margin:0 0 14px;color:inherit;max-width:9em}.f3 .tete.tete{bottom:auto;top:50%;translate:0 -50%;width:min(27em,29vw)}
 .f3t h1{clip-path:inset(-.25em -1em -.3em -1em)}
-@media(max-width:860px) and (orientation:portrait){.f3.lieu .f3s::before{background:linear-gradient(transparent 46%,var(--f3v,#111) 82%);opacity:.9}.f3 .tete.tete{top:auto;bottom:clamp(58px,9svh,96px);translate:none;width:auto}.f3 .tete h1{font-size:clamp(36px,10.4vw,52px);margin-bottom:8px}.f3 .tete .cta{margin-top:16px}}
+@media(max-width:860px) and (orientation:portrait){.f3.reel .f3s::before{background:linear-gradient(transparent 46%,var(--f3v,#111) 82%);opacity:.9}.f3 .tete.tete{top:auto;bottom:clamp(58px,9svh,96px);translate:none;width:auto}.f3 .tete h1{font-size:clamp(36px,10.4vw,52px);margin-bottom:8px}.f3 .tete .cta{margin-top:16px}}
 @media(max-height:500px) and (orientation:landscape){.f3 .tete.tete{top:50%;bottom:auto;translate:0 -50%;width:42vw;max-width:42vw}.f3 .tete h1{font-size:30px;margin-bottom:8px}.f3 .tete .cta{margin-top:10px}}
