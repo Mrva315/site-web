@@ -14,6 +14,8 @@ for d in('sport','barber','fleuriste','bijoux','soin','restaurant','montre','cla
     for O in 'pl':
         n=72 if d=='boisson' else 50
         for f in glob.glob(f'rl/{d}-{O}/*.png'):J.append((f,f'{W}{d}/img/film/{O}/{os.path.basename(f)[:-4]}.webp',76))
+        for f in glob.glob(f'rl/{d}-{O}-o/*.png'):J.append((f,f'{W}{d}/img/film/{O}/a{os.path.basename(f)[1:-4]}.webp',74))
+        for f in glob.glob(f'rl/{d}-{O}-m/*.png'):J.append((f,f'{W}{d}/img/film/{O}/m{os.path.basename(f)[:-4]}.webp',72))
         for f in glob.glob(f'rl/{d}-{O}-v/*.png'):
             k=os.path.basename(f)[:-4]
             if d=='restaurant' or d=='sport' and k!='vide':continue

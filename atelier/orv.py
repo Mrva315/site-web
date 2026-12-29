@@ -162,6 +162,9 @@ def vise_(pos,cib,f):
     cam.matrix_world=Matrix.Translation(pos)@(Vector(cib)-Vector(pos)).to_track_quat('-Z','Y').to_matrix().to_4x4();cam.data.lens=12/math.tan(math.radians(f)/2);cam.data.dof.focus_distance=max(.2,(Vector(cib)-Vector(pos)).length)
 _v=[None]
 def etat(p,por,ouverte=None):
+    if p<5:return etat_(p,por,ouverte)
+    t=p-5;etat_(0.,por);u=(1-t)**1.7;P0=cam.location.copy();cib=Vector((0,0,.05));Q=cib+Matrix.Rotation(math.radians(36*u),3,'Z')@((P0-cib)*mi(1,1.25,u))+Vector((0,0,1.5*u));f=cam.data.lens;sx=cam.data.dof.aperture_fstop;vise_(Q,cib+Vector((0,0,(cam.location.z*0))),28);cam.data.dof.aperture_fstop=sx
+def etat_(p,por,ouverte=None):
     u=lieu(p*(NF-1));y=min(u,W1);d_=max(0,u-W1);T=p*9;de=.263<d_<.822;S.view_settings.exposure=.1;S.view_settings.look='AgX - Medium High Contrast'
     if _v[0]!=de:
         _v[0]=de;cache(CO,not de);cache(DE,de)

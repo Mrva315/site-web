@@ -299,8 +299,15 @@ if SITE=='barber':
 if SITE=='bijoux':
     for i in(1,2):
         b=pb(MA[d['obj'][i]['m']]).inputs;b['Transmission Weight'].default_value=1;b['IOR'].default_value=2.2;b['Metallic'].default_value=0;b['Roughness'].default_value=0
-ex0=O.special
+# Ouverture : la caméra traverse le lieu avant d'arriver sur l'objet (lacet, hauteur, recul)
+OUV={'sport':(-34,2.2,1.05),'barber':(30,.9,1.12),'fleuriste':(-26,.9,1.5),'bijoux':(-20,1.0,1.4),'soin':(-20,.8,1.35),'restaurant':(38,-.4,1.35),'montre':(-24,.7,1.7),'clavier':(32,1.6,1.4)}
 def etat(p,por):
+    if p>=5:
+        t=p-5;etat_(0.,por);u=1-(1-(1-t)**2)**1.0;u=(1-t)**1.7;a,h,r_=OUV[SITE];L=cam.matrix_world.copy();P0=L.translation.copy();av=-(L.to_3x3()@Vector((0,0,1)));dist=P0.length;cib=P0+av*dist
+        Q=cib+Matrix.Rotation(math.radians(a*u),3,'Z')@((P0-cib)*mi(1,r_,u))+Vector((0,0,h*u*(1 if SITE!='restaurant' else 1)));q0=L.to_quaternion();b=(cib-P0).to_track_quat('-Z','Y');n=(cib-Q).to_track_quat('-Z','Y');cam.matrix_world=Matrix.Translation(Q)@(n@b.inverted()@q0).to_matrix().to_4x4();cam.data.dof.focus_distance=max(.5,(cib-Q).length*.95);return
+    etat_(p,por)
+ex0=O.special
+def etat_(p,por):
     if p<0 or p>=2:O.etat(p,por)
     else:ex0(None,p)
     S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=FO;bg.inputs[1].default_value=CIE;q=1 if p<0 else min(1,p);S.render.film_transparent=False
