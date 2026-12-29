@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap"></noscript><script>var D,C,W,ongJ,jour,peintSem,SEM,SOIR=false;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
 <style>
 :root{color-scheme:dark;--k:#0c0c0d;--r:#e3261b;--m:#b8b8bd;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -41,7 +42,7 @@ header a:hover{color:#ff6a5f}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0dd9,#0c0c0d33 65%),linear-gradient(transparent 60%,var(--k))}
 .hero .t{position:absolute;z-index:2;inset:0 var(--g) clamp(28px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end;gap:26px}
-.hero h1{max-width:9.5em}
+.hero h2{max-width:9.5em}
 .hero .t>div{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center}
 .hero p{max-width:44ch;font-size:18px}
 
@@ -126,7 +127,7 @@ header b{white-space:nowrap}
 .sn b{position:absolute;left:50%;top:0;font:400 100px/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--c);will-change:transform}
 #stg::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0c0c0df2 82%)}
 #stg .t{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:clamp(24px,5vh,52px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 48px}
-#stg h1{font-size:clamp(38px,5vw,72px);max-width:9.5em}#stg .t p{max-width:40ch;margin-bottom:16px}
+#stg h2{font-size:clamp(38px,5vw,72px);max-width:9.5em}#stg .t p{max-width:40ch;margin-bottom:16px}
 @media(prefers-reduced-motion:no-preference){#stg .t{animation:in 1s var(--e) both}}
 footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}footer a[href^=tel]:hover,footer a[href^=mailto]:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -163,15 +164,16 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>O Fitness</b><a href="#planning">Planning</a><a class="h" href="#espaces">La salle</a><a class="h" href="#formules">Formules</a><a href="#horaires">Horaires</a></header>
 <main>
-<section id="trio" aria-label="Fort, haut, souple"><div id="stg"><div class="t"><h1>Devenez fort, à votre rythme</h1><div><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p><a class="cta" href="#formules">Découvrir les formules</a></div></div></div></section>
-
-<section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.webp)">Soulever, encore</div><div style="--i:url(img/cours.webp)">Tirer, pousser</div><div style="--i:url(img/abdos.webp)">Puis respirer</div></section>
-
-<!--f3--><section class="f3" id="film" aria-label="Une barre à charger en trois dimensions"><div class="f3s"><b class="f3m x" aria-hidden="true">Chargez</b><canvas role="img" aria-label="Une barre d'haltérophilie qui se charge de disques, puis qui se soulève"></canvas>
+<!--f3--><section class="f3" id="film" aria-label="Une barre à charger"><div class="f3s"><b class="f3m x" aria-hidden="true">Chargez</b><canvas role="img" aria-label="Une barre d'haltérophilie qui se charge de disques, puis qui se soulève"></canvas>
+<article class="f3t tete" data-a="0" data-b=".11"><h1>Devenez fort, à votre rythme</h1><p>Salle de sport à Toulouse. Musculation, cours en petits groupes et un vrai suivi, de 6 h à 23 h.</p><a class="cta" href="#formules">Découvrir les formules</a></article>
 <div class="f3t" data-a=".13" data-b=".42"><h2>Disque après disque</h2><p>On commence léger. Un coach règle la charge avec vous.</p></div>
 <div class="f3t" data-a=".5" data-b=".7"><h2>Et ça monte</h2><p>La barre plie, vous non.</p></div>
 <div class="f3t ha" data-a=".84" data-b="1"><h2>À vous de charger</h2><p>Touchez un disque pour l'ajouter des deux côtés, ou la barre pour la secouer.</p></div>
 <div class="f3k ga"><p class="fkg x" id="fkg" aria-live="polite"></p><div id="fdi" role="group" aria-label="Ajouter des disques"></div><p id="fms" role="status"></p><div id="fvi"></div></div></div></section><!--/f3-->
+<section id="trio" aria-label="Fort, haut, souple"><div id="stg"><div class="t"><h2>Trois coins, une seule salle</h2><div><p>La fonte, le sac, le tapis. On passe de l'un à l'autre, un coach n'est jamais loin.</p><a class="cta" href="#formules">Découvrir les formules</a></div></div></div></section>
+
+<section class="mots" aria-label="Soulever, tirer, respirer"><div style="--l:2.1;--i:url(img/barre.webp)">Soulever, encore</div><div style="--i:url(img/cours.webp)">Tirer, pousser</div><div style="--i:url(img/abdos.webp)">Puis respirer</div></section>
+
 <section id="serie" aria-label="Une série de trois temps"><div class="stage" id="stage"><div class="rg" id="rg" aria-hidden="true"></div><div class="col" id="col" aria-hidden="true"><i></i></div><div class="hud"><div id="n" aria-hidden="true">1</div><div><h2 id="ph"></h2><p id="pt"></p></div><div class="bar" id="bar"></div></div></div></section>
 
 <section class="band wh" id="planning"><div class="in"><h2>Le planning de la semaine</h2><div id="day"></div><div id="soir"></div><div id="ses"></div><div class="ms" id="ms" hidden><h3>Ma semaine</h3><ul id="mk"></ul><div class="kb"><button class="cta" id="prog">Recevoir mon programme</button><div id="vs"></div></div></div></div></section>
@@ -271,6 +273,6 @@ G.incline('.esp figure',{force:.7});
 G.tete({texte:'Un cours ou un horaire',exemple:'pilates',chercher:()=>W.flatMap((l,i)=>l.map(([h,c],j)=>({t:C[c][0],s:`${D[i]}, ${h}`,m:C[c][1]+' '+h.replace(' h','h')+' '+h.replaceAll(' ','')+(parseInt(h)>=18?' soir':' '),fait:()=>{SOIR=false;iv.met(false);if(ongJ.k==i)jour(i);else ongJ.va(i,1)},el:()=>$('ses').children[j]})))});
 }
 </script>
-<script type="module" src="barre.js"></script>
+<script type="module" src="film.js"></script>
 </body>
 </html>

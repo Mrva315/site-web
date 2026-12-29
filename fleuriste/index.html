@@ -13,12 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabriela&family=Karla:wght@400;500;700&display=swap"></noscript><script>var S,B,C,versSaison,avecCarte,viderBouquet;window.pol=f=>{document.fonts?.ready.then(f);document.fonts?.addEventListener?.("loadingdone",f)}</script>
 <link rel="stylesheet" href="../commun/gestes.css">
 <link rel="stylesheet" href="../commun/film3d.css">
-<link rel="modulepreload" href="../boisson/vendor/three.core.min.js">
-<link rel="modulepreload" href="../boisson/vendor/three.module.min.js">
-<link rel="modulepreload" href="../commun/film3d.js">
-<link rel="modulepreload" href="../commun/accueil3d.js">
-<link rel="modulepreload" href="fleurs.js">
-<link rel="modulepreload" href="bouquet.js">
+<link rel="modulepreload" href="../commun/realite.js"><link rel="preload" as="fetch" crossorigin href="img/film/p/000.webp" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l/000.webp" media="(min-aspect-ratio:95/100)">
 <style>
 :root{color-scheme:light;--m:#a9d8c0;--k:#10362a;--f:#b81d56;--g:max(5vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -146,7 +141,7 @@ footer a[href^=tel],footer a[href^=mailto]{color:inherit;text-decoration:none}fo
 header .ret{display:inline-flex!important;flex:none;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0 -14px 0 -10px;font-size:15px;color:inherit;text-decoration:none;background:none}.ret svg{width:22px;height:22px;flex:none;transition:transform .3s}.ret:hover svg{transform:translateX(-4px)}
 header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-left:16px}@media(max-width:860px){header .ret{margin-right:-10px;margin-left:-12px}header .ret span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header .ret+b{border:0;padding-left:0}}
 .ret2{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
-#gs header{z-index:30}header .ret{position:fixed;left:var(--g);top:14px;margin:0!important;background:#fff!important;border-radius:22px;padding:0 14px;box-shadow:0 2px 12px #10362a26}header .ret+b{border:0;padding-left:0;margin-left:172px}@media(max-width:860px){header .ret{padding:0;left:10px}header .ret+b{margin-left:44px}}/* Gestes : réglages du site */
+header{z-index:30}header .ret{position:fixed;left:var(--g);top:14px;margin:0!important;background:#fff!important;border-radius:22px;padding:0 14px;box-shadow:0 2px 12px #10362a26}header .ret+b{border:0;padding-left:0;margin-left:172px}@media(max-width:860px){header .ret{padding:0;left:10px}header .ret+b{margin-left:44px}}/* Gestes : réglages du site */
 :root{--g-acc:#b81d56;--g-encre:#10362a;--g-ray:24px;--g-pan:28px;--g-doux:#10362a14;--g-pol:Karla,sans-serif}
 @property --m{syntax:"<color>";inherits:true;initial-value:#a9d8c0}
 @property --k{syntax:"<color>";inherits:true;initial-value:#10362a}
@@ -165,7 +160,7 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 @media(min-width:861px){#film .f3k{bottom:92px}#film .f3t{top:40%;width:27vw}}
 #film .f3m{font-family:Gabriela,Georgia,serif;font-weight:400}/*/f3*/
 /*a3*/#c3{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;touch-action:pan-y;cursor:grab}#c3:active{cursor:grabbing}#c3.en{position:fixed;z-index:3;pointer-events:none}.sec3{display:none}.sans3d #c3{display:none}.sans3d .sec3{display:block;position:absolute;z-index:1;right:6%;top:18%;width:min(44vw,70svh);border-radius:50%;aspect-ratio:1;object-fit:cover}#fm{min-height:3.9em;max-width:42ch}#fm:empty::before{content:""}#ch img{border-radius:50%}
-@media(max-width:860px){.sans3d .sec3{left:14%;right:14%;top:12%;width:72%}#fm{margin:6px 0 4px!important;font-size:15.5px;min-height:4.2em}}@media(min-width:861px) and (max-height:720px){.gt+.gt>h2+p{display:none}.gt+.gt #ch{margin-top:14px}}@media(max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){#gs{min-height:100svh}.gt{width:48vw;right:auto;bottom:14px}.gt h1{font-size:28px}.gt>h1+p,.gt+.gt>h2+p{display:none}.gt h1+p+.cta{margin-top:12px}.gt+.gt #ch{margin-top:8px}#ch button{width:42px;height:42px}#fm{min-height:3em}}/*/a3*/
+@media(max-width:860px){.sans3d .sec3{left:14%;right:14%;top:12%;width:72%}#fm{margin:6px 0 4px!important;font-size:15.5px;min-height:4.2em}}@media(min-width:861px) and (max-height:720px){.gt+.gt>h2+p{display:none}.gt+.gt #ch{margin-top:14px}}@media(max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){#gs{min-height:100svh}.gt{width:48vw;right:auto;bottom:14px}.gt h2{font-size:28px}.gt>h2+p,.gt+.gt>h2+p{display:none}.gt h2+p+.cta{margin-top:12px}.gt+.gt #ch{margin-top:8px}#ch button{width:42px;height:42px}#fm{min-height:3em}}/*/a3*/
 #gs .mot{transition:opacity .4s}#gs .mot.pale{opacity:0}
 /*film*/:root{--i-f:400 48px/1.12 Gabriela,serif;--i-ls:-.03em;--i-s:clamp(38px,5.4vw,90px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}.i-t.enc{color:#241c22}/*finfilm*/
 </style>
@@ -173,18 +168,20 @@ header .ret+b{border-left:1px solid currentColor;border-color:color-mix(in srgb,
 <body>
 <script src="../commun/gestes.js"></script>
 
-<section id="gat" aria-label="Un bouquet se compose"><div id="gs"><header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a class="h" href="#cal">Calendrier</a><a class="h" href="#horaires">Horaires</a></header><b class="mot" aria-hidden="true">Margaux</b><canvas id="c3" role="img" aria-label="Des fleurs en trois dimensions se rassemblent en bouquet. Tournez-le avec le doigt ou la souris."></canvas><img class="sec3" src="img/bouquet.webp" alt="" loading="lazy">
- <div class="gt on"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, composés devant vous.</p><a class="cta" href="#bq">Choisir un bouquet</a></div>
+<header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>Les Fleurs de Margaux</b><a class="h" href="#sais">Saisons</a><a href="#bq">Bouquets</a><a class="h" href="#cal">Calendrier</a><a class="h" href="#horaires">Horaires</a></header>
+<!--f3--><section class="f3" id="film" aria-label="Une rose s'ouvre,"><div class="f3s"><b class="f3m" aria-hidden="true">Éclore</b><canvas role="img" aria-label="Une rose passe du bouton à la fleur ouverte, pétale par pétale"></canvas>
+<article class="f3t tete" data-a="0" data-b=".11"><h1>Des fleurs qui ont poussé dehors</h1><p>Fleuriste à Rennes. Des bouquets de saison, cueillis près d'ici, composés devant vous.</p><a class="cta" href="#bq">Choisir un bouquet</a></article>
+<div class="f3t mi" data-a=".22" data-b=".46"><h2>Du bouton à la fleur</h2><p>On vous la confie à peine ouverte, pour que vous la voyiez éclore.</p></div>
+<div class="f3t mi" data-a=".55" data-b=".74"><h2>Au cœur des pétales</h2><p>Ils s'enroulent les uns dans les autres, encore couverts de rosée.</p></div>
+<div class="f3t mi" data-a=".87" data-b="1"><h2>Choisissez votre rose</h2><p>Changez sa couleur, ou touchez-la pour la refermer et la rouvrir.</p></div>
+<div class="f3k ga"><div id="frose"></div></div></div></section><!--/f3-->
+<section id="gat" aria-label="Un bouquet se compose"><div id="gs"><b class="mot" aria-hidden="true">Margaux</b><canvas id="c3" role="img" aria-label="Des fleurs en trois dimensions se rassemblent en bouquet. Tournez-le avec le doigt ou la souris."></canvas><img class="sec3" src="img/bouquet.webp" alt="" loading="lazy">
+ <div class="gt on"><h2>Tout commence en vrac</h2><p>Dahlias, gerberas, tournesols. On pioche dans les seaux, puis on serre les tiges.</p><a class="cta" href="#bq">Choisir un bouquet</a></div>
  <div class="gt"><h2>Composez le vôtre</h2><p>Touchez une fleur pour l'ajouter ou la retirer. Glissez pour tourner le bouquet.</p><div id="ch" role="group" aria-label="Fleurs du bouquet"></div><p id="fm" role="status"></p><div class="pre"><a class="cta" href="#bq">Voir les bouquets</a><span id="vb"></span></div></div>
 </div></section>
 <main>
 <section id="sais" aria-label="Les saisons"><div class="stage" id="stage"><div class="q"><h2>Quatre saisons, quatre boutiques différentes</h2></div><div class="cap" id="cap"><div class="c" id="c1"></div><p id="c2"></p><div id="os"></div></div></div></section>
 
-<!--f3--><section class="f3" id="film" aria-label="Une rose s'ouvre, en trois dimensions"><div class="f3s"><b class="f3m" aria-hidden="true">Éclore</b><canvas role="img" aria-label="Une rose passe du bouton à la fleur ouverte, pétale par pétale"></canvas>
-<div class="f3t mi" data-a=".22" data-b=".46"><h2>Du bouton à la fleur</h2><p>On vous la confie à peine ouverte, pour que vous la voyiez éclore.</p></div>
-<div class="f3t mi" data-a=".55" data-b=".74"><h2>Au cœur des pétales</h2><p>Ils s'enroulent les uns dans les autres, encore couverts de rosée.</p></div>
-<div class="f3t mi" data-a=".87" data-b="1"><h2>Choisissez votre rose</h2><p>Changez sa couleur, ou touchez-la pour la refermer et la rouvrir.</p></div>
-<div class="f3k ga"><div id="frose"></div></div></div></section><!--/f3-->
 <section class="band" id="bq"><div class="in"><h2>Choisissez un bouquet</h2><div class="cards" id="cards" role="group" aria-label="Bouquets"></div>
  <div class="com"><fieldset><legend>Taille</legend><div class="opt" id="o-t"></div></fieldset><div id="carte"></div><p id="msg" role="status"></p><div class="pre"><button class="cta" id="prep">Préparer ce bouquet</button></div></div>
 </div></section>
@@ -278,7 +275,7 @@ const MO=['janvier','février','mars','avril','mai','juin','juillet','août','se
 G.tete({texte:'Fleur, mois ou couleur',exemple:'tournesol',chercher:()=>[...C.map(([n,a,b],i)=>({t:n,s:`De ${MO[a-1]} à ${MO[b-1]}`.replace('De a','D\'a').replace('De o','D\'o'),m:TE[i]+' '+MO.filter((_,m)=>a<=b?m+1>=a&&m+1<=b:m+1>=a||m+1<=b).join(' '),el:()=>document.querySelectorAll('#grid .ln')[i]})),...B.map((b,i)=>({t:b[1],s:b[2],m:'bouquet',fait:()=>$('b'+i).click(),el:'#b'+i})),...S.map((s,i)=>({t:s[1],s:'La saison',m:s[2],fait:()=>versSaison(i)}))]});
 }
 </script>
-<script type="module" src="rose.js"></script>
+<script type="module" src="film.js"></script>
 <script type="module" src="bouquet.js"></script>
 </body>
 </html>

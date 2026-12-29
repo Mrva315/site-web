@@ -89,12 +89,17 @@ footer{padding:34px var(--g) 40px;background:var(--bg)}footer .in{display:flex;f
 @media(max-width:480px){#ta .g-ong button{padding:0 8px}}@media(max-width:400px){.gt .nav{gap:3px}.gt .br{gap:6px}}@media(max-width:360px){.nav button{width:46px;height:46px}.gt .g-int{gap:8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){:root,*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(max-height:500px) and (orientation:landscape){.st,.fin{min-height:0}h1,h2{font-size:38px!important}.mot{font-size:27vw;place-items:start center;padding-top:9svh}.pl0{flex-direction:row;align-items:end;bottom:18px}.pl0 .d{flex:none;width:30vw;margin-right:22px}.pl0 .cta{padding-inline:13px;white-space:nowrap}.pl0 .d p{font-size:15px;line-height:1.4}.gt{inset:var(--hd) var(--g) 12px;align-items:center}.gt>div{width:46vw}.gt h2{min-height:0}.gt .q{font-size:15px}.arc{display:none}.vue{height:92svh}.ph3 h2{font-size:9vw!important}}
-/*film*/:root{--i-f:italic 400 48px/1.05 "Instrument Serif",serif;--i-ls:-.02em;--i-s:clamp(48px,7vw,116px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}/*orvro*/@media(orientation:portrait){.i-ro{background:linear-gradient(transparent 38%,#0c0503e0 84%)}}.i-t.enc{color:#241c22}/*finfilm*/
+#film .sec,#film .mot{display:none!important}.plat #c1{display:block!important}#c1{opacity:0;transition:opacity .6s}.pret #c1{opacity:1}#film .st::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 52%);opacity:.72}@media(max-width:860px) and (orientation:portrait){#film .st::after{background:linear-gradient(transparent 52%,var(--bg) 84%);opacity:.86}}/*film*/:root{--i-f:italic 400 48px/1.05 "Instrument Serif",serif;--i-ls:-.02em;--i-s:clamp(48px,7vw,116px)}.i-lu{position:absolute!important;inset:0;z-index:70;pointer-events:none;opacity:0;background:#fff4d6;mix-blend-mode:soft-light}/*orvro*/@media(orientation:portrait){.i-ro{background:linear-gradient(transparent 38%,#0c0503e0 84%)}}.i-t.enc{color:#241c22}/*finfilm*/
 </style>
 </head>
 <body>
 <script src="../commun/gestes.js"></script>
-
+<script type="module">
+// Le film de la page : la terrasse, les trois goûts, puis la plongée dans la canette
+import{realite,cl,sm,suit,calm}from'../commun/realite.js';
+const E=window.OR,PL=[[0,0],[12,1],[20,1.8],[28,2.6],[31,3.1],[45,3.362],[46,3.364],[63,3.92],[64,3.924],[71,4.1]],rang=()=>{const u=Math.min(E.y,E.W1)+(E.d||0);for(let i=1;i<PL.length;i++){const[a,x]=PL[i-1],[b,y]=PL[i];if(u<=y)return cl(a+(u-x)/(y-x)*(b-a),0,71)}return 71};let ov=0;
+realite('#film',{n:72,opaque:1,st:'.st',toile:'#c1',prog:()=>rang()/71,image:e=>e.p*71,calme:[0,12,20,28,38,52,58,71].map(i=>i/71),fins:['o0','o1','o2'],fin:()=>ov,maj(e,dt){const w=E.w||0,la=E.ouvert&&E.d<.004&&Math.abs(E.y-E.Y0-E.PA*w)<.14;if(la)e.vise='o'+w;ov=calm?+la:ov+((la&&e.img(e.vise)?1:0)-ov)*suit(dt,6);if(ov<.004)ov=0}});
+</script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
 <section id="film" aria-label="Découvrir ORVANE">
@@ -242,13 +247,13 @@ const S4=new T.Scene;lampes(S4);S4.environmentIntensity=.2;S4.L[0].intensity=9;S
 
 // Une vue = une scène recopiée dans sa zone de la page
 const vues=[[$('c1'),S1,K1],[$('c2'),S3,K3],[$('c3'),S4,K4]].map(([c,s,k])=>({c,s,k,x:c.getContext('2d'),v:false,w:0,h:0}));
-const mesure=()=>{let W=0,H=0;for(const v of vues){v.w=Math.round(v.c.clientWidth*PR);v.h=Math.round(v.c.clientHeight*PR);if(v.c.width!=v.w||v.c.height!=v.h){v.c.width=v.w;v.c.height=v.h}W=Math.max(W,v.w);H=Math.max(H,v.h)}R.setPixelRatio(1);if(R.W!=W||R.H!=H)R.setSize(W,H,false);R.W=W;R.H=H};mesure();
+const mesure=()=>{let W=0,H=0;for(const v of vues.slice(1)){v.w=Math.round(v.c.clientWidth*PR);v.h=Math.round(v.c.clientHeight*PR);if(v.c.width!=v.w||v.c.height!=v.h){v.c.width=v.w;v.c.height=v.h}W=Math.max(W,v.w);H=Math.max(H,v.h)}R.setPixelRatio(1);if(R.W!=W||R.H!=H)R.setSize(W,H,false);R.W=W;R.H=H};mesure();
 // Changer la taille d'une image l'efface : on attend l'image suivante, qui la redessine aussitôt
-let aMesurer=false,perdu=false,tp=0;const remesure=new ResizeObserver(()=>aMesurer=true);remesure.observe($('c1'));remesure.observe($('c2'));
+let aMesurer=false,perdu=false,tp=0;const remesure=new ResizeObserver(()=>aMesurer=true);remesure.observe($('c2'));
 // Le téléphone peut reprendre la carte graphique : on garde la dernière image, puis les photos si elle ne revient pas
 R.domElement.addEventListener('webglcontextlost',()=>{perdu=true;clearTimeout(tp);tp=setTimeout(()=>document.documentElement.classList.add('plat'),2500)});
 R.domElement.addEventListener('webglcontextrestored',()=>{clearTimeout(tp);perdu=false;const e=reflets();for(const s of[S1,S2,S3,S4])s.environment=e;aMesurer=true;document.documentElement.classList.remove('plat')});
-const oeil=new IntersectionObserver(l=>l.forEach(e=>vues.find(v=>v.c==e.target).v=e.isIntersecting),{rootMargin:'60px'});vues.forEach(v=>oeil.observe(v.c));vues[0].v=true;
+const oeil=new IntersectionObserver(l=>l.forEach(e=>vues.find(v=>v.c==e.target).v=e.isIntersecting),{rootMargin:'60px'});vues.slice(1).forEach(v=>oeil.observe(v.c));
 // Une seule vue à l'écran : la 3D s'affiche directement, sans être recopiée. Deux vues : on recopie
 const toileR=R.domElement;toileR.setAttribute('aria-hidden',true);let hote=null;const loge=v=>{if(hote==v)return;if(hote)hote.c.style.visibility='';hote=v;if(!v){toileR.style.display='none';return}v.c.style.visibility='hidden';v.c.after(toileR);R.setScissorTest(false);R.clear()};
 const dessine=(v,s=v.s,k=v.k)=>{if(perdu||!v.w||!v.h)return;k.aspect=v.w/v.h;k.updateProjectionMatrix();R.setViewport(0,0,v.w,v.h);R.setScissor(0,0,v.w,v.h);R.setScissorTest(true);R.render(s,k);if(R.getContext().isContextLost())return;if(vues.filter(o=>o.v).length==1){loge(v);toileR.style.cssText=`display:block;inset:auto auto 0 0;width:${R.W/v.w*100}%;height:${R.H/v.h*100}%`;return}loge(null);v.x.clearRect(0,0,v.w,v.h);v.x.drawImage(R.domElement,0,R.H-v.h,v.w,v.h,0,0,v.w,v.h)};
@@ -287,7 +292,7 @@ let chaud=0;window.RENDU=(dt,t)=>{if(aMesurer&&!perdu){aMesurer=false;mesure()}i
  // Si l'appareil peine, l'image se simplifie un peu
  if(!calm&&nb++>30){lent=lent*.96+dt*.04;if(nb>110&&lent>.026&&PR>.85){PR=Math.max(.85,PR*.82);nb=0;lent=0;aMesurer=true}}
 };
-CAN.forEach((o,i)=>o.p.visible=true);R.compile(S1,K1);R.compile(S2,K2);
+CAN.forEach((o,i)=>o.p.visible=true);
 window.OR.scene={R,T,S1,K1,CAN,canette,lampes,env};
 window.E3P=1;if(window.CHUTE==null&&!window.INTRO?.v)window.CHUTE=performance.now();
 }catch(e){console.warn('3D indisponible',e);document.documentElement.classList.add('plat');delete window.RENDU;window.E3P=1}
