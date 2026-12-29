@@ -109,4 +109,4 @@
 footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
 /* Les grands titres se dévoilent de bas en haut en entrant dans l'écran (sans calcul en JavaScript) */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){main .band .in h2:not([class]){animation:g-ti linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}}
-@keyframes g-ti{from{clip-path:inset(0 -1em 100% -.3em);transform:translateY(.5em)}to{clip-path:inset(-.3em -1em -.3em -.3em);transform:none}}
+@keyframes g-ti{from{clip-path:inset(0 -1em 45% -.3em);transform:translateY(.5em)}to{clip-path:inset(-.3em -1em -.3em -.3em);transform:none}}
