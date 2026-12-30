@@ -49,5 +49,5 @@ html.f3-ton header .g-out>button,html.f3-ton header>a.ret.ret:not(.g-g){backgrou
 @media(max-height:500px) and (orientation:landscape){.f3 .tete.tete{top:50%;bottom:auto;translate:0 -50%;width:42vw;max-width:42vw}.f3 .tete h1{font-size:30px;margin-bottom:8px}.f3 .tete .cta{margin-top:10px}}
 
 .f3.opaque canvas,#c1,#cs #c3{object-fit:cover}/*lecteur*/
-.f3.reel{height:calc(var(--f3h,460vh)*1.55)}.f3.reel .f3m{display:none}
+.f3.reel{height:calc(var(--f3h,460vh)*1.2)}.f3.reel .f3m{display:none}
 .f3.opaque .f3k .g-ong{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0006}
