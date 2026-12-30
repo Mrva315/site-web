@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Geist:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Geist:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="../commun/gestes.css">
-<link rel="stylesheet" href="../commun/vrai.css">
+<link rel="preload" as="fetch" crossorigin href="img/film/p.bin" media="(max-aspect-ratio:95/100)"><link rel="preload" as="fetch" crossorigin href="img/film/l.bin" media="(min-aspect-ratio:95/100)">
 <style>
 @property --bg{syntax:"<color>";inherits:true;initial-value:#1a0a05}
 @property --ha{syntax:"<color>";inherits:true;initial-value:#c2410c}
@@ -102,8 +102,6 @@ realite('#film',{n:72,mil:1,st:'.st',toile:'#c1',ouv:14,prog:()=>E.y<0?Math.max(
 </script>
 <header><a class="ret" href="../index.html" aria-label="Revenir au site de présentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Novatech Digital</span></a><b>ORVANE</b><a href="#gouts">Les goûts</a><a href="#dedans">Dans la canette</a><a href="#pack">Composer mon pack</a></header>
 <main>
-<section class="vr" id="vrai" aria-label="Photos et détails"><div class="vs"><div class="vt on"><h2>D'abord, le fruit</h2><p>On regarde de près avant d'ouvrir la canette.</p></div></div></section>
-<script>window.VRAI=[{"f":"sanguine","w":1400,"h":2100,"alt":"Tranches d'oranges sanguines","d":[[0.28,0.36,"Orange sanguine"],[0.71,0.38,"Zeste"]]},{"f":"framboises","w":1600,"h":1067,"alt":"Deux mains pleines de framboises","d":[[0.52,0.54,"Framboises mûres"]]},{"f":"verre","w":1412,"h":2100,"alt":"Verre glacé avec un quartier d'orange","d":[[0.27,0.24,"Quartier d'orange"]]}]</script><script type="module" src="../commun/vrai.js"></script>
 <section id="film" aria-label="Découvrir ORVANE">
 <i id="gouts"></i><i id="dedans"></i>
 <div class="st" id="st">

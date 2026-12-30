@@ -1,7 +1,0 @@
-/* Vraies photos animées par le défilement */
-.vr{position:relative;background:#111;color:#fff}.vs{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
-.vp{position:absolute;inset:0;margin:0;overflow:hidden;background:#111;will-change:transform;backface-visibility:hidden;contain:strict}.vz{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.vz img{width:100%;height:100%;max-width:none;display:block;object-fit:cover}
-.vs::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0b0b0ccc,transparent 62%);opacity:0;transition:opacity .4s}.vs:has(.vt.on)::after{opacity:1}
-.vt{position:absolute;z-index:3;left:var(--g);bottom:9svh;width:min(30em,44vw);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.vt.on{opacity:1;visibility:visible}.vt h1,.vt h2{color:#fff;margin:0 0 12px;max-width:9em}.vt p{margin:0;font-size:18px;line-height:1.5;color:#fff}.vt .cta{margin-top:22px}
-@media(max-width:860px){.vt{width:auto;right:var(--g)}.vs::after{background:linear-gradient(transparent 34%,#0b0b0ce6 86%)}}
-@media(prefers-reduced-motion:reduce){.vt{transition:none}}
